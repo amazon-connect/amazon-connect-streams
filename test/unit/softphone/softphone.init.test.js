@@ -221,6 +221,34 @@ describe('SoftphoneManager - initialization', () => {
     );
   });
 
+  it('stops the init microphone probe stream after a successful permission check', async () => {
+    const stop = jest.fn();
+    const track = { kind: 'audio', stop };
+    navigator.mediaDevices.getUserMedia.mockResolvedValue({
+      getAudioTracks: () => [track],
+      getTracks: () => [track],
+    });
+
+    new connect.SoftphoneManager();
+    await jest.advanceTimersByTimeAsync(0);
+
+    expect(stop).toHaveBeenCalledTimes(1);
+    const micChecks = connect.publishMetric.mock.calls.filter(
+      ([metric]) => metric && metric.name === 'MicCheckSucceeded'
+    );
+    expect(micChecks).toHaveLength(1);
+    expect(micChecks[0][0].data).toEqual({
+      context: 'Initializing Softphone Manager',
+    });
+  });
+
+  it('does not open the microphone probe for AWS_WORKSPACE', async () => {
+    navigator.mediaDevices.getUserMedia.mockClear();
+    new connect.SoftphoneManager({ VDIPlatform: VDI_PLATFORMS.AWS_WORKSPACE });
+    await jest.advanceTimersByTimeAsync(0);
+    expect(navigator.mediaDevices.getUserMedia).not.toHaveBeenCalled();
+  });
+
   it('subscribes to MUTE event', () => {
     new connect.SoftphoneManager();
     expect(bus.subscribe).toHaveBeenCalledWith(connect.EventType.MUTE, expect.any(Function));

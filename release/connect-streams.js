@@ -20996,6 +20996,17 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           publishTelemetryEvent("MicCheckSucceeded", null, {
             context: "Initializing Softphone Manager"
           }, true);
+          // Permission check only. Call audio opens its own stream later.
+          // An unstopped track keeps the OS mic indicator on with no contact.
+          if (stream && typeof stream.getTracks === "function") {
+            stream.getTracks().forEach(function (track) {
+              try {
+                track.stop();
+              } catch (e) {
+                // An ended track or a test double must not fail softphone init.
+              }
+            });
+          }
         },
         failure: function failure(err) {
           publishError(err, "Your microphone is not enabled in your browser. ", "");
