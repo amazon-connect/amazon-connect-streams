@@ -312,6 +312,21 @@ const VOICE_FOCUS_CPU_LONG_INVOKE = 'VoiceFocusCPULongInvoke';
         this._audioContext = createAudioContext(
           connect.isFirefoxBrowser() ? {} : { sampleRate: AUDIO_CONTEXT_SAMPLE_RATE }
         );
+        // The browser can stop this context (for example on an audio device change). While it is not
+        // running, the voice-enhanced stream carries no audio.
+        const audioContext = this._audioContext;
+        audioContext.addEventListener?.('statechange', () => {
+          // Ignore contexts this provider has replaced or destroyed.
+          if (audioContext !== this._audioContext) {
+            return;
+          }
+          const message = `VoiceFocus audio context state changed to ${audioContext.state}`;
+          if (audioContext.state === 'running') {
+            this._logger.info(message);
+          } else {
+            this._logger.warn(message);
+          }
+        });
 
         const spec = {
           mode,
@@ -363,6 +378,12 @@ const VOICE_FOCUS_CPU_LONG_INVOKE = 'VoiceFocusCPULongInvoke';
     async applyToStream(stream) {
       if (!this.isInitialized()) {
         throw new Error('VoiceFocus not initialized');
+      }
+
+      if (this._audioContext.state !== 'running') {
+        this._logger.warn(
+          `VoiceFocus audio context is ${this._audioContext.state} while connecting source stream ${stream?.id}`
+        );
       }
 
       // Disconnect existing source

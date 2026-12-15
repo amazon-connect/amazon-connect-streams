@@ -297,6 +297,35 @@ describe('Logger', () => {
         });
     });
 
+    describe('Logger.sendInternalLogEntryToServer relayed VoiceId entries', () => {
+        it.each([
+            'getSpeakerId succeeded',
+            '[VoiceId] getSpeakerId succeeded',
+        ])('drops a relayed "%s" entry and keeps it out of the server queue', (text) => {
+            const logger = new connect.Logger();
+            const relayed = {
+                level: connect.LogLevel.INFO, text, loggerId: 'crm-logger', contextLayer: 'CRM',
+                objects: [{ contactData: { contactId: 'fake-contact', legacyData: { 'attributes.FAKE_KEY': 'fake-value' } } }],
+            };
+
+            logger.sendInternalLogEntryToServer(connect.LogEntry.fromObject(relayed));
+
+            expect(logger._serverBoundInternalLogs).toHaveLength(0);
+            expect(JSON.stringify(logger._serverBoundInternalLogs)).not.toContain('fake-value');
+            expect(logger._lineCount).toBe(0);
+        });
+
+        it('still queues other relayed entries, including other VoiceId entries', () => {
+            const logger = new connect.Logger();
+            const relayed = { level: connect.LogLevel.INFO, text: '[VoiceId] getSpeakerStatus succeeded', loggerId: 'crm-logger' };
+
+            logger.sendInternalLogEntryToServer(connect.LogEntry.fromObject(relayed));
+
+            expect(logger._serverBoundInternalLogs).toHaveLength(1);
+            expect(logger._serverBoundInternalLogs[0].text).toBe('[VoiceId] getSpeakerStatus succeeded');
+        });
+    });
+
     describe('_logs buffer cap', () => {
         it('defaults _logMaxLength to 5000 on a fresh logger', () => {
             const logger = new connect.Logger();

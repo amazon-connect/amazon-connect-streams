@@ -51,10 +51,18 @@
 
     var createMediaInstance = function () {
       publishTelemetryEvent('Chat media controller init', mediaInfo.contactId);
+      // Log IDs only. mediaInfo carries the participant token and the raw chat media info,
+      // which includes the customer name.
       logger
         .info(logComponent, 'Chat media controller init')
-        .withObject(mediaInfo)
-        .withObject(metadata)
+        .withObject({
+          contactId: mediaInfo.contactId,
+          initialContactId: mediaInfo.initialContactId,
+          participantId: mediaInfo.participantId,
+          activeRegion: mediaInfo.activeRegion,
+          region: metadata.region,
+          features: metadata.features,
+        })
         .sendInternalLogToServer();
 
       // resolves to null when the region cannot be determined, in which case the chat

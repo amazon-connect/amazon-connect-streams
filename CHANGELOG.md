@@ -1,5 +1,49 @@
 # CHANGELOG.md
 
+## [2.31.2] - 2026-12-15
+Keep more contact data out of Streams logs, and log when the voice enhancement audio stops.
+
+src/api.js
+  - The "getSpeakerId succeeded" log entry carried the whole GetContact response. Streams writes it
+    when a Voice ID call finds the contact's speaker, for example through
+    voiceConnection.getVoiceIdSpeakerId(), and sends it to Amazon Connect. The entry now carries
+    only the contact ID. What getVoiceIdSpeakerId() resolves to is unchanged.
+
+src/client.js
+  - The "Sending API_REQUEST event" log entry carried the request parameters, such as the digits of
+    a connection.sendDigits() call, a dialed phone number or an agent's desk phone, in the logs
+    that Streams sends to Amazon Connect. The entry now records only the method name. The request
+    is unchanged.
+
+src/core.js
+  - The CCP no longer keeps or sends to Amazon Connect the "[Window IO Stream] message event came
+    from somewhere other than the CCP iFrame" line, which Streams 1.6.8 to 1.7.4 on the page that
+    embeds the CCP writes with the whole message data.
+
+src/log.js
+  - A log entry records "[redacted]" in place of an MD5 digest for the string value of any
+    customerId, speakerId, customerSpeakerId or presignedUrl field, in any letter case.
+  - A logged ringtoneUrl keeps only the part before "?" or "#", so a presigned ringtone URL no
+    longer puts its security token and signature in the logs. The ringtone still loads the full
+    URL.
+  - Log entries that the page embedding the CCP forwards are redacted again before they are sent to
+    Amazon Connect. A forwarded "getSpeakerId succeeded" entry, which an older Streams writes with
+    the whole GetContact response, is not sent.
+
+src/mediaControllers/chat.js
+  - The "Chat media controller init" log entry carried the chat media info, which includes the
+    participant token and the customer name. It now carries only the contact, initial contact and
+    participant IDs, the active region and the region and features of the media factory.
+
+src/ringtone.js
+  - The "Ringtone Playback Failure" log entry records currentSrc without its query string and
+    fragment.
+
+src/voiceEnhancementProvider.js
+  - Streams logs each state change of the voice enhancement audio context, and warns when it
+    connects a stream while that context is not running. The browser can stop the context, for
+    example on an audio device change, and the enhanced stream then carries no audio.
+
 ## [2.31.1] - 2026-11-19
 Fix a softphone call that could be refused on back-to-back calls, ship the attribution files in
 the npm package, correct the API documentation, and make the release build stricter. The bundles

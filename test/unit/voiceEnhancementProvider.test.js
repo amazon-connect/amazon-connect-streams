@@ -110,7 +110,9 @@ describe('VoiceFocusProvider', () => {
     };
 
     mockAudioContext = {
+      state: 'running',
       close: jest.fn(),
+      addEventListener: jest.fn(),
     };
 
     mockConfigure.mockReset().mockResolvedValue({ supported: true });
@@ -689,6 +691,79 @@ describe('VoiceFocusProvider', () => {
       await connect.core.voiceFocus.applyToStream(mockStream);
 
       expect(mockVoiceFocusInstance.applyToStream).toHaveBeenCalledWith(mockStream, connect.core.voiceFocus._audioContext);
+    });
+  });
+
+  describe('audio context state logging', () => {
+    const stateChangeListener = () =>
+      mockAudioContext.addEventListener.mock.calls.find(([type]) => type === 'statechange')[1];
+
+    beforeEach(() => {
+      connect.core.voiceFocus._voiceFocusInstance = null;
+      connect.core.voiceFocus._audioContext = null;
+      jest.spyOn(connect, 'isFirefoxBrowser').mockReturnValue(false);
+      jest.spyOn(connect.core.voiceFocus._logger, 'warn');
+      jest.spyOn(connect.core.voiceFocus._logger, 'info');
+    });
+
+    it('logs a warning when the audio context stops running', async () => {
+      await connect.core.voiceFocus._initialize({ mode: 'tve', contactId: 'c1' });
+      mockAudioContext.state = 'suspended';
+
+      stateChangeListener()();
+
+      expect(connect.core.voiceFocus._logger.warn).toHaveBeenCalledWith(
+        'VoiceFocus audio context state changed to suspended'
+      );
+    });
+
+    it('logs info when the audio context runs again', async () => {
+      await connect.core.voiceFocus._initialize({ mode: 'tve', contactId: 'c1' });
+
+      stateChangeListener()();
+
+      expect(connect.core.voiceFocus._logger.info).toHaveBeenCalledWith('VoiceFocus audio context state changed to running');
+    });
+
+    it('does not log state changes of an audio context that is no longer in use', async () => {
+      await connect.core.voiceFocus._initialize({ mode: 'tve', contactId: 'c1' });
+      connect.core.voiceFocus._audioContext = null;
+      mockAudioContext.state = 'closed';
+
+      stateChangeListener()();
+
+      expect(connect.core.voiceFocus._logger.warn).not.toHaveBeenCalledWith(
+        'VoiceFocus audio context state changed to closed'
+      );
+    });
+
+    it('initializes when the audio context does not support event listeners', async () => {
+      delete mockAudioContext.addEventListener;
+
+      await connect.core.voiceFocus._initialize({ mode: 'tve', contactId: 'c1' });
+
+      expect(mockConfigure).toHaveBeenCalled();
+    });
+
+    it('logs a warning when a stream is connected while the audio context is not running', async () => {
+      connect.core.voiceFocus._voiceFocusInstance = mockVoiceFocusInstance;
+      connect.core.voiceFocus._audioContext = mockAudioContext;
+      mockAudioContext.state = 'suspended';
+
+      await connect.core.voiceFocus.applyToStream({ id: 'mic-stream' });
+
+      expect(connect.core.voiceFocus._logger.warn).toHaveBeenCalledWith(
+        'VoiceFocus audio context is suspended while connecting source stream mic-stream'
+      );
+    });
+
+    it('does not log a warning when a stream is connected while the audio context is running', async () => {
+      connect.core.voiceFocus._voiceFocusInstance = mockVoiceFocusInstance;
+      connect.core.voiceFocus._audioContext = mockAudioContext;
+
+      await connect.core.voiceFocus.applyToStream({ id: 'mic-stream' });
+
+      expect(connect.core.voiceFocus._logger.warn).not.toHaveBeenCalled();
     });
   });
 

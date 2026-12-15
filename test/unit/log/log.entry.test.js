@@ -62,7 +62,17 @@ describe('Logger', () => {
             const loggedObject = connect.getLog().trace("AWSClient: <-- Operation '%s' succeeded.").withObject(obj);
             expect(loggedObject.objects).toEqual(expectedObj);
         });
-        it('log should have presigned URL as MD5 digest', () => {
+        it.each([
+            ['customerid'],
+            ['speakerid'],
+            ['customerspeakerid'],
+            ['presignedurl'],
+        ])('log should redact %s', (field) => {
+            const obj = { [field]: 'sensitive-value' };
+            const loggedObject = connect.getLog().trace("AWSClient: <-- Operation '%s' succeeded.").withObject(obj);
+            expect(loggedObject.objects).toEqual([{ [field]: '[redacted]' }]);
+        });
+        it('log should redact presigned URL, nested', () => {
             const obj = {
                 "agentDiscoveryTransport": {
                     "presignedUrl": "https://presignedurl"
@@ -70,13 +80,102 @@ describe('Logger', () => {
             };
             const expectedObj = [{
                 "agentDiscoveryTransport": {
-                    "presignedUrl": "[obfuscated value] 57d2675deb0ead32441d389bb95cadc5"
+                    "presignedUrl": "[redacted]"
                 }
             }];
             const loggedObject = connect.getLog().trace("AWSClient: <-- Operation '%s' succeeded.").withObject(obj);
             expect(loggedObject.objects).toEqual(expectedObj);
         });
-        it('Log should have VoiceID customerId, CustomerId, SpeakerId, or CustomerSpeakerId values as MD5 digest', () => {
+        it('log should redact these fields inside an array of objects', () => {
+            const obj = { "speakers": [{ "speakerId": "a" }, { "customerSpeakerId": "b", "DomainId": "d" }] };
+            const loggedObject = connect.getLog().trace("AWSClient: <-- Operation '%s' succeeded.").withObject(obj);
+            expect(loggedObject.objects).toEqual([{ "speakers": [{ "speakerId": "[redacted]" }, { "customerSpeakerId": "[redacted]", "DomainId": "d" }] }]);
+        });
+        describe('ringtoneUrl', () => {
+            const path = 'https://example-bucket.s3.us-west-2.amazonaws.com/ringtones/ring.mp3';
+            const presigned = `${path}?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Security-Token=FAKESECURITYTOKEN&X-Amz-Signature=FAKESIGNATURE`;
+            const log = (obj) => connect.getLog().info('ringtone params').withObject(obj);
+
+            it('drops the query string of a presigned ringtoneUrl at any depth and in any key case', () => {
+                const obj = {
+                    softphone: { ringtoneUrl: presigned },
+                    ringtone: { voice: { RingtoneUrl: presigned }, queue_callback: { RINGTONEURL: presigned } },
+                    list: [{ ringtoneUrl: presigned }],
+                };
+                expect(log(obj).objects).toEqual([{
+                    softphone: { ringtoneUrl: path },
+                    ringtone: { voice: { RingtoneUrl: path }, queue_callback: { RINGTONEURL: path } },
+                    list: [{ ringtoneUrl: path }],
+                }]);
+                expect(obj.softphone.ringtoneUrl).toBe(presigned);
+            });
+            it('drops a fragment and keeps a ringtoneUrl that has neither query nor fragment', () => {
+                expect(log({ a: { ringtoneUrl: `${path}#FAKEFRAGMENT` }, b: { ringtoneUrl: './ringtone.mp3' } }).objects)
+                    .toEqual([{ a: { ringtoneUrl: path }, b: { ringtoneUrl: './ringtone.mp3' } }]);
+            });
+            it('strips a ringtoneUrl given as an array or a String object and leaves null and undefined', () => {
+                // eslint-disable-next-line no-new-wrappers
+                const obj = { a: { ringtoneUrl: [presigned] }, b: { ringtoneUrl: new String(presigned) }, c: { ringtoneUrl: null }, d: { ringtoneUrl: undefined } };
+                const [logged] = log(obj).objects;
+                expect(logged.a.ringtoneUrl).toBe(path);
+                expect(logged.b.ringtoneUrl).toBe(path);
+                expect(logged.c.ringtoneUrl).toBeNull();
+                expect(logged.d.ringtoneUrl).toBeUndefined();
+            });
+            it('strips a String object that survives a structured clone, as in a browser', () => {
+                // jsdom has no structuredClone, so deepcopy falls back to JSON and turns a String object into a string.
+                const v8 = require('v8');
+                window.structuredClone = (value) => v8.deserialize(v8.serialize(value));
+                try {
+                    // eslint-disable-next-line no-new-wrappers
+                    const [logged] = log({ softphone: { ringtoneUrl: new String(presigned) } }).objects;
+                    expect(logged.softphone.ringtoneUrl).toBe(path);
+                } finally {
+                    delete window.structuredClone;
+                }
+            });
+            it('logs a placeholder instead of throwing when ringtoneUrl cannot be made a string', () => {
+                const [logged] = log({ softphone: { ringtoneUrl: { toString: 1, valueOf: 1 } } }).objects;
+                expect(logged.softphone.ringtoneUrl).toBe('[unloggable ringtoneUrl]');
+            });
+            it('leaves an entry this build already redacted unchanged when the server sink redacts it again', () => {
+                const logger = connect.getLog();
+                const entry = logger.error('Phone number +15555555555 for mary.lou@example.com')
+                    .withObject({
+                        error: { name: 'TimeoutError' },
+                        name: 'Mary Lou',
+                        callConfigJson: '{"credential":"FAKECREDENTIAL"}',
+                        attributes: { key: 'value' },
+                        state: { name: 'Available' },
+                        text: 'AuthToken FAKETOKEN',
+                        url: 'https://example.com/path?AuthToken=FAKETOKEN',
+                        softphone: { ringtoneUrl: presigned },
+                    })
+                    .withException(new Error('boom'));
+                const redactedOnce = JSON.parse(JSON.stringify(entry));
+                logger._serverBoundInternalLogs = [];
+
+                logger.sendInternalLogEntryToServer(connect.LogEntry.fromObject(JSON.parse(JSON.stringify(entry))));
+
+                const [sent] = logger._serverBoundInternalLogs;
+                expect(sent.text).toEqual(redactedOnce.text);
+                expect(sent.objects).toEqual(redactedOnce.objects);
+                expect(sent.exception).toEqual(redactedOnce.exception);
+                expect(sent.objects[0].softphone.ringtoneUrl).toBe(path);
+            });
+            it('drops the query string from an entry added from another context', () => {
+                const logger = connect.getLog();
+                logger.addLogEntry({ component: 'ccp', level: 'INFO', text: 'forwarded', time: new Date(), objects: [{ softphone: { ringtoneUrl: presigned } }] }, false);
+                const entry = logger._logs[logger._logs.length - 1];
+                expect(entry.objects).toEqual([{ softphone: { ringtoneUrl: path } }]);
+            });
+        });
+        it('log should leave non-string values of these fields unchanged', () => {
+            const obj = { "customerId": 123, "speakerId": null };
+            const loggedObject = connect.getLog().trace("AWSClient: <-- Operation '%s' succeeded.").withObject(obj);
+            expect(loggedObject.objects).toEqual([{ "customerId": 123, "speakerId": null }]);
+        });
+        it('Log should redact VoiceID customerId, CustomerId, SpeakerId, and CustomerSpeakerId values regardless of case', () => {
             const obj = {
                 "customerId":"69b39df2-a06a-4f66-a9a9-ad699004d245",
                 "CustomerId":"52d67abc-9aa8-4276-9de0-8dbe48220a1c",
@@ -85,10 +184,10 @@ describe('Logger', () => {
                 "DomainId":"XKkbTGuCuCnYgOD1iPHzPv"
             };
             const expectedObj = [{
-                "customerId":"[obfuscated value] 86afb5d2f86f0ddbe298a8dd895bf5aa",
-                "CustomerId":"[obfuscated value] a80f842e82ba7031ae6e22d939b179cf",
-                "SpeakerId":"[obfuscated value] 7e7d858bbf580fdaba583bfb0bf4a118",
-                "CustomerSpeakerId":"[obfuscated value] 82d1d42ff66faf8403e8eda577bb9e10",
+                "customerId":"[redacted]",
+                "CustomerId":"[redacted]",
+                "SpeakerId":"[redacted]",
+                "CustomerSpeakerId":"[redacted]",
                 "DomainId":"XKkbTGuCuCnYgOD1iPHzPv"
             }];
             const loggedObject = connect.getLog().trace("AWSClient: <-- Operation '%s' succeeded.").withObject(obj);
@@ -160,7 +259,7 @@ describe('Logger', () => {
                     "expiry": "2021-03-09T20:03:34.625Z"
                 },
                 "authToken": "[redacted]",
-                "presignedurl": "[obfuscated value] ebb1a2ed4662431abe920657782af6a1",
+                "presignedurl": "[redacted]",
                 "contacts": [ {
                     "phonenumber": "[redacted]",
                     "attributes": "[redacted]",

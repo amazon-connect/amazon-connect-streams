@@ -310,6 +310,54 @@ describe('RingtoneEngine', () => {
             });
         });
 
+        describe("ringtone logs leave out the query string of currentSrc", () => {
+            const ringtonePath = "https://example-bucket.s3.us-west-2.amazonaws.com/ringtones/fake-ringtone.mp3";
+            const presignedRingtoneUrl = `${ringtonePath}?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Security-Token=FAKE-TOKEN&X-Amz-Signature=FAKE-SIGNATURE`;
+
+            // The spy calls through, so the result is the real LogEntry the source chained onto.
+            async function failPlaybackWith(currentSrc) {
+                const error = jest.spyOn(connect.getLog(), 'error');
+                createFakeAudio({
+                    fakePlay: jest.fn().mockRejectedValue(new Error('some network error')),
+                    fakeAddEventListener: fireOnEvent('canplay')
+                });
+                voiceRingtoneEngine = new connect.VoiceRingtoneEngine({ ringtoneUrl: presignedRingtoneUrl });
+                voiceRingtoneEngine._audio.currentSrc = currentSrc;
+
+                await expect(voiceRingtoneEngine._startRingtone(contact, 0)).rejects.toEqual(['Error: some network error']);
+
+                const index = error.mock.calls.findIndex(([text]) => text.startsWith('Ringtone Playback Failure'));
+                expect(index).toBeGreaterThanOrEqual(0);
+                return error.mock.results[index].value;
+            }
+
+            const loggedCurrentSrc = (entry) => entry.objects.find((o) => o && 'currentSrc' in o).currentSrc;
+
+            it('"Ringtone Playback Failure" logs currentSrc without the query string', async () => {
+                const entry = await failPlaybackWith(presignedRingtoneUrl);
+
+                expect(loggedCurrentSrc(entry)).toBe(ringtonePath);
+                expect(JSON.stringify(entry)).not.toContain('X-Amz-');
+                expect(global.Audio).toHaveBeenCalledWith(presignedRingtoneUrl);
+            });
+
+            it('logs currentSrc without the fragment', async () => {
+                const entry = await failPlaybackWith(`${ringtonePath}#t=1&token=FAKE-TOKEN`);
+
+                expect(loggedCurrentSrc(entry)).toBe(ringtonePath);
+            });
+
+            it.each([
+                ['a URL without a query string', ringtonePath],
+                ['an empty string', ''],
+                ['not a string', null],
+            ])('logs currentSrc unchanged when it is %s', async (_name, currentSrc) => {
+                const entry = await failPlaybackWith(currentSrc);
+
+                expect(loggedCurrentSrc(entry)).toBe(currentSrc);
+            });
+        });
+
         describe("_startRingtone", () => {
             it('Validate the ringtone engine attempts to start the ringtone only once when it plays successfully.', async () => {
                 createFakeAudio({
