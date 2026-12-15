@@ -904,6 +904,16 @@ connect.core.setSoftphoneUserMediaStream = function (stream) {
     return url.includes('.awsapps.com');
   }
 
+  // Streams 1.6.8-1.7.4 on a CRM page log every postMessage from another window as this line, with the
+  // whole message data (CRM records). The CCP drops the line when the CRM page forwards it, so it is
+  // neither kept in the CCP log nor sent to the server.
+  const OBSOLETE_OUTER_CONTEXT_LOG_TEXTS = [
+    '[window io stream] message event came from somewhere other than the ccp iframe'
+  ];
+
+  const isObsoleteOuterContextLog = (log) =>
+    !!log && typeof log.text === 'string' &&
+    OBSOLETE_OUTER_CONTEXT_LOG_TEXTS.includes(log.text.trim().toLowerCase());
 
   /**-------------------------------------------------------------------------
    * Initializes Connect by creating or connecting to the API Shared Worker.
@@ -1015,13 +1025,16 @@ connect.core.setSoftphoneUserMediaStream = function (stream) {
       conduit.onDownstream(connect.EventType.SERVER_BOUND_INTERNAL_LOG, function (logs) {
         if (connect.isFramed() && Array.isArray(logs)) {
           logs.forEach(function (log) {
-            connect.getLog().sendInternalLogEntryToServer(connect.LogEntry.fromObject(log));
+            if (!isObsoleteOuterContextLog(log)) {
+              connect.getLog().sendInternalLogEntryToServer(connect.LogEntry.fromObject(log));
+            }
           });
         }
       });
       // Get log from outer context
       conduit.onDownstream(connect.EventType.LOG, function (log) {
-        if (connect.isFramed() && log.loggerId !== connect.getLog().getLoggerId()) { 
+        if (connect.isFramed() && log.loggerId !== connect.getLog().getLoggerId() &&
+          !isObsoleteOuterContextLog(log)) {
           connect.getLog().addLogEntry(connect.LogEntry.fromObject(log));
         }
       });

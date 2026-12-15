@@ -1888,7 +1888,9 @@
             var obj = {
               speakerId: data.contactData.customerId
             }
-            connect.getLog().info("getSpeakerId succeeded").withObject(data).sendInternalLogToServer();
+            // Log only the contact ID. The GetContact response carries the whole contact,
+            // including customer-defined attribute data that redaction does not catch.
+            connect.getLog().info("getSpeakerId succeeded").withObject({ contactId: self.contactId }).sendInternalLogToServer();
             resolve(obj);
           } else {
             var error = connect.VoiceIdError(connect.VoiceIdErrorTypes.NO_SPEAKER_ID_FOUND, "No speakerId assotiated with this call");

@@ -191,9 +191,10 @@
       ];
       try {
          if (request.event === connect.EventType.API_REQUEST && !methodsToSkip.includes(request.method)) {
+            // Request params can hold customer and agent data (dialed numbers, DTMF keys, desk phone,
+            // search text, task references), so the trace logs the method only, never the params.
             connect.getLog().trace(`Sending API_REQUEST event for ${request.method} to upstream`).withObject({
                method: request.method,
-               params: request.params,
                stack: (new Error()).stack
             }).sendInternalLogToServer();
          }

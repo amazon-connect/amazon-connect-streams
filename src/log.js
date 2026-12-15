@@ -24,8 +24,9 @@
   // Slack above the cap so eviction batches (amortized O(1)) instead of shifting on every push.
   var LOG_EVICTION_BATCH_SIZE = 100;
 
-  // Prefix to be added to values obfuscated using MD5 digest.
-  var OBFUSCATED_PREFIX = "[obfuscated value]"
+  // Relayed entries that sendInternalLogEntryToServer drops: the Voice ID getSpeakerId success
+  // entry, before and after its "[VoiceId]" prefix was added.
+  const RELAYED_LOG_TEXTS_TO_DROP = ["getSpeakerId succeeded", "[VoiceId] getSpeakerId succeeded"];
 
   /**
    * An enumeration of common logging levels.
@@ -191,6 +192,19 @@
   // ever recorded, taking down CCP initialization with it (GitHub #1096).
   var REDACT_MAX_DEPTH = 200;
 
+  // A customer's ringtoneUrl can be a presigned S3 URL whose query string holds
+  // X-Amz-Security-Token and the signature, so a logged ringtoneUrl keeps only the
+  // part before "?" or "#". String() also covers a value that is not a string but
+  // still plays, such as an array or a String object. It throws for an object with
+  // no usable toString or valueOf, and a log line must not throw.
+  const withoutUrlQuery = (value) => {
+    try {
+      return String(value).split(/[?#]/, 1)[0];
+    } catch {
+      return "[unloggable ringtoneUrl]";
+    }
+  };
+
   /**
    * Private method to remove sensitive info from client log
    */
@@ -201,8 +215,7 @@
     var connectionAuthTokenRegex = /ConnectionAuthenticationToken.*/gi
     var credentialRegex = /("credential":")([^"]*)"/
     var emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-    const redactedFields = ["quickconnectname", "token", "login", "credential", "internalip", "authtoken", "phonenumber", "firstname", "lastname", "emailaddress", "address", "displayname", "agentname", "description", "name", "value", "summary", "queue.name"];
-    const hashedFields = ["customerid", "speakerid", "customerspeakerid", "presignedurl"];
+    const redactedFields = ["quickconnectname", "token", "login", "credential", "internalip", "authtoken", "phonenumber", "firstname", "lastname", "emailaddress", "address", "displayname", "agentname", "description", "name", "value", "summary", "queue.name", "customerid", "speakerid", "customerspeakerid", "presignedurl"];
     const condenseField = ["connect:purpose", "connect:contactexpiry", "contactverification"];
     // Parents whose "name" is a type, not customer data, and so is kept. An
     // Error's name is its class - TimeoutError, ConnectError - which is where
@@ -225,7 +238,9 @@
       const isArray = Array.isArray(data);
       Object.keys(data).forEach(function(key) {
         const childParentKey = isArray ? parentKey : key.toLowerCase();
-        if (condenseField.includes(key.toLowerCase())) {
+        if (key.toLowerCase() === "ringtoneurl" && data[key] !== null && data[key] !== undefined) {
+          data[key] = withoutUrlQuery(data[key]);
+        } else if (condenseField.includes(key.toLowerCase())) {
             data[key] = "[condensed]";
         } else if (typeof data[key] === 'object') {
           if(key === "attributes") {
@@ -251,8 +266,6 @@
             data[key] = data[key].replace(credentialRegex, (match, key, value) => {
               return key + REDACTED_STRING + '"';
             });
-          } else if (hashedFields.includes(key.toLowerCase())) {
-            data[key] = `${OBFUSCATED_PREFIX} ${md5(data[key])}`;
           }
         }
       });
@@ -522,6 +535,16 @@
   };
 
   Logger.prototype.sendInternalLogEntryToServer = function (logEntry) {
+    // An older customer Streams logs the whole GetContact response on this entry, and its
+    // "attributes.<name>" keys hold contact attribute values that redaction does not match.
+    // Drop the entry instead of forwarding it to the server.
+    if (logEntry && RELAYED_LOG_TEXTS_TO_DROP.indexOf(logEntry.text) !== -1) {
+      return;
+    }
+    // Entries forwarded from the worker or the CRM page come from builds that may not
+    // redact (an older customer Streams still logs the full ringtoneUrl), so redact
+    // again before the entry is queued for the server, as addLogEntry does.
+    redactSensitiveInfo(logEntry);
     this._serverBoundInternalLogs.push(logEntry);
 
     if (logEntry.level in LogLevelOrder &&

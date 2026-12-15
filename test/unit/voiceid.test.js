@@ -165,6 +165,32 @@ describe('VoiceId', () => {
       expect(error.type).toBe(connect.VoiceIdErrorTypes.NO_SPEAKER_ID_FOUND);
     });
 
+    it('should log only the contact ID, not the GetContact response', async () => {
+      const response = {
+        contactData: {
+          contactId: contactId,
+          customerId: "00000000-0000-0000-0000-000000000027",
+          VoiceAttachedData: { A_VEN: "fake-sensitive-value" },
+          segmentAttributes: { custom: { ValueString: "fake-sensitive-value" } }
+        }
+      };
+      stubClientSuccess(response);
+      const logEntry = { withObject: jest.fn(), sendInternalLogToServer: jest.fn() };
+      logEntry.withObject.mockReturnValue(logEntry);
+      const infoSpy = jest.spyOn(connect.getLog(), 'info').mockReturnValue(logEntry);
+      const voiceId = new connect.VoiceId(contactId);
+      voiceId.checkConferenceCall = jest.fn();
+
+      await voiceId.getSpeakerId();
+
+      const successCall = infoSpy.mock.calls.findIndex(([text]) => text === "getSpeakerId succeeded");
+      expect(successCall).toBeGreaterThan(-1);
+      const loggedObjects = logEntry.withObject.mock.calls.map(([obj]) => obj);
+      expect(loggedObjects).toContainEqual({ contactId: contactId });
+      expect(JSON.stringify(loggedObjects)).not.toContain("fake-sensitive-value");
+      infoSpy.mockRestore();
+    });
+
     it('should get rejected if backend call fails', async () => {
       stubClientFailure({});
       const voiceId = new connect.VoiceId(contactId);

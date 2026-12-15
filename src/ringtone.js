@@ -9,6 +9,9 @@
   global.connect = connect;
   global.lily = connect;
 
+  // A presigned ringtone URL keeps its credentials in the query string, so a log takes the URL without its query string and fragment.
+  const urlForLog = (url) => (typeof url === 'string' ? url.split(/[?#]/, 1)[0] : url);
+
   var RingtoneEngineBase = function (ringtoneConfig) {
     connect.assertNotNull(ringtoneConfig, "ringtoneConfig");
     this._audio = null;
@@ -88,7 +91,7 @@
         .catch(async (e) => {
           this._publishTelemetryEvent("Ringtone Playback Failure", contact);
           connect.getLog().error(`Ringtone Playback Failure: ${retries} retries remaining.`).withException(e).withObject({
-            currentSrc: this._audio.currentSrc,
+            currentSrc: urlForLog(this._audio.currentSrc),
             sinkId: this._audio.sinkId,
             volume: this._audio.volume,
             contactId: contact.getContactId()

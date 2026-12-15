@@ -99,6 +99,64 @@ describe('client', () => {
       expect(callbacks.success).not.toHaveBeenCalled();
     });
 
+    describe('API_REQUEST trace log', () => {
+      let logEntry;
+
+      beforeEach(() => {
+        logEntry = {
+          withObject: jest.fn(() => logEntry),
+          sendInternalLogToServer: jest.fn(() => logEntry),
+        };
+        jest.spyOn(connect, 'getLog').mockReturnValue({
+          trace: jest.fn(() => logEntry),
+          error: jest.fn(() => logEntry),
+        });
+      });
+
+      afterEach(() => {
+        jest.restoreAllMocks();
+      });
+
+      it('logs the method and stack but not the params', () => {
+        const client = new connect.UpstreamConduitClient(conduit);
+
+        client.call(connect.ClientMethods.GET_AGENT_CONFIGURATION, { contactId: 'contact-1' }, callbacks);
+
+        expect(connect.getLog().trace).toHaveBeenCalledWith(
+          `Sending API_REQUEST event for ${connect.ClientMethods.GET_AGENT_CONFIGURATION} to upstream`
+        );
+        expect(logEntry.withObject).toHaveBeenCalledWith({
+          method: connect.ClientMethods.GET_AGENT_CONFIGURATION,
+          stack: expect.any(String),
+        });
+        expect(logEntry.sendInternalLogToServer).toHaveBeenCalledTimes(1);
+      });
+
+      it.each([
+        ['sendDigits', { contactId: 'contact-1', connectionId: 'conn-1', digits: '4111111111111111' }, '4111111111111111'],
+        ['createOutboundContact', { endpoint: { type: 'phone_number', phoneNumber: '+15555555555', name: 'Mary Lou' }, queueARN: 'arn:q' }, '+15555555555'],
+        ['createOutboundContact', { endpoint: { type: 'phone_number', phoneNumber: 15555555555 } }, '15555555555'],
+        ['transferContact', { contactId: 'contact-1', endpoint: { type: 'agent', agentLogin: 'mary.lou@example.com' } }, 'mary.lou@example.com'],
+        ['updateAgentConfiguration', { configuration: { extension: '+15555555555', username: 'marylou' } }, '+15555555555'],
+        ['updateAgentConfiguration', { configuration: { extension: '+15555555555', username: 'marylou' } }, 'marylou'],
+        ['createTaskContact', { references: { account: { type: 'NUMBER', value: 4111111111111111 } } }, '4111111111111111'],
+        ['qrSearchQuickResponses', { query: 'Mary Lou mary.lou@example.com' }, 'mary.lou@example.com'],
+        ['AgentAppService.Lcms.updateVoiceIdData', { ContactId: 'contact-1', VoiceIdResult: { generatedSpeakerId: 'speaker-mary-lou' } }, 'speaker-mary-lou'],
+      ])('does not log the params of %s', (method, params, sensitiveValue) => {
+        const client = new connect.UpstreamConduitClient(conduit);
+
+        client.call(method, params, callbacks);
+
+        expect(logEntry.withObject).toHaveBeenCalledTimes(1);
+        const logged = logEntry.withObject.mock.calls[0][0];
+        expect(logged).not.toHaveProperty('params');
+        expect(Object.keys(logged).sort()).toEqual(['method', 'stack']);
+        expect(JSON.stringify(logged)).not.toContain(sensitiveValue);
+        expect(conduit.sendUpstream).toHaveBeenCalledTimes(1);
+        expect(conduit.sendUpstream.mock.calls[0][1].params).toEqual(params);
+      });
+    });
+
     it('ignores a response with an unknown requestId', () => {
       const client = new connect.UpstreamConduitClient(conduit);
       client.call(connect.ClientMethods.GET_AGENT_CONFIGURATION, {}, callbacks);

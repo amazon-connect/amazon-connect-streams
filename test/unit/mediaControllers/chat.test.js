@@ -44,6 +44,42 @@ describe('Media Controllers', () => {
       expect(mediaInfoMethod).toHaveBeenCalled();
     });
 
+    it('logs only IDs on "Chat media controller init", not the customer name or participant token', async () => {
+      mediaInfoMethod.mockReturnValue({
+        contactId: 'contact-1',
+        initialContactId: 'initial-contact-1',
+        participantId: 'participant-1',
+        activeRegion: 'us-west-2',
+        participantToken: 'fake-participant-token',
+        getConnectionToken: jest.fn(),
+        originalInfo: {
+          customerName: 'Mary Lou',
+          connectionData: JSON.stringify({ ConnectionAuthenticationToken: 'fake-participant-token' }),
+        },
+      });
+      const infoSpy = jest.spyOn(connect.getLog(), 'info');
+
+      await connect.core.mediaController.get(connectionObj);
+
+      const index = infoSpy.mock.calls.findIndex(
+        ([component, text]) => component === connect.LogComponent.CHAT && text === 'Chat media controller init'
+      );
+      expect(index).toBeGreaterThanOrEqual(0);
+      const entry = infoSpy.mock.results[index].value;
+      expect(entry.objects).toHaveLength(1);
+      expect(entry.objects[0]).toEqual(expect.objectContaining({
+        contactId: 'contact-1',
+        initialContactId: 'initial-contact-1',
+        participantId: 'participant-1',
+        activeRegion: 'us-west-2',
+      }));
+      const allowedKeys = ['activeRegion', 'contactId', 'features', 'initialContactId', 'participantId', 'region'];
+      Object.keys(entry.objects[0]).forEach((key) => expect(allowedKeys).toContain(key));
+      const loggedObjects = JSON.stringify(entry.objects);
+      expect(loggedObjects).not.toContain('Mary Lou');
+      expect(loggedObjects).not.toContain('fake-participant-token');
+    });
+
     it('Chat Session would not initialize for inactive connection', () => {
       connectionObj.isActive = jest.fn().mockReturnValue(false);
       connect.core.mediaController.get(connectionObj).catch(() => {});
