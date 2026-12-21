@@ -173,6 +173,52 @@ declare namespace connect {
    */
   type ContactCallback = (contact: Contact) => void;
 
+  /** An agent's after contact work (ACW) mode for a channel. */
+  type ACWMode = "ON" | "ON_DEMAND" | "OFF";
+
+  /** An uppercase channel name, as getACWConfigurations() expects and returns. */
+  type ACWChannel = "VOICE" | "CHAT" | "TASK" | "EMAIL";
+
+  /** ACW configuration for agent-first callback contacts on the VOICE channel. */
+  interface CallbackACWConfig {
+    acwMode: ACWMode;
+  }
+
+  /** ACW configuration for one channel. */
+  interface ChannelACWConfig {
+    acwMode: ACWMode;
+    /** Present only on VOICE, when a mode is configured for agent-first callback contacts. */
+    callbackConfig?: CallbackACWConfig;
+  }
+
+  /** ACW configurations keyed by uppercase channel name. A channel may be absent. */
+  type ACWConfigurations = Partial<Record<ACWChannel, ChannelACWConfig>>;
+
+  /**
+   * Error passed to the failure callback of contact.enableACW() and contact.disableACW(). Usually
+   * an Error; a request that times out before the agent's client answers fails with a plain object.
+   */
+  type ACWRequestError = Error | {
+    namespace?: string;
+    reason?: string;
+    errorKey?: string;
+    details?: Record<string, unknown>;
+  };
+
+  /** Callbacks of contact.enableACW() and contact.disableACW(). */
+  interface ACWRequestCallbacks {
+    /** Called when the request succeeds. */
+    success?: () => void;
+    /** Called with the error when the request fails. */
+    failure?: (err: ACWRequestError) => void;
+  }
+
+  /** Result of contact.isACWEnabled(). */
+  interface ACWEnabledStatus {
+    /** true when ACW is enabled for the contact. */
+    enabled: boolean;
+  }
+
   /**
    * A callback to receive `ViewContactEvent` objects.
    *
@@ -1508,6 +1554,15 @@ declare namespace connect {
     getVoiceEnhancementMode(): VoiceEnhancementMode;
 
     /**
+     * Returns the agent's after contact work (ACW) configuration for all channels, or for one
+     * channel.
+     *
+     * @param channel Optional channel name, in uppercase or lowercase. If omitted or null, the
+     *   configurations of all channels are returned.
+     */
+    getACWConfigurations(channel?: ACWChannel | "voice" | "chat" | "task" | "email" | null): Promise<ACWConfigurations>;
+
+    /**
      * Gets a map of channel type to 1 or 0.
      * 1 represents an enabled channel.
      * 0 represents a disabled channel.
@@ -2292,6 +2347,30 @@ declare namespace connect {
      * @param callbacks Success and failure callbacks to determine whether the operation was successful.
      */
     clear(callbacks: SuccessFailOptions): void;
+
+    /**
+     * Enables after contact work (ACW) for this contact while the agent is connected to it, so the
+     * contact enters ACW when it ends. Only valid while the contact is in the Connected state and
+     * the agent's ACW mode for the contact's channel is ON_DEMAND. If ACW is already enabled, the
+     * request succeeds and changes nothing.
+     *
+     * @param callbacks Success and failure callbacks to determine whether the operation was successful.
+     */
+    enableACW(callbacks?: ACWRequestCallbacks): void;
+
+    /**
+     * Disables after contact work (ACW) for this contact, so the contact does not enter ACW when it
+     * ends, whether this application, another application or the agent enabled it. Only valid
+     * while the contact is in the Connected state and the agent's ACW mode for the contact's
+     * channel is ON_DEMAND. If ACW was never enabled for the contact, the request succeeds and
+     * changes nothing.
+     *
+     * @param callbacks Success and failure callbacks to determine whether the operation was successful.
+     */
+    disableACW(callbacks?: ACWRequestCallbacks): void;
+
+    /** Checks whether after contact work (ACW) is enabled for this contact. */
+    isACWEnabled(): Promise<ACWEnabledStatus>;
 
     /**
      * This is an API that completes this contact entirely.

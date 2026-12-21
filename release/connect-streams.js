@@ -28,8 +28,8 @@ var ActivityRoutes = /*#__PURE__*/ function(ActivityRoutes) {
 }({});
 
 //# sourceMappingURL=routes.js.map
-// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 55 modules
-var lib_esm = __webpack_require__(185);
+// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 56 modules
+var lib_esm = __webpack_require__(421);
 // EXTERNAL MODULE: ./node_modules/lodash.debounce/index.js
 var lodash_debounce = __webpack_require__(181);
 var lodash_debounce_default = /*#__PURE__*/__webpack_require__.n(lodash_debounce);
@@ -162,8 +162,8 @@ __webpack_require__.d(__webpack_exports__, {
   contactNamespace: () => (/* reexport */ contactNamespace)
 });
 
-// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 55 modules
-var lib_esm = __webpack_require__(185);
+// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 56 modules
+var lib_esm = __webpack_require__(421);
 ;// ./node_modules/@amazon-connect/contact/lib-esm/namespace.js
 const contactNamespace = "aws.connect.contact";
 
@@ -187,6 +187,7 @@ var AgentRoutes = /*#__PURE__*/ function(AgentRoutes) {
     AgentRoutes["getRoutingProfileQueues"] = "agent/getRoutingProfileQueues";
     AgentRoutes["getAvailabilityState"] = "agent/getAvailabilityState";
     AgentRoutes["listSecurityProfilePermissions"] = "agent/listSecurityProfilePermissions";
+    AgentRoutes["getACWConfigurations"] = "agent/getACWConfigurations";
     return AgentRoutes;
 }({});
 var ContactRoutes = /*#__PURE__*/ function(ContactRoutes) {
@@ -222,7 +223,12 @@ var ContactRoutes = /*#__PURE__*/ function(ContactRoutes) {
     ContactRoutes["getParticipantState"] = "contact/getParticipantState";
     ContactRoutes["disconnectParticipant"] = "contact/disconnectParticipant";
     ContactRoutes["getContact"] = "contact/getContact";
+    ContactRoutes["getContactState"] = "contact/getContactState";
     ContactRoutes["listContacts"] = "contact/listContacts";
+    ContactRoutes["getInitiationMethod"] = "contact/getInitiationMethod";
+    ContactRoutes["enableACW"] = "contact/enableACW";
+    ContactRoutes["disableACW"] = "contact/disableACW";
+    ContactRoutes["isACWEnabled"] = "contact/isACWEnabled";
     return ContactRoutes;
 }({});
 
@@ -253,6 +259,7 @@ var ContactTopicKey = /*#__PURE__*/ function(ContactTopicKey) {
     ContactTopicKey["ParticipantAdded"] = "contact/participantAdded";
     ContactTopicKey["ParticipantDisconnected"] = "contact/participantDisconnected";
     ContactTopicKey["ParticipantStateChanged"] = "contact/participantStateChanged";
+    ContactTopicKey["ContactStateChanged"] = "contact/contactStateChanged";
     return ContactTopicKey;
 }({});
 
@@ -333,6 +340,25 @@ class AgentClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
    * @returns The current connection status and timestamp.
    */ getNetworkConnectionStatus() {
         return this.context.proxy.request(AgentRoutes.getNetworkConnectionStatus);
+    }
+    /**
+   * Returns the agent-level After Contact Work configuration for all channels,
+   * or for a specific channel if provided.
+   *
+   * @param channel - Optional channel filter. Must be uppercase
+   *   ("VOICE" | "CHAT" | "TASK" | "EMAIL"). If omitted, returns
+   *   configurations for all channels.
+   * @returns ACW configurations keyed by uppercase channel name. An absent
+   *   channel key means the agent has no configuration for that channel; note
+   *   that a channel whose mode is unset is reported as "ON", so `{}` and "ON"
+   *   both mean "not known to be ON_DEMAND". Only the VOICE entry can carry a
+   *   `callbackConfig`.
+   * @throws Rejects if a non-empty `channel` is not one of the uppercase
+   *   channel names.
+   */ getACWConfigurations(channel) {
+        return this.context.proxy.request(AgentRoutes.getACWConfigurations, {
+            channel
+        });
     }
     setAvailabilityState(agentStateARN) {
         return this.context.proxy.request(AgentRoutes.setAvailabilityState, {
@@ -803,10 +829,32 @@ class ContactClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
         });
     }
     /**
+   * Retrieves the current state of a specific contact.
+   * @param contactId - The unique identifier for the contact
+   * @returns The current contact state
+   */ getContactState(contactId) {
+        return this.context.proxy.request(ContactRoutes.getContactState, {
+            contactId
+        });
+    }
+    /**
    * Lists all contacts for the current agent.
    * @returns Promise resolving to array of contact information
    */ listContacts() {
         return this.context.proxy.request(ContactRoutes.listContacts);
+    }
+    /**
+   * Retrieves how a contact was initiated, such as an inbound call, an outbound call, or a
+   * transfer. New initiation methods may be added, so treat an unrecognized value as valid
+   * rather than assuming the documented set is exhaustive.
+   *
+   * @param contactId - The unique identifier for the contact.
+   * @returns The contact's initiation method.
+   */ async getInitiationMethod(contactId) {
+        const { initiationMethod } = await this.context.proxy.request(ContactRoutes.getInitiationMethod, {
+            contactId
+        });
+        return initiationMethod;
     }
     /**
    * Subscribes to participant added events.
@@ -868,6 +916,104 @@ class ContactClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
             parameter: participantId
         }, handler);
     }
+    /**
+   * Enables After Contact Work (ACW) for a specific contact while the agent is
+   * connected. Only valid while the contact is in the Connected state and the
+   * agent's ACW mode for the contact's channel is `ON_DEMAND` (see
+   * `AgentClient.getACWConfigurations`). Idempotent — resolves
+   * successfully when ACW is already enabled.
+   *
+   * The agent is normally shown a confirmation notification when the call
+   * resolves and a failure notification when it rejects, including when the
+   * change could not be confirmed but may still have been applied. Delivery is
+   * best effort, so reflect the promise outcome in your own UI if you need
+   * guaranteed feedback.
+   *
+   * @param contactId - The unique identifier for the contact
+   * @returns Promise resolving once ACW has been enabled for the contact
+   * @throws Rejects if the contact is not handled by the current agent, if it
+   *   is not in the Connected state, or if the agent's ACW mode for the
+   *   contact's channel is not `ON_DEMAND`. Also rejects if the change cannot
+   *   be confirmed, because it is not confirmed in time or the contact ends
+   *   first; it may still have been applied, so call `isACWEnabled` to read
+   *   the current state while the contact is still handled by the agent.
+   */ enableACW(contactId) {
+        return this.context.proxy.request(ContactRoutes.enableACW, {
+            contactId
+        });
+    }
+    /**
+   * Disables After Contact Work (ACW) for a contact previously enabled via
+   * `enableACW`. Only valid while the contact is in the Connected state.
+   *
+   * Note that under an agent-level `ON_DEMAND` mode, disabling a contact that
+   * was never enabled resolves successfully and produces the same disconnect
+   * outcome as not calling this at all — its purpose is to revert a prior
+   * `enableACW`.
+   *
+   * The agent is normally shown a confirmation notification when the call
+   * resolves and a failure notification when it rejects, including when the
+   * change could not be confirmed but may still have been applied. Delivery is
+   * best effort, so reflect the promise outcome in your own UI if you need
+   * guaranteed feedback.
+   *
+   * @param contactId - The unique identifier for the contact
+   * @returns Promise resolving once ACW has been disabled for the contact
+   * @throws Rejects if the contact is not handled by the current agent, if it
+   *   is not in the Connected state, or if the agent's ACW mode for the
+   *   contact's channel is not `ON_DEMAND`. Also rejects if the change cannot
+   *   be confirmed, because it is not confirmed in time or the contact ends
+   *   first; it may still have been applied, so call `isACWEnabled` to read
+   *   the current state while the contact is still handled by the agent.
+   */ disableACW(contactId) {
+        return this.context.proxy.request(ContactRoutes.disableACW, {
+            contactId
+        });
+    }
+    /**
+   * Checks whether ACW has been enabled for the given contact with
+   * `enableACW`. A contact that was never enabled, or was disabled with
+   * `disableACW`, reports `enabled: false`.
+   *
+   * The result reports the contact-level On Demand setting only, so it is
+   * meaningful when the agent's ACW mode for the contact's channel is
+   * `ON_DEMAND`. Under mode `ON` the contact enters ACW without `enableACW`,
+   * and under mode `OFF` it never does; both report `enabled: false`.
+   *
+   * This is a point-in-time read: the setting can also be changed by the agent
+   * or by another app while the contact is connected.
+   *
+   * @param contactId - The ID of the contact to check.
+   * @returns Promise resolving to an {@link IsACWEnabledResult} whose
+   *   `enabled` field is `true` when ACW is enabled for this contact.
+   * @throws Rejects if the contact is not handled by the current agent, for
+   *   example after it has been cleared. A contact that is in After Contact
+   *   Work is still handled by the agent.
+   */ isACWEnabled(contactId) {
+        return this.context.proxy.request(ContactRoutes.isACWEnabled, {
+            contactId
+        });
+    }
+    /**
+   * Subscribes to contact state change events.
+   * @param handler - Event handler function to call when contact state changes
+   * @param contactId - Optional contact ID to filter events for a specific contact
+   */ onContactStateChanged(handler, contactId) {
+        this.context.proxy.subscribe({
+            key: ContactTopicKey.ContactStateChanged,
+            parameter: contactId
+        }, handler);
+    }
+    /**
+   * Unsubscribes from contact state change events.
+   * @param handler - Event handler function to remove
+   * @param contactId - Optional contact ID to unsubscribe from specific contact events
+   */ offContactStateChanged(handler, contactId) {
+        this.context.proxy.unsubscribe({
+            key: ContactTopicKey.ContactStateChanged,
+            parameter: contactId
+        }, handler);
+    }
     constructor(config){
         super(contactNamespace, config);
     }
@@ -878,6 +1024,15 @@ class ContactClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
 /**
  * States that a contact can be in.
  */ var ContactStateType = /*#__PURE__*/ function(ContactStateType) {
+    ContactStateType["Incoming"] = "incoming";
+    ContactStateType["Pending"] = "pending";
+    ContactStateType["Connecting"] = "connecting";
+    ContactStateType["Connected"] = "connected";
+    ContactStateType["Missed"] = "missed";
+    ContactStateType["Rejected"] = "rejected";
+    ContactStateType["Error"] = "error";
+    ContactStateType["Ended"] = "ended";
+    ContactStateType["Paused"] = "paused";
     return ContactStateType;
 }({});
 /**
@@ -907,7 +1062,7 @@ class ContactClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
 
 /***/ },
 
-/***/ 185
+/***/ 421
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -921,7 +1076,7 @@ __webpack_require__.d(__webpack_exports__, {
   by: () => (/* reexport */ Proxy),
   Lz: () => (/* reexport */ getGlobalProvider),
   xQ: () => (/* reexport */ getOriginAndPath),
-  XL: () => (/* reexport */ (/* inlined export .sdkVersion */"1.0.15"))
+  XL: () => (/* reexport */ (/* inlined export .sdkVersion */"1.0.16"))
 });
 
 // UNUSED EXPORTS: AsyncEventEmitter, ConnectError, ConnectMetricRecorder, Context, DurationMetricRecorder, Emitter, EventEmitter, LogLevel, ModuleContext, RequestManager, SubscriptionHandlerRelay, SubscriptionMap, SubscriptionSet, TimeoutTracker, createLogMessage, createMetricMessage, createModuleProxy, createRequestMessage, deepClone, formatClientTimeoutError, generateStringId, generateUUID, handlerNotFoundResponseErrorKey, isAmazonConnectProvider, isClientTimeoutResponseError, isConnectError, isNoResultResponseError, logToConsole, noResultResponseErrorKey, resetGlobalProvider
@@ -1049,7 +1204,7 @@ function emitter_base_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 class EmitterBase {
     on(parameter, handler) {
         const set = this.events.get(parameter);
@@ -1105,7 +1260,7 @@ class AsyncEventEmitter extends EmitterBase {
 ;// ./node_modules/@amazon-connect/core/lib-esm/utility/emitter/emitter.js
 /* unused harmony import specifier */ var emitter_EmitterBase;
 
-class Emitter extends (/* unused pure expression or super */ null && (emitter_EmitterBase)) {
+class Emitter extends (/* unused pure expression or super */ null && (emitter_EmitterBase) || class {}) {
     emit(parameter) {
         for (const handler of this.getHandlers(parameter)){
             try {
@@ -1124,7 +1279,7 @@ class Emitter extends (/* unused pure expression or super */ null && (emitter_Em
 ;// ./node_modules/@amazon-connect/core/lib-esm/utility/emitter/event-emitter.js
 /* unused harmony import specifier */ var event_emitter_EmitterBase;
 
-class EventEmitter extends (/* unused pure expression or super */ null && (event_emitter_EmitterBase)) {
+class EventEmitter extends (/* unused pure expression or super */ null && (event_emitter_EmitterBase) || class {}) {
     emit(parameter, event) {
         const handlers = this.getHandlers(parameter);
         for (const handler of handlers){
@@ -1178,10 +1333,12 @@ function getOriginAndPath() {
 function createModuleProxy(proxy, namespace) {
     return {
         request: (command, data)=>proxy.request(namespace, command, data),
-        subscribe: (topic, handler)=>proxy.subscribe({
+        subscribe: (topic, handler, options)=>proxy.subscribe({
                 ...topic,
                 namespace
-            }, handler),
+            }, handler, {
+                options
+            }),
         unsubscribe: (topic, handler)=>proxy.unsubscribe({
                 ...topic,
                 namespace
@@ -1196,6 +1353,15 @@ function createModuleProxy(proxy, namespace) {
 }
 
 //# sourceMappingURL=module-proxy-factory.js.map
+;// ./node_modules/@amazon-connect/core/lib-esm/messaging/upstream-message-origin.js
+/**
+ * Tells a bare origin apart from a `ProxySubscribeParams` object. An origin
+ * always carries a string `_type`, and the params object never does.
+ */ function isUpstreamMessageOrigin(value) {
+    return typeof value === "object" && value !== null && typeof value._type === "string";
+}
+
+//# sourceMappingURL=upstream-message-origin.js.map
 ;// ./node_modules/@amazon-connect/core/lib-esm/messaging/subscription/subscription-handler-id-map.js
 function subscription_handler_id_map_define_property(obj, key, value) {
     if (key in obj) {
@@ -1208,7 +1374,7 @@ function subscription_handler_id_map_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 class SubscriptionHandlerIdMap {
     add(handler) {
         const existingId = this.idsByHandler.get(handler);
@@ -1386,7 +1552,7 @@ function subscription_manager_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 class SubscriptionManager {
     add(topic, handler) {
@@ -1466,10 +1632,16 @@ function duration_metric_recorder_define_property(obj, key, value) {
    * A transform that throws propagates to the caller and no metric is emitted,
    * so keep it simple and side-effect free.
    *
+   * A counter started with `performanceMeasure` also writes its
+   * `connect.span.<metricName>` measure once the metric is sent. A missing or
+   * failing `performance.measure` changes neither the metric nor the result.
+   *
    * @param {StopDurationCounterOptions} options - Emit-time overrides (optional)
    * @returns {durationCount: number} - The duration being recorded
    */ stopDurationCounter(options) {
-        const durationResult = Math.round(performance.now() - this.startTime);
+        // One reading sets both the published duration and the measure's end.
+        const endTime = performance.now();
+        const durationResult = Math.round(endTime - this.startTime);
         // Resolve before emitting so a throwing transform cannot emit a
         // half-transformed metric.
         const optionalDimensions = options?.optionalDimensions ? options.optionalDimensions({
@@ -1482,9 +1654,32 @@ function duration_metric_recorder_define_property(obj, key, value) {
             dimensions: this.dimensions,
             optionalDimensions
         });
+        if (this.performanceMeasure) {
+            this.writePerformanceMeasure(endTime);
+        }
         return {
             duration: durationResult
         };
+    }
+    /**
+   * Write the `connect.span.<metricName>` measure over the published reading,
+   * then clear it by name so long sessions do not grow the performance buffer.
+   */ writePerformanceMeasure(endTime) {
+        const measureName = `connect.span.${this.metricName}`;
+        try {
+            performance.measure(measureName, {
+                start: this.startTime,
+                end: endTime,
+                // A trace file carries `detail`, so it must never hold dimensions.
+                detail: {
+                    metricName: this.metricName
+                }
+            });
+            performance.clearMeasures(measureName);
+        } catch  {
+        // The metric is already sent. A missing or throwing User Timing API
+        // must not reach the caller.
+        }
     }
     /**
    * Constructor for DurationMetricRecorder
@@ -1492,6 +1687,7 @@ function duration_metric_recorder_define_property(obj, key, value) {
    * @param {string} metricName - The name of the duration metric
    * @param {Record<string, string>} dimensions - The dimensions of the duration metric with keys and values (optional)
    * @param {Record<string, string>} optionalDimensions - The optional dimensions of the duration metric with keys and values (optional)
+   * @param {boolean} performanceMeasure - Also write a `performance.measure` when the counter stops (optional, off by default)
    */ constructor({ sendMetric, metricName, metricOptions }){
         duration_metric_recorder_define_property(this, "sendMetric", void 0);
         duration_metric_recorder_define_property(this, "startTime", void 0);
@@ -1499,11 +1695,13 @@ function duration_metric_recorder_define_property(obj, key, value) {
         duration_metric_recorder_define_property(this, "unit", "Milliseconds");
         duration_metric_recorder_define_property(this, "dimensions", void 0);
         duration_metric_recorder_define_property(this, "optionalDimensions", void 0);
+        duration_metric_recorder_define_property(this, "performanceMeasure", void 0);
         this.sendMetric = sendMetric;
         this.startTime = performance.now();
         this.metricName = metricName;
         this.dimensions = metricOptions?.dimensions ? metricOptions.dimensions : {};
         this.optionalDimensions = metricOptions?.optionalDimensions ? metricOptions.optionalDimensions : {};
+        this.performanceMeasure = metricOptions?.performanceMeasure === true;
     }
 }
 
@@ -1553,7 +1751,7 @@ function connect_metric_recorder_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 
 /**
@@ -1695,6 +1893,94 @@ function connect_metric_recorder_define_property(obj, key, value) {
 
 
 //# sourceMappingURL=index.js.map
+;// ./node_modules/@amazon-connect/core/lib-esm/messaging/downstream-message-sanitizer.js
+const topicAllowList = {
+    namespace: true,
+    key: true,
+    parameter: true
+};
+const detailsAllowList = {
+    command: true,
+    topic: topicAllowList,
+    errorDetails: {
+        name: true,
+        errorKey: true,
+        timeoutDuration: true,
+        code: true,
+        status: true,
+        message: true,
+        reason: true,
+        stack: true,
+        contactId: true,
+        get details () {
+            return detailsAllowList;
+        }
+    }
+};
+const downstreamMessageAllowList = {
+    type: true,
+    connectionId: true,
+    targetProviderId: true,
+    requestId: true,
+    namespace: true,
+    command: true,
+    isError: true,
+    errorKey: true,
+    reason: true,
+    key: true,
+    isFatal: true,
+    stage: true,
+    instanceId: true,
+    status: {
+        initialized: true,
+        startTime: true
+    },
+    topic: topicAllowList,
+    handlerId: true,
+    overrideTimeoutMs: true,
+    details: detailsAllowList,
+    config: {
+        id: true,
+        arn: true,
+        name: true,
+        namespace: true
+    },
+    get message () {
+        return downstreamMessageAllowList;
+    }
+};
+/**
+ * Copies only allow-listed fields of a downstream message for logging. A key
+ * listed with `true` keeps its value; a key listed with a nested list keeps an
+ * object value, filtered by that list. Everything else is dropped.
+ */ function sanitizeDownstreamMessage(message) {
+    try {
+        return pickAllowed(message, downstreamMessageAllowList);
+    } catch (error) {
+        return {
+            messageDetails: "error when sanitizing downstream message",
+            errorName: error instanceof Error ? error.name : "UnknownError"
+        };
+    }
+}
+function pickAllowed(value, allowList) {
+    const picked = {};
+    for (const [key, field] of Object.entries(value)){
+        if (!Object.prototype.hasOwnProperty.call(allowList, key)) continue;
+        const rule = allowList[key];
+        if (rule === true) {
+            picked[key] = field;
+        } else if (isNonArrayObject(field)) {
+            picked[key] = pickAllowed(field, rule);
+        }
+    }
+    return picked;
+}
+function isNonArrayObject(value) {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+//# sourceMappingURL=downstream-message-sanitizer.js.map
 ;// ./node_modules/@amazon-connect/core/lib-esm/request/client-timeout-error.js
 const clientTimeoutResponseErrorKey = "clientTimeout";
 function formatClientTimeoutError(request, timeoutMs) {
@@ -1743,19 +2029,55 @@ function isClientTimeoutResponseError(err) {
 
 
 const DEFAULT_TIMEOUT_MS = 30 * 1000;
-function createRequestHandler(request, onStart, onTimeout) {
+/**
+ * A timer that runs this long after it was due did not run when it was due:
+ * the page was paused in between (a frozen or sleeping tab, a suspended
+ * machine), and anything the subject sent meanwhile is still queued behind
+ * the timer callback. A background tab that keeps running fires timers
+ * within about a second, apart from long chains of nested timers.
+ */ const PAUSED_PAGE_SLACK_MS = 2 * 1000;
+/**
+ * How long a request whose timer ran late stays open once the page runs
+ * again, so the answer queued behind the timer can land. The subject either
+ * answered during the pause or, when it was paused too, answers once its own
+ * backlog from the pause has drained; a subject that is really gone still
+ * times out, this much later.
+ */ const PAUSED_PAGE_GRACE_MS = 5 * 1000;
+function createRequestHandler(request, onStart, onTimeout, onPausedPage) {
     return new Promise((resolve, reject)=>{
         let isTimedOut = false;
         let timeoutMs = DEFAULT_TIMEOUT_MS;
-        const startTimeout = ()=>setTimeout(()=>{
-                onTimeout({
+        const timeOut = ()=>{
+            onTimeout({
+                timeoutMs,
+                request
+            });
+            // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
+            reject(formatClientTimeoutError(request, timeoutMs));
+            isTimedOut = true;
+        };
+        const startTimeout = ()=>{
+            // Wall clock, deliberately: a monotonic clock may stand still while the
+            // machine sleeps, and that is one of the pauses this has to notice.
+            const dueAt = Date.now() + timeoutMs;
+            return setTimeout(()=>{
+                const lateMs = Date.now() - dueAt;
+                if (lateMs < PAUSED_PAGE_SLACK_MS) {
+                    timeOut();
+                    return;
+                }
+                // The page did not run when this timer was due, so the subject's
+                // answer may be sitting in the queue right behind this callback. Hold
+                // the request open for one grace, once per wait, before failing it.
+                timeout = setTimeout(timeOut, PAUSED_PAGE_GRACE_MS);
+                onPausedPage?.({
                     timeoutMs,
+                    lateMs,
+                    graceMs: PAUSED_PAGE_GRACE_MS,
                     request
                 });
-                // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
-                reject(formatClientTimeoutError(request, timeoutMs));
-                isTimedOut = true;
             }, timeoutMs);
+        };
         let timeout = startTimeout();
         const handleResponse = (msg)=>{
             clearTimeout(timeout);
@@ -1795,13 +2117,14 @@ function request_manager_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
+
 
 
 class RequestManager {
     processRequest(request) {
         const { requestId } = request;
-        return createRequestHandler(request, (control)=>this.requestMap.set(requestId, control), ({ request, timeoutMs })=>this.handleTimeout(request, timeoutMs));
+        return createRequestHandler(request, (control)=>this.requestMap.set(requestId, control), ({ request, timeoutMs })=>this.handleTimeout(request, timeoutMs), ({ request, timeoutMs, lateMs, graceMs })=>this.handlePausedPage(request, timeoutMs, lateMs, graceMs));
     }
     processResponse(response) {
         const { requestId } = response;
@@ -1809,7 +2132,7 @@ class RequestManager {
         if (!control) {
             // The proxy is implemented such that this should never happen
             this.logger.error("Returned a response message with no handler", {
-                message: response
+                message: sanitizeDownstreamMessage(response)
             });
             return;
         }
@@ -1873,6 +2196,24 @@ class RequestManager {
             timeoutMs
         });
     }
+    /**
+   * Reports a request whose timer ran well after it was due because the page
+   * was paused in between. The request stays tracked while it is held open
+   * for the grace: it either completes as usual or reaches
+   * {@link handleTimeout} when the grace runs out.
+   */ handlePausedPage(request, timeoutMs, lateMs, graceMs) {
+        const { requestId, namespace, command } = request;
+        this.logger.warn("Request timer ran late on a paused page, holding the request open", {
+            requestId,
+            namespace,
+            command,
+            timeoutMs,
+            lateMs,
+            graceMs
+        }, {
+            duplicateMessageToConsole: true
+        });
+    }
     constructor(provider){
         request_manager_define_property(this, "requestMap", void 0);
         request_manager_define_property(this, "logger", void 0);
@@ -1910,55 +2251,6 @@ function createRequestMessage(namespace, command, data, messageOrigin) {
 
 
 //# sourceMappingURL=index.js.map
-;// ./node_modules/@amazon-connect/core/lib-esm/messaging/downstream-message-sanitizer.js
-function sanitizeDownstreamMessage(message) {
-    try {
-        switch(message.type){
-            case "acknowledge":
-            case "error":
-            case "childConnectionClose":
-            case "requestTimeoutOverride":
-                return message;
-            case "childDownstreamMessage":
-                return {
-                    ...message,
-                    message: sanitizeDownstreamMessage(message.message)
-                };
-            case "publish":
-                {
-                    const { data, ...other } = message;
-                    return {
-                        ...other
-                    };
-                }
-            case "response":
-                {
-                    if (message.isError) return {
-                        ...message,
-                        details: {
-                            command: message.details.command
-                        }
-                    };
-                    else {
-                        const { data, ...other } = message;
-                        return {
-                            ...other
-                        };
-                    }
-                }
-            default:
-                return message;
-        }
-    } catch (error) {
-        return {
-            messageDetails: "error when sanitizing downstream message",
-            message,
-            error
-        };
-    }
-}
-
-//# sourceMappingURL=downstream-message-sanitizer.js.map
 ;// ./node_modules/@amazon-connect/core/lib-esm/proxy/channel-manager.js
 function channel_manager_define_property(obj, key, value) {
     if (key in obj) {
@@ -1971,7 +2263,7 @@ function channel_manager_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 /**
  * Manages communication channels between the proxy and child entities.
@@ -2282,7 +2574,7 @@ function error_service_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 class ErrorService {
     invoke(error) {
         const { message, key, details, isFatal, connectionStatus } = error;
@@ -2342,7 +2634,7 @@ function health_check_manager_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 class HealthCheckManager {
     get status() {
@@ -2503,7 +2795,7 @@ function proxy_connection_status_manager_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 class ProxyConnectionStatusManager {
     getStatus() {
         return this.status;
@@ -2564,7 +2856,8 @@ function proxy_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
+
 
 
 
@@ -2584,13 +2877,23 @@ class Proxy {
         this.sendOrQueueMessageToSubject(msg);
         return resp;
     }
-    subscribe(topic, handler, origin) {
+    subscribe(topic, handler, originOrParams) {
+        // A bare origin always carries a string _type, and the params object
+        // never does, so the check holds whatever keys the options contain.
+        const { origin, options } = isUpstreamMessageOrigin(originOrParams) ? {
+            origin: originOrParams
+        } : originOrParams ?? {};
         const { handlerId } = this.subscriptions.add(topic, handler);
+        // Options are one-shot. They go out on this message only and are not
+        // stored, so restoreAllHandler resends the subscription without them.
         const msg = {
             type: "subscribe",
             topic,
             messageOrigin: origin ?? this.getUpstreamMessageOrigin(),
-            handlerId
+            handlerId,
+            ...options && {
+                options
+            }
         };
         this.sendOrQueueMessageToSubject(msg);
     }
@@ -3023,7 +3326,7 @@ function subscription_handler_relay_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 class SubscriptionHandlerRelay {
     get supportsParameter() {
@@ -3139,7 +3442,7 @@ function timeout_tracker_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 class TimeoutTracker {
     static start(onCancelled, ms) {
         return new TimeoutTracker(onCancelled, ms);
@@ -3321,7 +3624,7 @@ function connect_logger_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 
 
@@ -3460,7 +3763,7 @@ function provider_base_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 
 
@@ -3553,7 +3856,7 @@ function module_context_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 
 class ModuleContext {
@@ -3616,7 +3919,7 @@ function context_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 class Context {
     getProvider() {
@@ -3664,7 +3967,7 @@ function connect_client_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 class ConnectClient {
     constructor(namespace, config){
         connect_client_define_property(this, "context", void 0);
@@ -3725,8 +4028,8 @@ __webpack_require__.d(__webpack_exports__, {
   GlobalResiliencyRegion: () => (/* reexport */ GlobalResiliencyRegion)
 });
 
-// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 55 modules
-var lib_esm = __webpack_require__(185);
+// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 56 modules
+var lib_esm = __webpack_require__(421);
 ;// ./node_modules/@amazon-connect/site/lib-esm/proxy/site-proxy.js
 function _define_property(obj, key, value) {
     if (key in obj) {
@@ -3739,7 +4042,7 @@ function _define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 class SiteProxy extends lib_esm/* Proxy */.by {
     initProxy() {
         this.status.update({
@@ -3876,7 +4179,7 @@ function streams_site_proxy_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 class StreamsSiteProxy extends SiteProxy {
     get proxyType() {
@@ -3892,7 +4195,7 @@ class StreamsSiteProxy extends SiteProxy {
         return {
             _type: "streams-site",
             providerId: this.provider.id,
-            ...(0,lib_esm/* getOriginAndPath */.xQ)()
+            ...lib_esm/* getOriginAndPath */.xQ()
         };
     }
     verifyEventSource(evt) {
@@ -3939,7 +4242,7 @@ class AmazonConnectStreamsSite extends lib_esm/* AmazonConnectProviderBase */.Lt
         };
     }
     static get default() {
-        return (0,lib_esm/* getGlobalProvider */.Lz)("AmazonConnectStreamsSite has not been initialized");
+        return lib_esm/* getGlobalProvider */.Lz("AmazonConnectStreamsSite has not been initialized");
     }
     setCCPIframe(iframe) {
         this.getProxy().setCCPIframe(iframe);
@@ -3973,7 +4276,7 @@ function regional_proxy_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 class RegionalProxy extends SiteProxy {
     get proxyType() {
@@ -4063,7 +4366,7 @@ function global_resiliency_proxy_define_property(obj, key, value) {
     } else obj[key] = value;
     return obj;
 }
-;
+
 
 
 
@@ -4146,7 +4449,7 @@ class GlobalResiliencyProxy extends lib_esm/* Proxy */.by {
         return {
             _type: "global-resiliency-streams-site",
             providerId: this.provider.id,
-            ...(0,lib_esm/* getOriginAndPath */.xQ)(),
+            ...lib_esm/* getOriginAndPath */.xQ(),
             activeRegion: this.activeRegion
         };
     }
@@ -4196,7 +4499,7 @@ class AmazonConnectGRStreamsSite extends lib_esm/* AmazonConnectProviderBase */.
         };
     }
     static get default() {
-        return (0,lib_esm/* getGlobalProvider */.Lz)("AmazonConnectGRStreamsSite has not been initialized");
+        return lib_esm/* getGlobalProvider */.Lz("AmazonConnectGRStreamsSite has not been initialized");
     }
     // This should be called for each region on startup
     setCCPIframe(iframe) {
@@ -4283,8 +4586,8 @@ var UserRoutes = /*#__PURE__*/ function(UserRoutes) {
 }({});
 
 //# sourceMappingURL=routes.js.map
-// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 55 modules
-var lib_esm = __webpack_require__(185);
+// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 56 modules
+var lib_esm = __webpack_require__(421);
 ;// ./node_modules/@amazon-connect/user/lib-esm/topic-keys.js
 var UserTopicKey = /*#__PURE__*/ function(UserTopicKey) {
     UserTopicKey["LanguageChanged"] = "languageChange";
@@ -4433,6 +4736,15 @@ var VoiceRoutes = /*#__PURE__*/ function(VoiceRoutes) {
     VoiceRoutes["isSelfOnHold"] = "voice/isSelfOnHold";
     VoiceRoutes["canResumeSelf"] = "voice/canResumeSelf";
     VoiceRoutes["canResumeParticipant"] = "voice/canResumeParticipant";
+    VoiceRoutes["isSelfMuted"] = "voice/isSelfMuted";
+    VoiceRoutes["sendDigits"] = "voice/sendDigits";
+    VoiceRoutes["muteSelf"] = "voice/muteSelf";
+    VoiceRoutes["unmuteSelf"] = "voice/unmuteSelf";
+    VoiceRoutes["getDeskPhoneExtension"] = "voice/getDeskPhoneExtension";
+    VoiceRoutes["setDeskPhoneExtension"] = "voice/setDeskPhoneExtension";
+    VoiceRoutes["getPhoneType"] = "voice/getPhoneType";
+    VoiceRoutes["setPhoneType"] = "voice/setPhoneType";
+    VoiceRoutes["isPhoneTypeRestricted"] = "voice/isPhoneTypeRestricted";
     VoiceRoutes["getVoiceEnhancementMode"] = "voice/getVoiceEnhancementMode";
     VoiceRoutes["setVoiceEnhancementMode"] = "voice/setVoiceEnhancementMode";
     VoiceRoutes["getVoiceEnhancementPaths"] = "voice/getVoiceEnhancementPaths";
@@ -4449,12 +4761,15 @@ var VoiceTopicKeys = /*#__PURE__*/ function(VoiceTopicKeys) {
     VoiceTopicKeys["SelfResume"] = "voice/selfResume";
     VoiceTopicKeys["CanResumeSelfChanged"] = "voice/canResumeSelfChanged";
     VoiceTopicKeys["CanResumeParticipantChanged"] = "voice/canResumeParticipantChanged";
+    VoiceTopicKeys["SelfMuted"] = "voice/selfMuted";
+    VoiceTopicKeys["SelfUnmuted"] = "voice/selfUnmuted";
+    VoiceTopicKeys["PhoneTypeChanged"] = "voice/phoneTypeChanged";
     return VoiceTopicKeys;
 }({});
 
 //# sourceMappingURL=topic-keys.js.map
-// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 55 modules
-var lib_esm = __webpack_require__(185);
+// EXTERNAL MODULE: ./node_modules/@amazon-connect/core/lib-esm/index.js + 56 modules
+var lib_esm = __webpack_require__(421);
 ;// ./node_modules/@amazon-connect/voice/lib-esm/voice-client.js
 
 
@@ -4708,6 +5023,159 @@ class VoiceClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
         this.context.proxy.unsubscribe({
             key: VoiceTopicKeys.CanResumeParticipantChanged,
             parameter: participantId
+        }, handler);
+    }
+    /**
+   * Returns whether the current user's participant is muted on a contact. Each contact has
+   * multiple participants, and this reports specifically the participant associated with the
+   * current user, allowing specification by contact rather than participant ID.
+   *
+   * @param contactId - The unique identifier for the contact.
+   */ async isSelfMuted(contactId) {
+        const { isMuted } = await this.context.proxy.request(VoiceRoutes.isSelfMuted, {
+            contactId
+        });
+        return isMuted;
+    }
+    /**
+   * Sends DTMF digits during an active voice connection for IVR navigation or other telephony
+   * operations.
+   *
+   * @param contactId - The unique identifier for the contact.
+   * @param digits - The DTMF digits to send (0-9, *, #).
+   */ async sendDigits(contactId, digits) {
+        return this.context.proxy.request(VoiceRoutes.sendDigits, {
+            contactId,
+            digits
+        });
+    }
+    /**
+   * Mutes the current user's participant on a contact. Each contact has multiple participants,
+   * and this mutes specifically the participant associated with the current user, allowing
+   * specification by contact rather than participant ID.
+   *
+   * @param contactId - The unique identifier for the contact.
+   */ async muteSelf(contactId) {
+        return this.context.proxy.request(VoiceRoutes.muteSelf, {
+            contactId
+        });
+    }
+    /**
+   * Unmutes the current user's participant on a contact. Each contact has multiple participants,
+   * and this unmutes specifically the participant associated with the current user, allowing
+   * specification by contact rather than participant ID.
+   *
+   * @param contactId - The unique identifier for the contact.
+   */ async unmuteSelf(contactId) {
+        return this.context.proxy.request(VoiceRoutes.unmuteSelf, {
+            contactId
+        });
+    }
+    /**
+   * Retrieves the deskphone extension configured for the current user.
+   *
+   * @returns The current user's deskphone extension number.
+   */ async getDeskPhoneExtension() {
+        const { extension } = await this.context.proxy.request(VoiceRoutes.getDeskPhoneExtension);
+        return extension;
+    }
+    /**
+   * Configures the deskphone extension for the current user. The extension is a phone number in
+   * E.164 format, such as `+12065550100`.
+   *
+   * @param extension - The deskphone extension number to set.
+   */ async setDeskPhoneExtension(extension) {
+        return this.context.proxy.request(VoiceRoutes.setDeskPhoneExtension, {
+            extension
+        });
+    }
+    /**
+   * Whether the agent takes calls on the softphone or on a desk phone.
+   */ async getPhoneType() {
+        const { phoneType } = await this.context.proxy.request(VoiceRoutes.getPhoneType);
+        return phoneType;
+    }
+    /**
+   * Configures the current user's phone type preference (softphone or deskPhone).
+   *
+   * @param phoneType - The phone type to set.
+   */ async setPhoneType(phoneType) {
+        return this.context.proxy.request(VoiceRoutes.setPhoneType, {
+            phoneType
+        });
+    }
+    /**
+   * Checks whether the agent's security profile restricts changing the phone type. When `true`,
+   * the phone type setting should be treated as read-only in the UI.
+   *
+   * @returns Result of checking whether the agent's phone type setting is restricted.
+   */ async isPhoneTypeRestricted() {
+        return this.context.proxy.request(VoiceRoutes.isPhoneTypeRestricted);
+    }
+    /**
+   * Emits when the current user's participant is muted on a contact. Each contact has multiple
+   * participants, and this event fires specifically when the participant associated with the
+   * current user is muted, allowing specification by contact rather than participant ID.
+   *
+   * @param handler - Invoked each time the event fires.
+   * @param contactId - When supplied, events are only emitted for this contact.
+   */ onSelfMuted(handler, contactId) {
+        this.context.proxy.subscribe({
+            key: VoiceTopicKeys.SelfMuted,
+            parameter: contactId
+        }, handler);
+    }
+    /**
+   * Removes a handler registered with onSelfMuted.
+   *
+   * @param handler - The handler passed to onSelfMuted.
+   * @param contactId - When supplied, events are only emitted for this contact.
+   */ offSelfMuted(handler, contactId) {
+        this.context.proxy.unsubscribe({
+            key: VoiceTopicKeys.SelfMuted,
+            parameter: contactId
+        }, handler);
+    }
+    /**
+   * Emits when the current user's participant is unmuted on a contact. Each contact has multiple
+   * participants, and this event fires specifically when the participant associated with the
+   * current user is unmuted, allowing specification by contact rather than participant ID.
+   *
+   * @param handler - Invoked each time the event fires.
+   * @param contactId - When supplied, events are only emitted for this contact.
+   */ onSelfUnmuted(handler, contactId) {
+        this.context.proxy.subscribe({
+            key: VoiceTopicKeys.SelfUnmuted,
+            parameter: contactId
+        }, handler);
+    }
+    /**
+   * Removes a handler registered with onSelfUnmuted.
+   *
+   * @param handler - The handler passed to onSelfUnmuted.
+   * @param contactId - When supplied, events are only emitted for this contact.
+   */ offSelfUnmuted(handler, contactId) {
+        this.context.proxy.unsubscribe({
+            key: VoiceTopicKeys.SelfUnmuted,
+            parameter: contactId
+        }, handler);
+    }
+    /**
+   * Emits when the agent's phone type changes (softphone ↔ deskPhone).
+   *
+   * @param handler - Invoked each time the event fires.
+   */ onPhoneTypeChanged(handler) {
+        this.context.proxy.subscribe({
+            key: VoiceTopicKeys.PhoneTypeChanged
+        }, handler);
+    }
+    /**
+   * Removes a handler registered with onPhoneTypeChanged.
+   *
+   * @param handler - The handler passed to onPhoneTypeChanged.
+   */ offPhoneTypeChanged(handler) {
+        this.context.proxy.unsubscribe({
+            key: VoiceTopicKeys.PhoneTypeChanged
         }, handler);
     }
     constructor(config){
@@ -7130,6 +7598,23 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   Agent.prototype.getVoiceEnhancementMode = function () {
     return this.getConfiguration().voiceEnhancementMode;
   };
+
+  /**
+   * Returns the agent's after contact work (ACW) configuration for all channels, or for one
+   * channel.
+   *
+   * @param channel Optional channel: "VOICE", "CHAT", "TASK" or "EMAIL", in uppercase or
+   *   lowercase. If omitted or null, the configurations of all channels are returned.
+   * @returns {Promise} A promise that resolves to the ACW configurations, keyed by uppercase
+   *   channel name.
+   */
+  Agent.prototype.getACWConfigurations = function (channel) {
+    var self = this;
+    var normalized = typeof channel === 'string' ? channel.toUpperCase() : channel === null ? undefined : channel;
+    return Promise.resolve().then(function () {
+      return self._getSDKClient().getACWConfigurations(normalized);
+    });
+  };
   Agent.prototype.getChannelConcurrency = function (channel) {
     var channelConcurrencyMap = this.getRoutingProfile().channelConcurrencyMap;
     if (!channelConcurrencyMap) {
@@ -7850,6 +8335,66 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     client.call(connect.ClientMethods.CLEAR_CONTACT, {
       contactId: this.getContactId()
     }, callbacks);
+  };
+
+  /**
+   * Runs an after contact work (ACW) request and settles its success or failure callback. Any
+   * failure, including one raised before the request is sent, reaches the failure callback. A
+   * throw inside a callback is logged and does not reach the other callback.
+   */
+  var settleACWRequest = function settleACWRequest(sendRequest, callbacks, label) {
+    void Promise.resolve().then(sendRequest).then(function (data) {
+      if (callbacks && typeof callbacks.success === 'function') {
+        connect.invokeSafely(callbacks.success, [data], label + ' success');
+      }
+    }, function (err) {
+      if (callbacks && typeof callbacks.failure === 'function') {
+        connect.invokeSafely(callbacks.failure, [err], label + ' failure');
+      }
+    });
+  };
+
+  /**
+   * Enables after contact work (ACW) for this contact while the agent is connected to it, so the
+   * contact enters ACW when it ends. Only valid while the contact is in the Connected state and
+   * the agent's ACW mode for the contact's channel is ON_DEMAND. If ACW is already enabled, the
+   * request succeeds and changes nothing.
+   *
+   * @param callbacks Success and failure callbacks. failure receives the error, usually an Error.
+   */
+  Contact.prototype.enableACW = function (callbacks) {
+    var self = this;
+    settleACWRequest(function () {
+      return self._getSDKClient().enableACW(self.getContactId());
+    }, callbacks, 'contact.enableACW');
+  };
+
+  /**
+   * Disables after contact work (ACW) for this contact, so the contact does not enter ACW when it
+   * ends, whether this application, another application or the agent enabled it. Only valid while
+   * the contact is in the Connected state and the agent's ACW mode for the contact's channel is
+   * ON_DEMAND. If ACW was never enabled for the contact, the request succeeds and changes nothing.
+   *
+   * @param callbacks Success and failure callbacks. failure receives the error, usually an Error.
+   */
+  Contact.prototype.disableACW = function (callbacks) {
+    var self = this;
+    settleACWRequest(function () {
+      return self._getSDKClient().disableACW(self.getContactId());
+    }, callbacks, 'contact.disableACW');
+  };
+
+  /**
+   * Checks whether after contact work (ACW) is enabled for this contact.
+   *
+   * @returns {Promise} A promise that resolves to { enabled }, where enabled is true when ACW is
+   *   enabled for this contact.
+   */
+  Contact.prototype.isACWEnabled = function () {
+    var self = this;
+    return Promise.resolve().then(function () {
+      return self._getSDKClient().isACWEnabled(self.getContactId());
+    });
   };
   Contact.prototype.notifyIssue = function (issueCode, description, callbacks) {
     var client = connect.core.getClient();
@@ -13754,7 +14299,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   connect.core = {};
   connect.globalResiliency = connect.globalResiliency || {};
   connect.core.initialized = false;
-  connect.version = "2.31.2";
+  connect.version = "2.32.0";
   connect.outerContextStreamsVersion = null;
   connect.initCCPParams = null;
   connect.containerDiv = null;
@@ -25056,17 +25601,17 @@ module.exports = debounce;
 /******/ 	});
 /************************************************************************/
 /******/ 	// The module cache
-/******/ 	const __webpack_module_cache__ = {};
+/******/ 	var __webpack_module_cache__ = {};
 /******/ 	
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
 /******/ 		// Check if module is in cache
-/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
 /******/ 		if (cachedModule !== undefined) {
 /******/ 			return cachedModule.exports;
 /******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
-/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
 /******/ 			// no module.id needed
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
@@ -25086,7 +25631,7 @@ module.exports = debounce;
 /******/ 	/* webpack/runtime/compat get default export */
 /******/ 	// getDefaultExport function for compatibility with non-harmony modules
 /******/ 	__webpack_require__.n = (module) => {
-/******/ 		const getter = module && module.__esModule ?
+/******/ 		var getter = module && module.__esModule ?
 /******/ 			() => (module['default']) :
 /******/ 			() => (module);
 /******/ 		__webpack_require__.d(getter, { a: getter });
@@ -25118,9 +25663,7 @@ module.exports = debounce;
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
 /******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = (exports) => {
-/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
-/******/ 	};
+/******/ 	__webpack_require__.r = (exports) => (Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } }));
 /******/ 	
 /************************************************************************/
 /******/ 	

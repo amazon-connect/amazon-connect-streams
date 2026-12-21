@@ -905,6 +905,30 @@ Gets the voice/audio enhancement mode of the user that's currently logged in. Th
 For more details on the feature, follow the documentation here: [1](https://docs.aws.amazon.com/connect/latest/adminguide/audio-enhancement.html), [2](https://docs.aws.amazon.com/agentworkspace/latest/devguide/3P-apps-voice-requests-setvoiceenhancementmode.html). 
 
 
+### `agent.getACWConfigurations()`
+```js
+agent.getACWConfigurations("VOICE").then(function (configs) {
+  // { VOICE: { acwMode: "ON_DEMAND", callbackConfig: { acwMode: "OFF" } } }
+  if (configs.VOICE && configs.VOICE.acwMode === "ON_DEMAND") {
+    // Show a control that calls contact.enableACW() and contact.disableACW()
+  }
+});
+```
+Returns a promise that resolves to the agent's after contact work (ACW) configuration, keyed by
+uppercase channel name. Pass `"VOICE"`, `"CHAT"`, `"TASK"` or `"EMAIL"` (uppercase or lowercase)
+to get one channel, or no argument or `null` to get every channel. The promise rejects for any
+other non-empty channel name.
+
+Each channel's `acwMode` is one of:
+
+- `ON`: the contact enters ACW when it ends.
+- `ON_DEMAND`: ACW is off for each contact by default. The contact enters ACW only if ACW is
+  enabled for it before it ends, for example with `contact.enableACW()`.
+- `OFF`: the contact never enters ACW.
+
+A channel can be absent from the result. A channel whose mode is unset is reported as `ON`. On
+`VOICE`, `callbackConfig` is present when a mode is configured for agent-first callback contacts.
+
 ### `agent.setConfiguration()`
 ```js
 var config = agent.getConfiguration();
@@ -1591,6 +1615,59 @@ when the contact is no longer actively being worked on (i.e. it's one of ERROR, 
 It works for both monitoring and non-monitoring connections.
 
 Optional success and failure callbacks can be provided to determine if the operation was successful.
+
+### `contact.enableACW()`
+```js
+contact.enableACW({
+   success: function() { /* ... */ },
+   failure: function(err) { /* ... */ }
+});
+```
+Enables after contact work (ACW) for the contact while the agent is connected to it, so the
+contact enters ACW when it ends. Use this when the agent's ACW mode for the contact's channel is
+`ON_DEMAND` (see `agent.getACWConfigurations()`). If ACW is already enabled for the contact, the
+request succeeds and changes nothing.
+
+The request fails if the contact is not handled by the agent, if it is not in the Connected
+state, or if the agent's ACW mode for its channel is not `ON_DEMAND`. It also fails if the change
+cannot be confirmed in time, or the contact ends first; the change may still have been applied,
+so call `contact.isACWEnabled()` to read the current state. The agent is normally shown a
+confirmation or failure notification for each request.
+
+Optional success and failure callbacks can be provided to determine if the operation was successful.
+The failure callback receives the error.
+
+### `contact.disableACW()`
+```js
+contact.disableACW({
+   success: function() { /* ... */ },
+   failure: function(err) { /* ... */ }
+});
+```
+Disables after contact work (ACW) for the contact, so the contact does not enter ACW when it ends.
+Use it to turn ACW off again for a contact, whether your application, another application or the
+agent enabled it. It is valid only when the agent's ACW mode for the contact's channel is
+`ON_DEMAND`. If ACW was never enabled for the contact, the request succeeds and changes nothing.
+
+The request fails in the same cases as `contact.enableACW()`.
+
+Optional success and failure callbacks can be provided to determine if the operation was successful.
+The failure callback receives the error.
+
+### `contact.isACWEnabled()`
+```js
+contact.isACWEnabled().then(function (result) {
+  // { enabled: true }
+});
+```
+Returns a promise that resolves to `{ enabled }`, where `enabled` is `true` when ACW is enabled for
+the contact. It reports the contact's own setting, so it is meaningful when the agent's ACW mode
+for the channel is `ON_DEMAND`: under `ON` the contact enters ACW without being enabled, and under
+`OFF` it never does, and both report `false`. This is a point-in-time read: the agent or another
+application can change the setting while the contact is connected.
+
+The promise rejects if the contact is no longer handled by the agent, for example after it has
+been cleared. A contact in ACW is still handled by the agent.
 
 ### `contact.complete()` (DEPRECATED)
 ```js
