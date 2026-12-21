@@ -1,5 +1,29 @@
 # CHANGELOG.md
 
+## [2.32.0] - 2026-12-21
+Add the on-demand after contact work (ACW) APIs. The bundles are built with Connect SDK 1.0.16.
+
+src/api.js
+  - Add contact.enableACW(callbacks) and contact.disableACW(callbacks), which turn after contact
+    work on or off for a connected contact when the agent's ACW mode for its channel is
+    ON_DEMAND. The failure callback receives the error.
+  - Add contact.isACWEnabled(), which resolves to { enabled }, whether ACW is enabled for the
+    contact.
+  - Add agent.getACWConfigurations(channel), which resolves to the agent's ACW mode per channel,
+    keyed by uppercase channel name ("VOICE", "CHAT", "TASK", "EMAIL"). The channel argument may
+    be uppercase or lowercase, or omitted or null for every channel.
+
+src/index.d.ts
+  - Declare the four APIs and the types ACWMode, ACWChannel, ACWConfigurations, ChannelACWConfig,
+    CallbackACWConfig, ACWRequestCallbacks, ACWRequestError and ACWEnabledStatus.
+
+Documentation.md
+  - Document the four APIs.
+
+package.json
+  - Move the @amazon-connect/* dependencies from 1.0.15 to 1.0.16. The ACW APIs need
+    @amazon-connect/contact 1.0.16.
+
 ## [2.31.2] - 2026-12-15
 Keep more contact data out of Streams logs, and log when the voice enhancement audio stops.
 

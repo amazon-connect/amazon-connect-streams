@@ -737,6 +737,23 @@
     return this.getConfiguration().voiceEnhancementMode;
   };
 
+  /**
+   * Returns the agent's after contact work (ACW) configuration for all channels, or for one
+   * channel.
+   *
+   * @param channel Optional channel: "VOICE", "CHAT", "TASK" or "EMAIL", in uppercase or
+   *   lowercase. If omitted or null, the configurations of all channels are returned.
+   * @returns {Promise} A promise that resolves to the ACW configurations, keyed by uppercase
+   *   channel name.
+   */
+  Agent.prototype.getACWConfigurations = function (channel) {
+    var self = this;
+    var normalized = typeof channel === 'string' ? channel.toUpperCase() : (channel === null ? undefined : channel);
+    return Promise.resolve().then(function () {
+      return self._getSDKClient().getACWConfigurations(normalized);
+    });
+  };
+
   Agent.prototype.getChannelConcurrency = function (channel) {
     var channelConcurrencyMap = this.getRoutingProfile().channelConcurrencyMap;
     if (!channelConcurrencyMap) {
@@ -1517,6 +1534,69 @@
     client.call(connect.ClientMethods.CLEAR_CONTACT, {
       contactId: this.getContactId()
     }, callbacks);
+  };
+
+  /**
+   * Runs an after contact work (ACW) request and settles its success or failure callback. Any
+   * failure, including one raised before the request is sent, reaches the failure callback. A
+   * throw inside a callback is logged and does not reach the other callback.
+   */
+  var settleACWRequest = function (sendRequest, callbacks, label) {
+    void Promise.resolve().then(sendRequest).then(
+      function (data) {
+        if (callbacks && typeof callbacks.success === 'function') {
+          connect.invokeSafely(callbacks.success, [data], label + ' success');
+        }
+      },
+      function (err) {
+        if (callbacks && typeof callbacks.failure === 'function') {
+          connect.invokeSafely(callbacks.failure, [err], label + ' failure');
+        }
+      }
+    );
+  };
+
+  /**
+   * Enables after contact work (ACW) for this contact while the agent is connected to it, so the
+   * contact enters ACW when it ends. Only valid while the contact is in the Connected state and
+   * the agent's ACW mode for the contact's channel is ON_DEMAND. If ACW is already enabled, the
+   * request succeeds and changes nothing.
+   *
+   * @param callbacks Success and failure callbacks. failure receives the error, usually an Error.
+   */
+  Contact.prototype.enableACW = function (callbacks) {
+    var self = this;
+    settleACWRequest(function () {
+      return self._getSDKClient().enableACW(self.getContactId());
+    }, callbacks, 'contact.enableACW');
+  };
+
+  /**
+   * Disables after contact work (ACW) for this contact, so the contact does not enter ACW when it
+   * ends, whether this application, another application or the agent enabled it. Only valid while
+   * the contact is in the Connected state and the agent's ACW mode for the contact's channel is
+   * ON_DEMAND. If ACW was never enabled for the contact, the request succeeds and changes nothing.
+   *
+   * @param callbacks Success and failure callbacks. failure receives the error, usually an Error.
+   */
+  Contact.prototype.disableACW = function (callbacks) {
+    var self = this;
+    settleACWRequest(function () {
+      return self._getSDKClient().disableACW(self.getContactId());
+    }, callbacks, 'contact.disableACW');
+  };
+
+  /**
+   * Checks whether after contact work (ACW) is enabled for this contact.
+   *
+   * @returns {Promise} A promise that resolves to { enabled }, where enabled is true when ACW is
+   *   enabled for this contact.
+   */
+  Contact.prototype.isACWEnabled = function () {
+    var self = this;
+    return Promise.resolve().then(function () {
+      return self._getSDKClient().isACWEnabled(self.getContactId());
+    });
   };
 
   Contact.prototype.notifyIssue = function (issueCode, description, callbacks) {

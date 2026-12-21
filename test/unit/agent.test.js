@@ -361,6 +361,76 @@ describe('Agent APIs', () => {
     });
   });
 
+  describe('agent.getACWConfigurations', () => {
+    let getACWConfigurations;
+
+    beforeEach(() => {
+      getACWConfigurations = jest.fn();
+      jest.spyOn(agent, '_getSDKClient').mockReturnValue({ getACWConfigurations });
+    });
+
+    it('passes the channel to AgentClient.getACWConfigurations and returns its result', async () => {
+      const configs = { VOICE: { acwMode: 'ON_DEMAND', callbackConfig: { acwMode: 'OFF' } } };
+      getACWConfigurations.mockResolvedValue(configs);
+
+      await expect(agent.getACWConfigurations('VOICE')).resolves.toEqual(configs);
+      expect(getACWConfigurations).toHaveBeenCalledWith('VOICE');
+    });
+
+    it('asks for every channel when no channel is given', async () => {
+      getACWConfigurations.mockResolvedValue({});
+
+      await expect(agent.getACWConfigurations()).resolves.toEqual({});
+      expect(getACWConfigurations).toHaveBeenCalledWith(undefined);
+    });
+
+    it('rejects with the SDK error', async () => {
+      const error = new Error('Invalid channel');
+      getACWConfigurations.mockRejectedValue(error);
+
+      await expect(agent.getACWConfigurations('PHONE')).rejects.toBe(error);
+    });
+
+    it('uppercases the channel, so a lowercase name still works', async () => {
+      getACWConfigurations.mockResolvedValue({});
+
+      await agent.getACWConfigurations('voice');
+      expect(getACWConfigurations).toHaveBeenCalledWith('VOICE');
+    });
+
+    it('passes a non-string channel through, so the SDK can reject it', async () => {
+      getACWConfigurations.mockResolvedValue({});
+
+      await agent.getACWConfigurations(1);
+      expect(getACWConfigurations).toHaveBeenCalledWith(1);
+    });
+
+    it('asks for every channel when the channel is null', async () => {
+      getACWConfigurations.mockResolvedValue({});
+
+      await agent.getACWConfigurations(null);
+      expect(getACWConfigurations).toHaveBeenCalledWith(undefined);
+    });
+
+    it('rejects instead of throwing when the SDK client is unavailable', async () => {
+      agent._getSDKClient.mockReturnValue(undefined);
+
+      await expect(agent.getACWConfigurations('VOICE')).rejects.toBeInstanceOf(TypeError);
+    });
+  });
+
+  describe('Connect SDK clients this build ships with', () => {
+    // Not mocked: the wrappers above only work if the installed SDK has these methods.
+    it('have the after contact work methods the wrappers call', () => {
+      const { AgentClient, ContactClient } = require('@amazon-connect/contact');
+
+      expect(typeof AgentClient.prototype.getACWConfigurations).toBe('function');
+      expect(typeof ContactClient.prototype.enableACW).toBe('function');
+      expect(typeof ContactClient.prototype.disableACW).toBe('function');
+      expect(typeof ContactClient.prototype.isACWEnabled).toBe('function');
+    });
+  });
+
   describe('getStatus/getState', () => {
     let localAgent;
 

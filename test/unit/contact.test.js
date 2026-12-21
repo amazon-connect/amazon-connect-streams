@@ -369,4 +369,121 @@ describe('Contact APIs', () => {
     });
   });
 
+  describe('after contact work requests', () => {
+    // Lets the wrapper's then() handlers run before the assertions.
+    const flush = () => new Promise((resolve) => process.nextTick(resolve));
+    let sdk;
+
+    beforeEach(() => {
+      contact = new connect.Contact(contactId);
+      sdk = { enableACW: jest.fn(), disableACW: jest.fn(), isACWEnabled: jest.fn() };
+      jest.spyOn(contact, '_getSDKClient').mockReturnValue(sdk);
+    });
+
+    describe.each(['enableACW', 'disableACW'])('contact.%s', (method) => {
+      it('sends the contact id and calls success when the request succeeds', async () => {
+        sdk[method].mockResolvedValue(undefined);
+        const callbacks = { success: jest.fn(), failure: jest.fn() };
+
+        contact[method](callbacks);
+        await flush();
+
+        expect(sdk[method]).toHaveBeenCalledWith(contactId);
+        expect(callbacks.success).toHaveBeenCalledTimes(1);
+        expect(callbacks.failure).not.toHaveBeenCalled();
+      });
+
+      it('calls failure with the error when the request fails', async () => {
+        const error = new Error('acwNotConfigured');
+        sdk[method].mockRejectedValue(error);
+        const callbacks = { success: jest.fn(), failure: jest.fn() };
+
+        contact[method](callbacks);
+        await flush();
+
+        expect(callbacks.failure).toHaveBeenCalledWith(error);
+        expect(callbacks.success).not.toHaveBeenCalled();
+      });
+
+      it('does not call failure when the success callback throws', async () => {
+        sdk[method].mockResolvedValue(undefined);
+        const callbacks = {
+          success: jest.fn(() => { throw new Error('consumer bug'); }),
+          failure: jest.fn(),
+        };
+
+        contact[method](callbacks);
+        await flush();
+
+        expect(callbacks.success).toHaveBeenCalledTimes(1);
+        expect(callbacks.failure).not.toHaveBeenCalled();
+      });
+
+      it('does not call success when the failure callback throws', async () => {
+        sdk[method].mockRejectedValue(new Error('failed'));
+        const callbacks = {
+          success: jest.fn(),
+          failure: jest.fn(() => { throw new Error('consumer bug'); }),
+        };
+
+        expect(() => contact[method](callbacks)).not.toThrow();
+        await flush();
+
+        expect(callbacks.failure).toHaveBeenCalledTimes(1);
+        expect(callbacks.success).not.toHaveBeenCalled();
+      });
+
+      it('passes a non-Error rejection, such as a client timeout, to failure unchanged', async () => {
+        const timeout = { reason: 'Client Timeout', errorKey: 'clientTimeout' };
+        sdk[method].mockRejectedValue(timeout);
+        const callbacks = { success: jest.fn(), failure: jest.fn() };
+
+        contact[method](callbacks);
+        await flush();
+
+        expect(callbacks.failure).toHaveBeenCalledWith(timeout);
+      });
+
+      it('calls failure instead of throwing when the SDK client is unavailable', async () => {
+        contact._getSDKClient.mockReturnValue(undefined);
+        const callbacks = { success: jest.fn(), failure: jest.fn() };
+
+        expect(() => contact[method](callbacks)).not.toThrow();
+        await flush();
+
+        expect(callbacks.failure).toHaveBeenCalledWith(expect.any(TypeError));
+        expect(callbacks.success).not.toHaveBeenCalled();
+      });
+
+      it('works without callbacks, whether the request succeeds or fails', async () => {
+        sdk[method].mockResolvedValueOnce(undefined);
+        expect(() => contact[method]()).not.toThrow();
+        sdk[method].mockRejectedValueOnce(new Error('failed'));
+        expect(() => contact[method]({})).not.toThrow();
+        await flush();
+      });
+    });
+
+    describe('contact.isACWEnabled', () => {
+      it('resolves to the SDK result for this contact', async () => {
+        sdk.isACWEnabled.mockResolvedValue({ enabled: true });
+
+        await expect(contact.isACWEnabled()).resolves.toEqual({ enabled: true });
+        expect(sdk.isACWEnabled).toHaveBeenCalledWith(contactId);
+      });
+
+      it('rejects with the SDK error', async () => {
+        const error = new Error('contact not found');
+        sdk.isACWEnabled.mockRejectedValue(error);
+
+        await expect(contact.isACWEnabled()).rejects.toBe(error);
+      });
+
+      it('rejects instead of throwing when the SDK client is unavailable', async () => {
+        contact._getSDKClient.mockReturnValue(undefined);
+
+        await expect(contact.isACWEnabled()).rejects.toBeInstanceOf(TypeError);
+      });
+    });
+  });
 });
