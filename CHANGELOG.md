@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## [2.32.1] - 2026-12-28
+Send one Accepted event for an auto-accepted campaign preview call.
+
+src/softphone.js
+  - contact.onAccepted fired twice for an auto-accepted campaign preview call: once when the call
+    was auto-accepted, and again when its softphone session connected. Streams no longer sends the
+    second Accepted event for a campaign preview contact.
+
 ## [2.32.0] - 2026-12-21
 Add the on-demand after contact work (ACW) APIs. The bundles are built with Connect SDK 1.0.16.
 
