@@ -865,6 +865,10 @@
       return;
     }
     if (contact.isAutoAcceptEnabled() && contact.getType() === connect.ContactType.VOICE) {
+      if (contact.isCampaignPreview()) {
+        logger.info('Campaign preview contact is accepted by the engine, skipping softphone Accepted event.').sendInternalLogToServer();
+        return;
+      }
       logger.info('Auto-accept is enabled, sending out Accepted event to stop ringtone..').sendInternalLogToServer();
       conduit.sendUpstream(connect.EventType.BROADCAST, {
         event: connect.ContactEvents.ACCEPTED,

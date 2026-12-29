@@ -215,6 +215,24 @@ describe('SoftphoneManager - startSession', () => {
       expect(acceptedCalls).toHaveLength(1);
     });
 
+    it('does not broadcast ContactEvents.ACCEPTED for an auto-accepted campaign preview contact', () => {
+      contact.isAutoAcceptEnabled = () => true;
+      jest.spyOn(contact, 'getType').mockReturnValue(connect.ContactType.VOICE);
+      jest.spyOn(contact, 'isCampaignPreview').mockReturnValue(true);
+      const sm = new connect.SoftphoneManager();
+      getStatusSpy.mockReturnValue({ type: connect.ContactStatusType.CONNECTING });
+      sm.startSession(contact, agentConnectionId);
+      const rtcSession = pcmCreateSession.mock.results[0].value;
+      rtcSession.onSessionConnected({});
+
+      const acceptedCalls = upstream.sendUpstream.mock.calls.filter(
+        ([eventType, payload]) =>
+          eventType === connect.EventType.BROADCAST &&
+          payload.event.startsWith(connect.ContactEvents.ACCEPTED)
+      );
+      expect(acceptedCalls).toHaveLength(0);
+    });
+
     it('does not broadcast ContactEvents.ACCEPTED when auto-accept is disabled', () => {
       contact.isAutoAcceptEnabled = () => false;
       jest.spyOn(contact, 'getType').mockReturnValue(connect.ContactType.VOICE);
@@ -583,6 +601,7 @@ describe('SoftphoneManager - Queue Callback agentConnectionId handling', () => {
     const queueCallbackContactId = 'queuecallback-test-1234';
     const queueCallbackAgentConnectionId = 'initial-qc-agent-conn-id';
     const qc = new connect.Contact(queueCallbackContactId);
+    jest.spyOn(qc, 'isCampaignPreview').mockReturnValue(false);
     jest.spyOn(qc, 'isSoftphoneCall').mockReturnValue(true);
     jest.spyOn(qc, 'getType').mockReturnValue(connect.ContactType.QUEUE_CALLBACK);
     jest.spyOn(qc, 'getContactId').mockReturnValue(queueCallbackContactId);
@@ -666,6 +685,7 @@ describe('SoftphoneManager - Mute Operation Monitoring', () => {
 
     testContact = new connect.Contact(testContactId);
     jest.spyOn(testContact, 'getContactId').mockReturnValue(testContactId);
+    jest.spyOn(testContact, 'isCampaignPreview').mockReturnValue(false);
     jest.spyOn(testContact, 'getType').mockReturnValue(connect.ContactType.VOICE);
     jest.spyOn(testContact, 'hasTwoActiveParticipants').mockReturnValue(true);
     jest.spyOn(testContact, 'isSoftphoneCall').mockReturnValue(true);
@@ -754,6 +774,7 @@ describe('SoftphoneManager - Mute Operation Monitoring', () => {
 
     const anchorContact = new connect.Contact(anchorContactId);
     jest.spyOn(anchorContact, 'getContactId').mockReturnValue(anchorContactId);
+    jest.spyOn(anchorContact, 'isCampaignPreview').mockReturnValue(false);
     jest.spyOn(anchorContact, 'getType').mockReturnValue(connect.ContactType.VOICE);
     jest.spyOn(anchorContact, 'isSoftphoneCall').mockReturnValue(true);
     jest.spyOn(anchorContact, 'getStatus').mockReturnValue({ type: connect.ContactStatusType.CONNECTING });

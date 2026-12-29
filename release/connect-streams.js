@@ -47,7 +47,7 @@ let debouncedSendActivity;
  * @param provider
  */ function sendActivity(provider) {
     if (!debouncedSendActivity) {
-        logger = new lib_esm/* ConnectLogger */.pg({
+        logger = new lib_esm/* ConnectLogger */.p({
             provider,
             source: activityNamespace
         });
@@ -93,7 +93,7 @@ var ActivityTopicKeys = /*#__PURE__*/ function(ActivityTopicKeys) {
 
 
 
-class SessionExpirationWarningClient extends lib_esm/* ConnectClient */.C$ {
+class SessionExpirationWarningClient extends lib_esm/* ConnectClient */.C {
     onExpirationWarning(handler) {
         this.context.proxy.subscribe({
             key: ActivityTopicKeys.expirationWarning
@@ -269,7 +269,7 @@ var ContactTopicKey = /*#__PURE__*/ function(ContactTopicKey) {
 
 
 
-class AgentClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
+class AgentClient extends lib_esm/* ConnectClientWithOptionalConfig */.u {
     async getARN() {
         const { ARN } = await this.context.proxy.request(AgentRoutes.getARN);
         return ARN;
@@ -464,7 +464,7 @@ class AgentClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
 
 
 
-class ContactClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
+class ContactClient extends lib_esm/* ConnectClientWithOptionalConfig */.u {
     // requests
     /**
    * Retrieves every attribute on a contact.
@@ -1069,14 +1069,14 @@ class ContactClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
-  Lt: () => (/* reexport */ AmazonConnectProviderBase),
-  C$: () => (/* reexport */ ConnectClient),
-  uU: () => (/* reexport */ ConnectClientWithOptionalConfig),
-  pg: () => (/* reexport */ connect_logger_ConnectLogger),
-  by: () => (/* reexport */ Proxy),
+  L: () => (/* reexport */ AmazonConnectProviderBase),
+  C: () => (/* reexport */ ConnectClient),
+  u: () => (/* reexport */ ConnectClientWithOptionalConfig),
+  p: () => (/* reexport */ connect_logger_ConnectLogger),
+  N: () => (/* reexport */ Proxy),
   Lz: () => (/* reexport */ getGlobalProvider),
-  xQ: () => (/* reexport */ getOriginAndPath),
-  XL: () => (/* reexport */ (/* inlined export .sdkVersion */"1.0.16"))
+  x: () => (/* reexport */ getOriginAndPath),
+  X: () => (/* reexport */ (/* inlined export .sdkVersion */"1.0.16"))
 });
 
 // UNUSED EXPORTS: AsyncEventEmitter, ConnectError, ConnectMetricRecorder, Context, DurationMetricRecorder, Emitter, EventEmitter, LogLevel, ModuleContext, RequestManager, SubscriptionHandlerRelay, SubscriptionMap, SubscriptionSet, TimeoutTracker, createLogMessage, createMetricMessage, createModuleProxy, createRequestMessage, deepClone, formatClientTimeoutError, generateStringId, generateUUID, handlerNotFoundResponseErrorKey, isAmazonConnectProvider, isClientTimeoutResponseError, isConnectError, isNoResultResponseError, logToConsole, noResultResponseErrorKey, resetGlobalProvider
@@ -4043,7 +4043,7 @@ function _define_property(obj, key, value) {
     return obj;
 }
 
-class SiteProxy extends lib_esm/* Proxy */.by {
+class SiteProxy extends lib_esm/* Proxy */.N {
     initProxy() {
         this.status.update({
             status: "connecting"
@@ -4100,7 +4100,7 @@ class SiteProxy extends lib_esm/* Proxy */.by {
                 type: "cross-domain-site-ready",
                 providerId: this.provider.id,
                 clientSessionId: this.getClientSessionId(),
-                sdkVersion: lib_esm/* sdkVersion */.XL
+                sdkVersion: lib_esm/* sdkVersion */.X
             });
             this.proxyLogger.debug("CDA Post message handler removed");
         }
@@ -4151,7 +4151,7 @@ class SiteProxy extends lib_esm/* Proxy */.by {
             this.instanceUrl = provider.config.instanceUrl;
         }
         this.postMessageHandler = this.listenForInitialMessage.bind(this);
-        this.proxyLogger = new lib_esm/* ConnectLogger */.pg({
+        this.proxyLogger = new lib_esm/* ConnectLogger */.p({
             source: "siteProxy",
             provider
         });
@@ -4195,7 +4195,7 @@ class StreamsSiteProxy extends SiteProxy {
         return {
             _type: "streams-site",
             providerId: this.provider.id,
-            ...lib_esm/* getOriginAndPath */.xQ()
+            ...lib_esm/* getOriginAndPath */.x()
         };
     }
     verifyEventSource(evt) {
@@ -4233,7 +4233,7 @@ class StreamsSiteProxy extends SiteProxy {
 ;// ./node_modules/@amazon-connect/site-streams/lib-esm/amazon-connect-streams-site.js
 
 
-class AmazonConnectStreamsSite extends lib_esm/* AmazonConnectProviderBase */.Lt {
+class AmazonConnectStreamsSite extends lib_esm/* AmazonConnectProviderBase */.L {
     static init(config) {
         const provider = new AmazonConnectStreamsSite(config);
         AmazonConnectStreamsSite.initializeProvider(provider);
@@ -4370,7 +4370,7 @@ function global_resiliency_proxy_define_property(obj, key, value) {
 
 
 
-class GlobalResiliencyProxy extends lib_esm/* Proxy */.by {
+class GlobalResiliencyProxy extends lib_esm/* Proxy */.N {
     initProxy() {
         Object.values(this.regionProxies).forEach((proxy)=>proxy.init());
     }
@@ -4449,7 +4449,7 @@ class GlobalResiliencyProxy extends lib_esm/* Proxy */.by {
         return {
             _type: "global-resiliency-streams-site",
             providerId: this.provider.id,
-            ...lib_esm/* getOriginAndPath */.xQ(),
+            ...lib_esm/* getOriginAndPath */.x(),
             activeRegion: this.activeRegion
         };
     }
@@ -4479,7 +4479,7 @@ class GlobalResiliencyProxy extends lib_esm/* Proxy */.by {
                 relayToGlobalResiliencyProxy: this.handleMessageFromSubject.bind(this)
             })
         };
-        this.proxyLogger = new lib_esm/* ConnectLogger */.pg({
+        this.proxyLogger = new lib_esm/* ConnectLogger */.p({
             source: "globalResiliencyProxy",
             provider
         });
@@ -4490,7 +4490,7 @@ class GlobalResiliencyProxy extends lib_esm/* Proxy */.by {
 ;// ./node_modules/@amazon-connect/site-streams/lib-esm/global-resiliency/amazon-connect-gr-streams-site.js
 
 
-class AmazonConnectGRStreamsSite extends lib_esm/* AmazonConnectProviderBase */.Lt {
+class AmazonConnectGRStreamsSite extends lib_esm/* AmazonConnectProviderBase */.L {
     static init(config) {
         const provider = new AmazonConnectGRStreamsSite(config);
         AmazonConnectGRStreamsSite.initializeProvider(provider);
@@ -4601,7 +4601,7 @@ var UserTopicKey = /*#__PURE__*/ function(UserTopicKey) {
 
 
 
-class SettingsClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
+class SettingsClient extends lib_esm/* ConnectClientWithOptionalConfig */.u {
     async getLanguage() {
         const { language } = await this.context.proxy.request(UserRoutes.getLanguage);
         return language;
@@ -4649,7 +4649,7 @@ class SettingsClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
 /**
  * Client for user-related operations in Amazon Connect.
  * Provides methods for retrieving user information and instance details.
- */ class UserClient extends lib_esm/* ConnectClient */.C$ {
+ */ class UserClient extends lib_esm/* ConnectClient */.C {
     /**
    * Gets the active region of the user
    *
@@ -4775,7 +4775,7 @@ var lib_esm = __webpack_require__(421);
 
 
 
-class VoiceClient extends lib_esm/* ConnectClientWithOptionalConfig */.uU {
+class VoiceClient extends lib_esm/* ConnectClientWithOptionalConfig */.u {
     /**
    * @deprecated Use `getInitialCustomerPhoneNumber` instead.
    */ async getPhoneNumber(contactId) {
@@ -14299,7 +14299,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   connect.core = {};
   connect.globalResiliency = connect.globalResiliency || {};
   connect.core.initialized = false;
-  connect.version = "2.32.0";
+  connect.version = "2.32.1";
   connect.outerContextStreamsVersion = null;
   connect.initCCPParams = null;
   connect.containerDiv = null;
@@ -22118,6 +22118,10 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       return;
     }
     if (contact.isAutoAcceptEnabled() && contact.getType() === connect.ContactType.VOICE) {
+      if (contact.isCampaignPreview()) {
+        logger.info('Campaign preview contact is accepted by the engine, skipping softphone Accepted event.').sendInternalLogToServer();
+        return;
+      }
       logger.info('Auto-accept is enabled, sending out Accepted event to stop ringtone..').sendInternalLogToServer();
       conduit.sendUpstream(connect.EventType.BROADCAST, {
         event: connect.ContactEvents.ACCEPTED,

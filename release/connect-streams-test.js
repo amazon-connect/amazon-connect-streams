@@ -88603,7 +88603,7 @@ cov_gfyiz39je().s[0]++;
   cov_gfyiz39je().s[7]++;
   connect.core.initialized = false;
   cov_gfyiz39je().s[8]++;
-  connect.version = "2.32.0";
+  connect.version = "2.32.1";
   cov_gfyiz39je().s[9]++;
   connect.outerContextStreamsVersion = null;
   cov_gfyiz39je().s[10]++;
@@ -133090,7 +133090,7 @@ cov_2k9yredo17().s[0]++;
 
 function cov_1zuoahvrop() {
   var path = "/tmp/amazon-connect-streams-gate/streams-publish/tree/src/softphone.js";
-  var hash = "74a645e1c3ed161ff6b655a5f0ba0a070761836d";
+  var hash = "ba1c3c442ba703d6e189663bd2a2f1bec39a5f08";
   var global = new Function("return this")();
   var gcv = "__coverage__";
   var coverageData = {
@@ -133102,7 +133102,7 @@ function cov_1zuoahvrop() {
           column: 0
         },
         end: {
-          line: 1578,
+          line: 1582,
           column: 5
         }
       },
@@ -137062,7 +137062,7 @@ function cov_1zuoahvrop() {
           column: 33
         },
         end: {
-          line: 880,
+          line: 884,
           column: 3
         }
       },
@@ -137122,7 +137122,7 @@ function cov_1zuoahvrop() {
           column: 4
         },
         end: {
-          line: 879,
+          line: 883,
           column: 5
         }
       },
@@ -137132,21 +137132,41 @@ function cov_1zuoahvrop() {
           column: 6
         },
         end: {
-          line: 868,
-          column: 117
+          line: 871,
+          column: 7
         }
       },
       "404": {
         start: {
           line: 869,
+          column: 8
+        },
+        end: {
+          line: 869,
+          column: 136
+        }
+      },
+      "405": {
+        start: {
+          line: 870,
+          column: 8
+        },
+        end: {
+          line: 870,
+          column: 15
+        }
+      },
+      "406": {
+        start: {
+          line: 872,
           column: 6
         },
         end: {
           line: 872,
-          column: 9
+          column: 117
         }
       },
-      "405": {
+      "407": {
         start: {
           line: 873,
           column: 6
@@ -137156,124 +137176,104 @@ function cov_1zuoahvrop() {
           column: 9
         }
       },
-      "406": {
+      "408": {
         start: {
-          line: 878,
+          line: 877,
           column: 6
         },
         end: {
-          line: 878,
-          column: 113
-        }
-      },
-      "407": {
-        start: {
-          line: 883,
-          column: 34
-        },
-        end: {
-          line: 886,
-          column: 3
-        }
-      },
-      "408": {
-        start: {
-          line: 884,
-          column: 14
-        },
-        end: {
-          line: 884,
-          column: 40
+          line: 880,
+          column: 9
         }
       },
       "409": {
         start: {
-          line: 885,
-          column: 4
+          line: 882,
+          column: 6
         },
         end: {
-          line: 885,
-          column: 61
+          line: 882,
+          column: 113
         }
       },
       "410": {
         start: {
-          line: 888,
+          line: 887,
           column: 34
         },
         end: {
-          line: 891,
+          line: 890,
           column: 3
         }
       },
       "411": {
         start: {
-          line: 889,
+          line: 888,
           column: 14
         },
         end: {
-          line: 889,
+          line: 888,
           column: 40
         }
       },
       "412": {
         start: {
-          line: 890,
+          line: 889,
           column: 4
         },
         end: {
-          line: 890,
-          column: 91
+          line: 889,
+          column: 61
         }
       },
       "413": {
         start: {
-          line: 893,
-          column: 37
+          line: 892,
+          column: 34
         },
         end: {
-          line: 896,
+          line: 895,
           column: 3
         }
       },
       "414": {
         start: {
-          line: 894,
+          line: 893,
           column: 14
         },
         end: {
-          line: 894,
+          line: 893,
           column: 40
         }
       },
       "415": {
         start: {
-          line: 895,
+          line: 894,
           column: 4
         },
         end: {
-          line: 895,
-          column: 144
+          line: 894,
+          column: 91
         }
       },
       "416": {
         start: {
-          line: 895,
-          column: 86
+          line: 897,
+          column: 37
         },
         end: {
-          line: 895,
-          column: 142
+          line: 900,
+          column: 3
         }
       },
       "417": {
         start: {
           line: 898,
-          column: 36
+          column: 14
         },
         end: {
-          line: 924,
-          column: 3
+          line: 898,
+          column: 40
         }
       },
       "418": {
@@ -137282,161 +137282,171 @@ function cov_1zuoahvrop() {
           column: 4
         },
         end: {
-          line: 923,
-          column: 5
+          line: 899,
+          column: 144
         }
       },
       "419": {
         start: {
-          line: 900,
-          column: 6
+          line: 899,
+          column: 86
         },
         end: {
-          line: 920,
-          column: 7
+          line: 899,
+          column: 142
         }
       },
       "420": {
         start: {
-          line: 901,
-          column: 8
+          line: 902,
+          column: 36
         },
         end: {
-          line: 919,
-          column: 10
+          line: 928,
+          column: 3
         }
       },
       "421": {
         start: {
           line: 903,
-          column: 10
+          column: 4
         },
         end: {
-          line: 915,
-          column: 11
+          line: 927,
+          column: 5
         }
       },
       "422": {
         start: {
           line: 904,
-          column: 12
+          column: 6
         },
         end: {
-          line: 904,
-          column: 76
+          line: 924,
+          column: 7
         }
       },
       "423": {
         start: {
           line: 905,
-          column: 12
+          column: 8
         },
         end: {
-          line: 909,
-          column: 15
+          line: 923,
+          column: 10
         }
       },
       "424": {
         start: {
-          line: 910,
-          column: 12
+          line: 907,
+          column: 10
         },
         end: {
-          line: 914,
-          column: 13
+          line: 919,
+          column: 11
         }
       },
       "425": {
         start: {
-          line: 911,
-          column: 14
+          line: 908,
+          column: 12
         },
         end: {
-          line: 913,
-          column: 20
+          line: 908,
+          column: 76
         }
       },
       "426": {
         start: {
-          line: 918,
-          column: 10
+          line: 909,
+          column: 12
         },
         end: {
-          line: 918,
-          column: 107
+          line: 913,
+          column: 15
         }
       },
       "427": {
         start: {
-          line: 922,
-          column: 6
+          line: 914,
+          column: 12
         },
         end: {
-          line: 922,
-          column: 77
+          line: 918,
+          column: 13
         }
       },
       "428": {
         start: {
-          line: 927,
-          column: 31
+          line: 915,
+          column: 14
         },
         end: {
-          line: 933,
-          column: 3
+          line: 917,
+          column: 20
         }
       },
       "429": {
         start: {
-          line: 928,
-          column: 4
+          line: 922,
+          column: 10
         },
         end: {
-          line: 928,
-          column: 42
+          line: 922,
+          column: 107
         }
       },
       "430": {
         start: {
-          line: 929,
-          column: 4
+          line: 926,
+          column: 6
         },
         end: {
-          line: 932,
-          column: 7
+          line: 926,
+          column: 77
         }
       },
       "431": {
         start: {
-          line: 937,
-          column: 19
+          line: 931,
+          column: 31
         },
         end: {
-          line: 981,
+          line: 937,
           column: 3
         }
       },
       "432": {
         start: {
-          line: 939,
+          line: 932,
           column: 4
         },
         end: {
-          line: 941,
-          column: 5
+          line: 932,
+          column: 42
         }
       },
       "433": {
         start: {
-          line: 940,
-          column: 6
+          line: 933,
+          column: 4
         },
         end: {
-          line: 940,
-          column: 13
+          line: 936,
+          column: 7
         }
       },
       "434": {
+        start: {
+          line: 941,
+          column: 19
+        },
+        end: {
+          line: 985,
+          column: 3
+        }
+      },
+      "435": {
         start: {
           line: 943,
           column: 4
@@ -137446,354 +137456,344 @@ function cov_1zuoahvrop() {
           column: 5
         }
       },
-      "435": {
+      "436": {
         start: {
           line: 944,
           column: 6
         },
         end: {
           line: 944,
-          column: 25
+          column: 13
         }
       },
-      "436": {
+      "437": {
         start: {
           line: 947,
           column: 4
         },
         end: {
-          line: 975,
+          line: 949,
           column: 5
         }
       },
-      "437": {
+      "438": {
         start: {
           line: 948,
           column: 6
         },
         end: {
-          line: 974,
-          column: 7
-        }
-      },
-      "438": {
-        start: {
-          line: 949,
+          line: 948,
           column: 25
-        },
-        end: {
-          line: 949,
-          column: 62
         }
       },
       "439": {
         start: {
-          line: 950,
-          column: 30
+          line: 951,
+          column: 4
         },
         end: {
-          line: 950,
-          column: 95
+          line: 979,
+          column: 5
         }
       },
       "440": {
         start: {
-          line: 951,
-          column: 8
+          line: 952,
+          column: 6
         },
         end: {
-          line: 957,
-          column: 37
+          line: 978,
+          column: 7
         }
       },
       "441": {
         start: {
-          line: 958,
-          column: 8
+          line: 953,
+          column: 25
         },
         end: {
-          line: 973,
-          column: 9
+          line: 953,
+          column: 62
         }
       },
       "442": {
         start: {
-          line: 959,
-          column: 28
+          line: 954,
+          column: 30
         },
         end: {
-          line: 959,
-          column: 58
+          line: 954,
+          column: 95
         }
       },
       "443": {
         start: {
-          line: 960,
-          column: 10
+          line: 955,
+          column: 8
         },
         end: {
-          line: 972,
-          column: 11
+          line: 961,
+          column: 37
         }
       },
       "444": {
         start: {
-          line: 961,
-          column: 12
+          line: 962,
+          column: 8
         },
         end: {
-          line: 961,
-          column: 42
+          line: 977,
+          column: 9
         }
       },
       "445": {
         start: {
-          line: 962,
-          column: 12
+          line: 963,
+          column: 28
         },
         end: {
-          line: 962,
+          line: 963,
           column: 58
         }
       },
       "446": {
         start: {
           line: 964,
-          column: 12
+          column: 10
         },
         end: {
-          line: 968,
-          column: 13
+          line: 976,
+          column: 11
         }
       },
       "447": {
         start: {
           line: 965,
-          column: 14
+          column: 12
         },
         end: {
           line: 965,
-          column: 116
+          column: 42
         }
       },
       "448": {
         start: {
-          line: 967,
-          column: 14
+          line: 966,
+          column: 12
         },
         end: {
-          line: 967,
-          column: 117
+          line: 966,
+          column: 58
         }
       },
       "449": {
         start: {
-          line: 971,
+          line: 968,
           column: 12
         },
         end: {
-          line: 971,
-          column: 67
+          line: 972,
+          column: 13
         }
       },
       "450": {
         start: {
-          line: 977,
-          column: 4
+          line: 969,
+          column: 14
         },
         end: {
-          line: 980,
-          column: 7
+          line: 969,
+          column: 116
         }
       },
       "451": {
         start: {
-          line: 983,
-          column: 25
+          line: 971,
+          column: 14
         },
         end: {
-          line: 1006,
-          column: 3
+          line: 971,
+          column: 117
         }
       },
       "452": {
         start: {
-          line: 984,
-          column: 21
+          line: 975,
+          column: 12
         },
         end: {
-          line: 984,
-          column: 40
+          line: 975,
+          column: 67
         }
       },
       "453": {
         start: {
-          line: 985,
+          line: 981,
           column: 4
         },
         end: {
-          line: 985,
-          column: 124
+          line: 984,
+          column: 7
         }
       },
       "454": {
         start: {
           line: 987,
-          column: 4
+          column: 25
         },
         end: {
-          line: 990,
-          column: 5
+          line: 1010,
+          column: 3
         }
       },
       "455": {
         start: {
           line: 988,
-          column: 6
+          column: 21
         },
         end: {
           line: 988,
-          column: 138
+          column: 40
         }
       },
       "456": {
         start: {
           line: 989,
-          column: 6
+          column: 4
         },
         end: {
           line: 989,
-          column: 13
+          column: 124
         }
       },
       "457": {
         start: {
-          line: 992,
-          column: 29
+          line: 991,
+          column: 4
         },
         end: {
-          line: 992,
-          column: 132
+          line: 994,
+          column: 5
         }
       },
       "458": {
         start: {
-          line: 993,
-          column: 4
+          line: 992,
+          column: 6
         },
         end: {
-          line: 1005,
-          column: 5
+          line: 992,
+          column: 138
         }
       },
       "459": {
         start: {
-          line: 994,
+          line: 993,
           column: 6
         },
         end: {
-          line: 1002,
-          column: 9
+          line: 993,
+          column: 13
         }
       },
       "460": {
         start: {
-          line: 995,
-          column: 8
+          line: 996,
+          column: 29
         },
         end: {
-          line: 995,
-          column: 152
+          line: 996,
+          column: 132
         }
       },
       "461": {
         start: {
-          line: 996,
-          column: 8
+          line: 997,
+          column: 4
         },
         end: {
-          line: 999,
-          column: 11
+          line: 1009,
+          column: 5
         }
       },
       "462": {
         start: {
-          line: 1001,
-          column: 8
+          line: 998,
+          column: 6
         },
         end: {
-          line: 1001,
-          column: 141
+          line: 1006,
+          column: 9
         }
       },
       "463": {
         start: {
-          line: 1004,
-          column: 6
+          line: 999,
+          column: 8
         },
         end: {
-          line: 1004,
-          column: 148
+          line: 999,
+          column: 152
         }
       },
       "464": {
         start: {
-          line: 1008,
-          column: 28
+          line: 1000,
+          column: 8
         },
         end: {
-          line: 1057,
-          column: 3
+          line: 1003,
+          column: 11
         }
       },
       "465": {
         start: {
-          line: 1009,
-          column: 21
+          line: 1005,
+          column: 8
         },
         end: {
-          line: 1009,
-          column: 40
+          line: 1005,
+          column: 141
         }
       },
       "466": {
         start: {
-          line: 1010,
-          column: 4
+          line: 1008,
+          column: 6
         },
         end: {
-          line: 1010,
-          column: 127
+          line: 1008,
+          column: 148
         }
       },
       "467": {
         start: {
           line: 1012,
-          column: 4
+          column: 28
         },
         end: {
-          line: 1015,
-          column: 5
+          line: 1061,
+          column: 3
         }
       },
       "468": {
         start: {
           line: 1013,
-          column: 6
+          column: 21
         },
         end: {
           line: 1013,
-          column: 149
+          column: 40
         }
       },
       "469": {
         start: {
           line: 1014,
-          column: 6
+          column: 4
         },
         end: {
           line: 1014,
-          column: 13
+          column: 127
         }
       },
       "470": {
@@ -137813,7 +137813,7 @@ function cov_1zuoahvrop() {
         },
         end: {
           line: 1017,
-          column: 141
+          column: 149
         }
       },
       "472": {
@@ -137829,814 +137829,824 @@ function cov_1zuoahvrop() {
       "473": {
         start: {
           line: 1020,
-          column: 27
+          column: 4
         },
         end: {
-          line: 1020,
-          column: 61
+          line: 1023,
+          column: 5
         }
       },
       "474": {
         start: {
           line: 1021,
-          column: 21
+          column: 6
         },
         end: {
           line: 1021,
-          column: 65
+          column: 141
         }
       },
       "475": {
         start: {
           line: 1022,
-          column: 4
+          column: 6
         },
         end: {
           line: 1022,
-          column: 80
+          column: 13
         }
       },
       "476": {
         start: {
-          line: 1022,
-          column: 38
+          line: 1024,
+          column: 27
         },
         end: {
-          line: 1022,
-          column: 80
+          line: 1024,
+          column: 61
         }
       },
       "477": {
         start: {
-          line: 1023,
-          column: 4
+          line: 1025,
+          column: 21
         },
         end: {
-          line: 1029,
-          column: 7
+          line: 1025,
+          column: 65
         }
       },
       "478": {
         start: {
-          line: 1030,
+          line: 1026,
           column: 4
         },
         end: {
-          line: 1056,
-          column: 7
+          line: 1026,
+          column: 80
         }
       },
       "479": {
         start: {
-          line: 1032,
-          column: 8
+          line: 1026,
+          column: 38
         },
         end: {
-          line: 1049,
-          column: 9
+          line: 1026,
+          column: 80
         }
       },
       "480": {
         start: {
-          line: 1033,
-          column: 35
+          line: 1027,
+          column: 4
         },
         end: {
           line: 1033,
-          column: 74
+          column: 7
         }
       },
       "481": {
         start: {
           line: 1034,
-          column: 10
+          column: 4
         },
         end: {
-          line: 1045,
-          column: 11
+          line: 1060,
+          column: 7
         }
       },
       "482": {
         start: {
-          line: 1035,
-          column: 12
+          line: 1036,
+          column: 8
         },
         end: {
-          line: 1044,
-          column: 13
+          line: 1053,
+          column: 9
         }
       },
       "483": {
         start: {
-          line: 1036,
-          column: 28
+          line: 1037,
+          column: 35
         },
         end: {
-          line: 1036,
-          column: 69
+          line: 1037,
+          column: 74
         }
       },
       "484": {
         start: {
           line: 1038,
-          column: 14
+          column: 10
         },
         end: {
-          line: 1043,
-          column: 17
+          line: 1049,
+          column: 11
         }
       },
       "485": {
         start: {
-          line: 1040,
-          column: 16
+          line: 1039,
+          column: 12
         },
         end: {
-          line: 1040,
-          column: 90
+          line: 1048,
+          column: 13
         }
       },
       "486": {
         start: {
-          line: 1041,
-          column: 16
+          line: 1040,
+          column: 28
         },
         end: {
-          line: 1041,
-          column: 53
+          line: 1040,
+          column: 69
         }
       },
       "487": {
         start: {
           line: 1042,
-          column: 16
+          column: 14
         },
         end: {
-          line: 1042,
-          column: 176
+          line: 1047,
+          column: 17
         }
       },
       "488": {
         start: {
-          line: 1047,
-          column: 10
+          line: 1044,
+          column: 16
         },
         end: {
-          line: 1047,
-          column: 147
+          line: 1044,
+          column: 90
         }
       },
       "489": {
         start: {
-          line: 1048,
-          column: 10
+          line: 1045,
+          column: 16
         },
         end: {
-          line: 1048,
-          column: 17
+          line: 1045,
+          column: 53
         }
       },
       "490": {
         start: {
-          line: 1050,
-          column: 8
+          line: 1046,
+          column: 16
         },
         end: {
-          line: 1053,
-          column: 11
+          line: 1046,
+          column: 176
         }
       },
       "491": {
         start: {
-          line: 1055,
-          column: 6
+          line: 1051,
+          column: 10
         },
         end: {
-          line: 1055,
-          column: 143
+          line: 1051,
+          column: 147
         }
       },
       "492": {
         start: {
-          line: 1059,
-          column: 36
+          line: 1052,
+          column: 10
         },
         end: {
-          line: 1092,
-          column: 3
+          line: 1052,
+          column: 17
         }
       },
       "493": {
         start: {
-          line: 1060,
-          column: 4
+          line: 1054,
+          column: 8
         },
         end: {
-          line: 1091,
-          column: 5
+          line: 1057,
+          column: 11
         }
       },
       "494": {
         start: {
-          line: 1061,
-          column: 24
+          line: 1059,
+          column: 6
         },
         end: {
-          line: 1061,
-          column: 28
+          line: 1059,
+          column: 143
         }
       },
       "495": {
         start: {
-          line: 1062,
-          column: 6
+          line: 1063,
+          column: 36
         },
         end: {
-          line: 1066,
-          column: 7
+          line: 1096,
+          column: 3
         }
       },
       "496": {
         start: {
-          line: 1062,
-          column: 19
+          line: 1064,
+          column: 4
         },
         end: {
-          line: 1062,
-          column: 20
+          line: 1095,
+          column: 5
         }
       },
       "497": {
         start: {
-          line: 1063,
-          column: 8
+          line: 1065,
+          column: 24
         },
         end: {
           line: 1065,
-          column: 9
+          column: 28
         }
       },
       "498": {
         start: {
-          line: 1063,
-          column: 21
+          line: 1066,
+          column: 6
         },
         end: {
-          line: 1063,
-          column: 22
+          line: 1070,
+          column: 7
         }
       },
       "499": {
         start: {
-          line: 1064,
-          column: 10
+          line: 1066,
+          column: 19
         },
         end: {
-          line: 1064,
-          column: 79
+          line: 1066,
+          column: 20
         }
       },
       "500": {
         start: {
           line: 1067,
-          column: 6
+          column: 8
         },
         end: {
-          line: 1067,
-          column: 105
+          line: 1069,
+          column: 9
         }
       },
       "501": {
         start: {
-          line: 1068,
-          column: 11
+          line: 1067,
+          column: 21
         },
         end: {
-          line: 1091,
-          column: 5
+          line: 1067,
+          column: 22
         }
       },
       "502": {
         start: {
-          line: 1069,
+          line: 1068,
+          column: 10
+        },
+        end: {
+          line: 1068,
+          column: 79
+        }
+      },
+      "503": {
+        start: {
+          line: 1071,
           column: 6
         },
         end: {
           line: 1071,
-          column: 12
+          column: 105
         }
       },
-      "503": {
+      "504": {
         start: {
           line: 1072,
           column: 11
         },
         end: {
-          line: 1091,
+          line: 1095,
           column: 5
         }
       },
-      "504": {
+      "505": {
         start: {
           line: 1073,
           column: 6
         },
         end: {
           line: 1075,
-          column: 34
+          column: 12
         }
       },
-      "505": {
+      "506": {
         start: {
           line: 1076,
           column: 11
         },
         end: {
-          line: 1091,
+          line: 1095,
           column: 5
         }
       },
-      "506": {
+      "507": {
         start: {
           line: 1077,
           column: 6
         },
         end: {
           line: 1079,
-          column: 12
+          column: 34
         }
       },
-      "507": {
+      "508": {
         start: {
           line: 1080,
           column: 11
         },
         end: {
-          line: 1091,
+          line: 1095,
           column: 5
         }
       },
-      "508": {
+      "509": {
         start: {
           line: 1081,
           column: 6
         },
         end: {
           line: 1083,
-          column: 34
+          column: 12
         }
       },
-      "509": {
+      "510": {
         start: {
           line: 1084,
           column: 11
         },
         end: {
-          line: 1091,
+          line: 1095,
           column: 5
-        }
-      },
-      "510": {
-        start: {
-          line: 1086,
-          column: 6
-        },
-        end: {
-          line: 1086,
-          column: 100
         }
       },
       "511": {
         start: {
-          line: 1088,
+          line: 1085,
           column: 6
         },
         end: {
-          line: 1090,
-          column: 12
+          line: 1087,
+          column: 34
         }
       },
       "512": {
         start: {
-          line: 1095,
-          column: 24
+          line: 1088,
+          column: 11
         },
         end: {
-          line: 1099,
-          column: 3
+          line: 1095,
+          column: 5
         }
       },
       "513": {
         start: {
-          line: 1097,
-          column: 22
+          line: 1090,
+          column: 6
         },
         end: {
-          line: 1097,
-          column: 62
+          line: 1090,
+          column: 100
         }
       },
       "514": {
         start: {
-          line: 1098,
-          column: 4
+          line: 1092,
+          column: 6
         },
         end: {
-          line: 1098,
-          column: 35
+          line: 1094,
+          column: 12
         }
       },
       "515": {
         start: {
-          line: 1101,
-          column: 23
+          line: 1099,
+          column: 24
         },
         end: {
-          line: 1141,
+          line: 1103,
           column: 3
         }
       },
       "516": {
         start: {
-          line: 1102,
-          column: 20
+          line: 1101,
+          column: 22
         },
         end: {
-          line: 1102,
-          column: 37
+          line: 1101,
+          column: 62
         }
       },
       "517": {
         start: {
-          line: 1103,
+          line: 1102,
           column: 4
         },
         end: {
-          line: 1103,
-          column: 61
+          line: 1102,
+          column: 35
         }
       },
       "518": {
         start: {
-          line: 1104,
-          column: 4
+          line: 1105,
+          column: 23
         },
         end: {
-          line: 1104,
-          column: 61
+          line: 1145,
+          column: 3
         }
       },
       "519": {
         start: {
           line: 1106,
-          column: 21
+          column: 20
         },
         end: {
-          line: 1108,
-          column: 5
+          line: 1106,
+          column: 37
         }
       },
       "520": {
         start: {
-          line: 1110,
-          column: 18
+          line: 1107,
+          column: 4
         },
         end: {
-          line: 1110,
-          column: 22
+          line: 1107,
+          column: 61
         }
       },
       "521": {
         start: {
-          line: 1112,
+          line: 1108,
           column: 4
         },
         end: {
-          line: 1115,
-          column: 5
+          line: 1108,
+          column: 61
         }
       },
       "522": {
         start: {
-          line: 1113,
-          column: 6
+          line: 1110,
+          column: 21
         },
         end: {
-          line: 1113,
-          column: 65
+          line: 1112,
+          column: 5
         }
       },
       "523": {
         start: {
           line: 1114,
-          column: 6
+          column: 18
         },
         end: {
           line: 1114,
-          column: 13
+          column: 22
         }
       },
       "524": {
         start: {
-          line: 1117,
+          line: 1116,
           column: 4
         },
         end: {
-          line: 1128,
+          line: 1119,
           column: 5
         }
       },
       "525": {
         start: {
+          line: 1117,
+          column: 6
+        },
+        end: {
+          line: 1117,
+          column: 65
+        }
+      },
+      "526": {
+        start: {
           line: 1118,
           column: 6
         },
         end: {
           line: 1118,
-          column: 64
-        }
-      },
-      "526": {
-        start: {
-          line: 1120,
-          column: 11
-        },
-        end: {
-          line: 1128,
-          column: 5
+          column: 13
         }
       },
       "527": {
         start: {
           line: 1121,
-          column: 6
+          column: 4
         },
         end: {
-          line: 1123,
-          column: 9
+          line: 1132,
+          column: 5
         }
       },
       "528": {
         start: {
           line: 1122,
-          column: 8
+          column: 6
         },
         end: {
           line: 1122,
-          column: 66
+          column: 64
         }
       },
       "529": {
         start: {
-          line: 1126,
-          column: 6
+          line: 1124,
+          column: 11
         },
         end: {
-          line: 1126,
-          column: 65
+          line: 1132,
+          column: 5
         }
       },
       "530": {
         start: {
-          line: 1127,
+          line: 1125,
           column: 6
         },
         end: {
           line: 1127,
-          column: 13
+          column: 9
         }
       },
       "531": {
         start: {
-          line: 1130,
-          column: 4
+          line: 1126,
+          column: 8
         },
         end: {
-          line: 1139,
-          column: 7
+          line: 1126,
+          column: 66
         }
       },
       "532": {
         start: {
-          line: 1131,
-          column: 24
+          line: 1130,
+          column: 6
         },
         end: {
-          line: 1131,
-          column: 47
+          line: 1130,
+          column: 65
         }
       },
       "533": {
         start: {
-          line: 1132,
+          line: 1131,
           column: 6
         },
         end: {
-          line: 1136,
-          column: 7
+          line: 1131,
+          column: 13
         }
       },
       "534": {
         start: {
-          line: 1133,
-          column: 8
+          line: 1134,
+          column: 4
         },
         end: {
-          line: 1133,
-          column: 34
+          line: 1143,
+          column: 7
         }
       },
       "535": {
         start: {
           line: 1135,
-          column: 8
+          column: 24
         },
         end: {
           line: 1135,
-          column: 69
+          column: 47
         }
       },
       "536": {
         start: {
-          line: 1138,
+          line: 1136,
           column: 6
         },
         end: {
-          line: 1138,
-          column: 67
+          line: 1140,
+          column: 7
         }
       },
       "537": {
         start: {
-          line: 1140,
-          column: 4
+          line: 1137,
+          column: 8
         },
         end: {
-          line: 1140,
-          column: 19
+          line: 1137,
+          column: 34
         }
       },
       "538": {
         start: {
-          line: 1143,
-          column: 21
+          line: 1139,
+          column: 8
         },
         end: {
-          line: 1151,
-          column: 3
+          line: 1139,
+          column: 69
         }
       },
       "539": {
+        start: {
+          line: 1142,
+          column: 6
+        },
+        end: {
+          line: 1142,
+          column: 67
+        }
+      },
+      "540": {
         start: {
           line: 1144,
           column: 4
         },
         end: {
-          line: 1145,
-          column: 47
-        }
-      },
-      "540": {
-        start: {
-          line: 1147,
-          column: 4
-        },
-        end: {
-          line: 1150,
-          column: 7
+          line: 1144,
+          column: 19
         }
       },
       "541": {
         start: {
-          line: 1153,
-          column: 44
+          line: 1147,
+          column: 21
         },
         end: {
-          line: 1157,
+          line: 1155,
           column: 3
         }
       },
       "542": {
         start: {
-          line: 1154,
+          line: 1148,
           column: 4
         },
         end: {
-          line: 1156,
-          column: 7
+          line: 1149,
+          column: 47
         }
       },
       "543": {
         start: {
-          line: 1159,
-          column: 30
+          line: 1151,
+          column: 4
         },
         end: {
-          line: 1169,
-          column: 3
+          line: 1154,
+          column: 7
         }
       },
       "544": {
         start: {
-          line: 1160,
-          column: 4
+          line: 1157,
+          column: 44
         },
         end: {
-          line: 1168,
-          column: 5
+          line: 1161,
+          column: 3
         }
       },
       "545": {
         start: {
-          line: 1161,
-          column: 6
+          line: 1158,
+          column: 4
         },
         end: {
-          line: 1165,
-          column: 9
+          line: 1160,
+          column: 7
         }
       },
       "546": {
         start: {
-          line: 1167,
-          column: 6
+          line: 1163,
+          column: 30
         },
         end: {
-          line: 1167,
-          column: 94
+          line: 1173,
+          column: 3
         }
       },
       "547": {
         start: {
-          line: 1172,
-          column: 2
+          line: 1164,
+          column: 4
         },
         end: {
-          line: 1179,
-          column: 4
+          line: 1172,
+          column: 5
         }
       },
       "548": {
         start: {
-          line: 1173,
-          column: 4
+          line: 1165,
+          column: 6
         },
         end: {
-          line: 1176,
-          column: 8
+          line: 1169,
+          column: 9
         }
       },
       "549": {
         start: {
-          line: 1177,
-          column: 4
+          line: 1171,
+          column: 6
         },
         end: {
-          line: 1178,
-          column: 33
+          line: 1171,
+          column: 94
         }
       },
       "550": {
         start: {
-          line: 1181,
+          line: 1176,
           column: 2
         },
         end: {
-          line: 1196,
+          line: 1183,
           column: 4
         }
       },
       "551": {
         start: {
-          line: 1183,
+          line: 1177,
           column: 4
         },
         end: {
-          line: 1195,
-          column: 5
+          line: 1180,
+          column: 8
         }
       },
       "552": {
         start: {
-          line: 1184,
-          column: 6
+          line: 1181,
+          column: 4
         },
         end: {
-          line: 1184,
-          column: 18
+          line: 1182,
+          column: 33
         }
       },
       "553": {
         start: {
-          line: 1187,
-          column: 9
+          line: 1185,
+          column: 2
         },
         end: {
-          line: 1195,
-          column: 5
+          line: 1200,
+          column: 4
         }
       },
       "554": {
+        start: {
+          line: 1187,
+          column: 4
+        },
+        end: {
+          line: 1199,
+          column: 5
+        }
+      },
+      "555": {
         start: {
           line: 1188,
           column: 6
@@ -138646,17 +138656,17 @@ function cov_1zuoahvrop() {
           column: 18
         }
       },
-      "555": {
+      "556": {
         start: {
           line: 1191,
           column: 9
         },
         end: {
-          line: 1195,
+          line: 1199,
           column: 5
         }
       },
-      "556": {
+      "557": {
         start: {
           line: 1192,
           column: 6
@@ -138666,504 +138676,494 @@ function cov_1zuoahvrop() {
           column: 18
         }
       },
-      "557": {
-        start: {
-          line: 1194,
-          column: 6
-        },
-        end: {
-          line: 1194,
-          column: 19
-        }
-      },
       "558": {
         start: {
-          line: 1198,
-          column: 29
+          line: 1195,
+          column: 9
         },
         end: {
-          line: 1216,
-          column: 3
+          line: 1199,
+          column: 5
         }
       },
       "559": {
         start: {
-          line: 1199,
-          column: 30
+          line: 1196,
+          column: 6
         },
         end: {
-          line: 1199,
-          column: 76
+          line: 1196,
+          column: 18
         }
       },
       "560": {
         start: {
-          line: 1200,
-          column: 31
+          line: 1198,
+          column: 6
         },
         end: {
-          line: 1200,
-          column: 73
+          line: 1198,
+          column: 19
         }
       },
       "561": {
         start: {
-          line: 1201,
-          column: 22
+          line: 1202,
+          column: 29
         },
         end: {
-          line: 1201,
-          column: 78
+          line: 1220,
+          column: 3
         }
       },
       "562": {
         start: {
-          line: 1202,
-          column: 4
+          line: 1203,
+          column: 30
         },
         end: {
-          line: 1202,
-          column: 58
+          line: 1203,
+          column: 76
         }
       },
       "563": {
         start: {
-          line: 1203,
-          column: 4
+          line: 1204,
+          column: 31
         },
         end: {
-          line: 1215,
-          column: 5
+          line: 1204,
+          column: 73
         }
       },
       "564": {
         start: {
-          line: 1204,
-          column: 6
+          line: 1205,
+          column: 22
         },
         end: {
-          line: 1214,
-          column: 9
+          line: 1205,
+          column: 78
         }
       },
       "565": {
         start: {
           line: 1206,
-          column: 10
+          column: 4
         },
         end: {
-          line: 1207,
-          column: 39
+          line: 1206,
+          column: 58
         }
       },
       "566": {
+        start: {
+          line: 1207,
+          column: 4
+        },
+        end: {
+          line: 1219,
+          column: 5
+        }
+      },
+      "567": {
+        start: {
+          line: 1208,
+          column: 6
+        },
+        end: {
+          line: 1218,
+          column: 9
+        }
+      },
+      "568": {
         start: {
           line: 1210,
           column: 10
         },
         end: {
-          line: 1212,
+          line: 1211,
           column: 39
-        }
-      },
-      "567": {
-        start: {
-          line: 1218,
-          column: 28
-        },
-        end: {
-          line: 1344,
-          column: 3
-        }
-      },
-      "568": {
-        start: {
-          line: 1219,
-          column: 30
-        },
-        end: {
-          line: 1219,
-          column: 76
         }
       },
       "569": {
         start: {
-          line: 1221,
-          column: 4
+          line: 1214,
+          column: 10
         },
         end: {
-          line: 1221,
-          column: 60
+          line: 1216,
+          column: 39
         }
       },
       "570": {
         start: {
           line: 1222,
-          column: 21
+          column: 28
         },
         end: {
-          line: 1245,
-          column: 5
+          line: 1348,
+          column: 3
         }
       },
       "571": {
         start: {
-          line: 1247,
-          column: 4
+          line: 1223,
+          column: 30
         },
         end: {
-          line: 1257,
-          column: 7
+          line: 1223,
+          column: 76
         }
       },
       "572": {
         start: {
-          line: 1249,
-          column: 8
+          line: 1225,
+          column: 4
         },
         end: {
-          line: 1250,
-          column: 37
+          line: 1225,
+          column: 60
         }
       },
       "573": {
+        start: {
+          line: 1226,
+          column: 21
+        },
+        end: {
+          line: 1249,
+          column: 5
+        }
+      },
+      "574": {
+        start: {
+          line: 1251,
+          column: 4
+        },
+        end: {
+          line: 1261,
+          column: 7
+        }
+      },
+      "575": {
         start: {
           line: 1253,
           column: 8
         },
         end: {
-          line: 1255,
+          line: 1254,
           column: 37
-        }
-      },
-      "574": {
-        start: {
-          line: 1259,
-          column: 31
-        },
-        end: {
-          line: 1259,
-          column: 73
-        }
-      },
-      "575": {
-        start: {
-          line: 1260,
-          column: 31
-        },
-        end: {
-          line: 1278,
-          column: 5
         }
       },
       "576": {
         start: {
-          line: 1262,
-          column: 82
+          line: 1257,
+          column: 8
         },
         end: {
-          line: 1262,
-          column: 100
+          line: 1259,
+          column: 37
         }
       },
       "577": {
         start: {
           line: 1263,
-          column: 81
+          column: 31
         },
         end: {
           line: 1263,
-          column: 98
+          column: 73
         }
       },
       "578": {
         start: {
           line: 1264,
-          column: 80
+          column: 31
         },
         end: {
-          line: 1264,
-          column: 96
+          line: 1282,
+          column: 5
         }
       },
       "579": {
         start: {
-          line: 1265,
-          column: 88
+          line: 1266,
+          column: 82
         },
         end: {
-          line: 1265,
-          column: 112
+          line: 1266,
+          column: 100
         }
       },
       "580": {
         start: {
-          line: 1266,
-          column: 99
+          line: 1267,
+          column: 81
         },
         end: {
-          line: 1266,
-          column: 134
+          line: 1267,
+          column: 98
         }
       },
       "581": {
         start: {
-          line: 1267,
-          column: 87
+          line: 1268,
+          column: 80
         },
         end: {
-          line: 1267,
-          column: 110
+          line: 1268,
+          column: 96
         }
       },
       "582": {
         start: {
-          line: 1270,
-          column: 83
+          line: 1269,
+          column: 88
         },
         end: {
-          line: 1270,
-          column: 101
+          line: 1269,
+          column: 112
         }
       },
       "583": {
         start: {
-          line: 1271,
-          column: 82
+          line: 1270,
+          column: 99
         },
         end: {
-          line: 1271,
-          column: 99
+          line: 1270,
+          column: 134
         }
       },
       "584": {
         start: {
-          line: 1272,
-          column: 81
+          line: 1271,
+          column: 87
         },
         end: {
-          line: 1272,
-          column: 97
+          line: 1271,
+          column: 110
         }
       },
       "585": {
         start: {
-          line: 1273,
-          column: 89
+          line: 1274,
+          column: 83
         },
         end: {
-          line: 1273,
-          column: 113
+          line: 1274,
+          column: 101
         }
       },
       "586": {
         start: {
-          line: 1274,
-          column: 90
+          line: 1275,
+          column: 82
         },
         end: {
-          line: 1274,
-          column: 115
+          line: 1275,
+          column: 99
         }
       },
       "587": {
         start: {
-          line: 1275,
-          column: 85
+          line: 1276,
+          column: 81
         },
         end: {
-          line: 1275,
-          column: 105
+          line: 1276,
+          column: 97
         }
       },
       "588": {
         start: {
-          line: 1276,
-          column: 96
+          line: 1277,
+          column: 89
         },
         end: {
-          line: 1276,
-          column: 127
+          line: 1277,
+          column: 113
         }
       },
       "589": {
         start: {
-          line: 1280,
-          column: 30
+          line: 1278,
+          column: 90
         },
         end: {
-          line: 1333,
-          column: 5
+          line: 1278,
+          column: 115
         }
       },
       "590": {
         start: {
-          line: 1334,
-          column: 4
+          line: 1279,
+          column: 85
         },
         end: {
-          line: 1334,
-          column: 35
+          line: 1279,
+          column: 105
         }
       },
       "591": {
         start: {
-          line: 1335,
-          column: 4
+          line: 1280,
+          column: 96
         },
         end: {
-          line: 1335,
-          column: 24
+          line: 1280,
+          column: 127
         }
       },
       "592": {
         start: {
-          line: 1336,
-          column: 4
+          line: 1284,
+          column: 30
         },
         end: {
-          line: 1340,
-          column: 7
+          line: 1337,
+          column: 5
         }
       },
       "593": {
         start: {
-          line: 1342,
+          line: 1338,
           column: 4
         },
         end: {
-          line: 1343,
-          column: 33
+          line: 1338,
+          column: 35
         }
       },
       "594": {
         start: {
-          line: 1346,
-          column: 32
+          line: 1339,
+          column: 4
         },
         end: {
-          line: 1374,
-          column: 3
+          line: 1339,
+          column: 24
         }
       },
       "595": {
         start: {
-          line: 1347,
-          column: 30
+          line: 1340,
+          column: 4
         },
         end: {
-          line: 1347,
-          column: 76
+          line: 1344,
+          column: 7
         }
       },
       "596": {
         start: {
-          line: 1348,
-          column: 31
+          line: 1346,
+          column: 4
         },
         end: {
-          line: 1348,
-          column: 73
+          line: 1347,
+          column: 33
         }
       },
       "597": {
         start: {
-          line: 1349,
-          column: 4
+          line: 1350,
+          column: 32
         },
         end: {
-          line: 1373,
-          column: 13
+          line: 1378,
+          column: 3
         }
       },
       "598": {
         start: {
-          line: 1350,
-          column: 6
+          line: 1351,
+          column: 30
         },
         end: {
-          line: 1358,
-          column: 9
+          line: 1351,
+          column: 76
         }
       },
       "599": {
         start: {
-          line: 1351,
-          column: 32
+          line: 1352,
+          column: 31
         },
         end: {
-          line: 1351,
-          column: 77
+          line: 1352,
+          column: 73
         }
       },
       "600": {
         start: {
-          line: 1352,
-          column: 8
+          line: 1353,
+          column: 4
         },
         end: {
-          line: 1352,
-          column: 62
+          line: 1377,
+          column: 13
         }
       },
       "601": {
         start: {
-          line: 1353,
-          column: 32
+          line: 1354,
+          column: 6
         },
         end: {
-          line: 1353,
-          column: 148
+          line: 1362,
+          column: 9
         }
       },
       "602": {
         start: {
-          line: 1354,
-          column: 8
+          line: 1355,
+          column: 32
         },
         end: {
-          line: 1354,
-          column: 81
+          line: 1355,
+          column: 77
         }
       },
       "603": {
         start: {
-          line: 1355,
+          line: 1356,
           column: 8
         },
         end: {
-          line: 1355,
-          column: 86
+          line: 1356,
+          column: 62
         }
       },
       "604": {
         start: {
           line: 1357,
-          column: 8
+          column: 32
         },
         end: {
           line: 1357,
-          column: 89
+          column: 148
         }
       },
       "605": {
         start: {
-          line: 1359,
-          column: 6
+          line: 1358,
+          column: 8
         },
         end: {
-          line: 1367,
-          column: 9
+          line: 1358,
+          column: 81
         }
       },
       "606": {
         start: {
-          line: 1360,
-          column: 34
+          line: 1359,
+          column: 8
         },
         end: {
-          line: 1360,
-          column: 81
+          line: 1359,
+          column: 86
         }
       },
       "607": {
@@ -139173,197 +139173,197 @@ function cov_1zuoahvrop() {
         },
         end: {
           line: 1361,
-          column: 64
+          column: 89
         }
       },
       "608": {
         start: {
-          line: 1362,
-          column: 32
+          line: 1363,
+          column: 6
         },
         end: {
-          line: 1362,
-          column: 153
+          line: 1371,
+          column: 9
         }
       },
       "609": {
         start: {
-          line: 1363,
-          column: 8
+          line: 1364,
+          column: 34
         },
         end: {
-          line: 1363,
+          line: 1364,
           column: 81
         }
       },
       "610": {
         start: {
-          line: 1364,
+          line: 1365,
           column: 8
         },
         end: {
-          line: 1364,
-          column: 86
+          line: 1365,
+          column: 64
         }
       },
       "611": {
         start: {
           line: 1366,
-          column: 8
+          column: 32
         },
         end: {
           line: 1366,
-          column: 91
+          column: 153
         }
       },
       "612": {
         start: {
-          line: 1368,
-          column: 6
+          line: 1367,
+          column: 8
         },
         end: {
-          line: 1372,
-          column: 7
+          line: 1367,
+          column: 81
         }
       },
       "613": {
         start: {
-          line: 1369,
+          line: 1368,
           column: 8
         },
         end: {
-          line: 1369,
-          column: 75
+          line: 1368,
+          column: 86
         }
       },
       "614": {
         start: {
-          line: 1371,
+          line: 1370,
           column: 8
         },
         end: {
-          line: 1371,
-          column: 73
+          line: 1370,
+          column: 91
         }
       },
       "615": {
         start: {
-          line: 1376,
-          column: 31
+          line: 1372,
+          column: 6
         },
         end: {
-          line: 1381,
-          column: 3
+          line: 1376,
+          column: 7
         }
       },
       "616": {
         start: {
-          line: 1377,
-          column: 30
+          line: 1373,
+          column: 8
         },
         end: {
-          line: 1377,
-          column: 76
+          line: 1373,
+          column: 75
         }
       },
       "617": {
         start: {
-          line: 1378,
-          column: 4
+          line: 1375,
+          column: 8
         },
         end: {
-          line: 1380,
-          column: 36
+          line: 1375,
+          column: 73
         }
       },
       "618": {
         start: {
-          line: 1379,
-          column: 6
+          line: 1380,
+          column: 31
         },
         end: {
-          line: 1379,
-          column: 36
+          line: 1385,
+          column: 3
         }
       },
       "619": {
         start: {
-          line: 1383,
-          column: 27
+          line: 1381,
+          column: 30
         },
         end: {
-          line: 1428,
-          column: 3
+          line: 1381,
+          column: 76
         }
       },
       "620": {
         start: {
-          line: 1384,
+          line: 1382,
           column: 4
         },
         end: {
-          line: 1427,
-          column: 5
+          line: 1384,
+          column: 36
         }
       },
       "621": {
         start: {
-          line: 1385,
-          column: 24
+          line: 1383,
+          column: 6
         },
         end: {
-          line: 1385,
-          column: 135
+          line: 1383,
+          column: 36
         }
       },
       "622": {
         start: {
-          line: 1386,
-          column: 25
+          line: 1387,
+          column: 27
         },
         end: {
-          line: 1386,
-          column: 140
+          line: 1432,
+          column: 3
         }
       },
       "623": {
         start: {
-          line: 1387,
-          column: 6
+          line: 1388,
+          column: 4
         },
         end: {
-          line: 1387,
-          column: 77
+          line: 1431,
+          column: 5
         }
       },
       "624": {
         start: {
-          line: 1388,
-          column: 6
+          line: 1389,
+          column: 24
         },
         end: {
-          line: 1388,
-          column: 86
+          line: 1389,
+          column: 135
         }
       },
       "625": {
         start: {
-          line: 1389,
-          column: 30
+          line: 1390,
+          column: 25
         },
         end: {
-          line: 1389,
-          column: 165
+          line: 1390,
+          column: 140
         }
       },
       "626": {
         start: {
           line: 1391,
-          column: 42
+          column: 6
         },
         end: {
           line: 1391,
-          column: 46
+          column: 77
         }
       },
       "627": {
@@ -139372,224 +139372,224 @@ function cov_1zuoahvrop() {
           column: 6
         },
         end: {
-          line: 1397,
-          column: 7
+          line: 1392,
+          column: 86
         }
       },
       "628": {
         start: {
-          line: 1394,
-          column: 24
+          line: 1393,
+          column: 30
         },
         end: {
-          line: 1394,
-          column: 147
+          line: 1393,
+          column: 165
         }
       },
       "629": {
         start: {
           line: 1395,
-          column: 25
+          column: 42
         },
         end: {
           line: 1395,
-          column: 188
+          column: 46
         }
       },
       "630": {
         start: {
           line: 1396,
-          column: 8
+          column: 6
         },
         end: {
-          line: 1396,
-          column: 96
+          line: 1401,
+          column: 7
         }
       },
       "631": {
         start: {
-          line: 1399,
-          column: 6
+          line: 1398,
+          column: 24
         },
         end: {
-          line: 1409,
-          column: 27
+          line: 1398,
+          column: 147
         }
       },
       "632": {
         start: {
-          line: 1411,
-          column: 6
+          line: 1399,
+          column: 25
         },
         end: {
-          line: 1426,
-          column: 11
+          line: 1399,
+          column: 188
         }
       },
       "633": {
         start: {
-          line: 1430,
-          column: 48
+          line: 1400,
+          column: 8
         },
         end: {
-          line: 1443,
-          column: 3
+          line: 1400,
+          column: 96
         }
       },
       "634": {
         start: {
-          line: 1431,
-          column: 31
+          line: 1403,
+          column: 6
         },
         end: {
-          line: 1431,
-          column: 73
+          line: 1413,
+          column: 27
         }
       },
       "635": {
         start: {
-          line: 1432,
-          column: 4
+          line: 1415,
+          column: 6
         },
         end: {
-          line: 1442,
-          column: 5
+          line: 1430,
+          column: 11
         }
       },
       "636": {
         start: {
-          line: 1433,
-          column: 6
+          line: 1434,
+          column: 48
         },
         end: {
-          line: 1435,
-          column: 7
+          line: 1447,
+          column: 3
         }
       },
       "637": {
         start: {
-          line: 1434,
-          column: 8
+          line: 1435,
+          column: 31
         },
         end: {
-          line: 1434,
-          column: 63
+          line: 1435,
+          column: 73
         }
       },
       "638": {
         start: {
           line: 1436,
-          column: 6
+          column: 4
         },
         end: {
-          line: 1436,
-          column: 74
+          line: 1446,
+          column: 5
         }
       },
       "639": {
         start: {
           line: 1437,
-          column: 11
+          column: 6
         },
         end: {
-          line: 1442,
-          column: 5
+          line: 1439,
+          column: 7
         }
       },
       "640": {
         start: {
           line: 1438,
-          column: 6
+          column: 8
         },
         end: {
-          line: 1440,
-          column: 7
+          line: 1438,
+          column: 63
         }
       },
       "641": {
         start: {
-          line: 1439,
-          column: 8
+          line: 1440,
+          column: 6
         },
         end: {
-          line: 1439,
-          column: 64
+          line: 1440,
+          column: 74
         }
       },
       "642": {
         start: {
           line: 1441,
-          column: 6
+          column: 11
         },
         end: {
-          line: 1441,
-          column: 75
+          line: 1446,
+          column: 5
         }
       },
       "643": {
         start: {
-          line: 1445,
-          column: 34
+          line: 1442,
+          column: 6
         },
         end: {
-          line: 1461,
-          column: 3
+          line: 1444,
+          column: 7
         }
       },
       "644": {
         start: {
-          line: 1446,
-          column: 31
+          line: 1443,
+          column: 8
         },
         end: {
-          line: 1446,
-          column: 73
+          line: 1443,
+          column: 64
         }
       },
       "645": {
         start: {
-          line: 1447,
-          column: 4
+          line: 1445,
+          column: 6
         },
         end: {
-          line: 1460,
-          column: 5
+          line: 1445,
+          column: 75
         }
       },
       "646": {
         start: {
-          line: 1448,
-          column: 6
+          line: 1449,
+          column: 34
         },
         end: {
-          line: 1448,
-          column: 64
+          line: 1465,
+          column: 3
         }
       },
       "647": {
         start: {
-          line: 1449,
-          column: 6
+          line: 1450,
+          column: 31
         },
         end: {
-          line: 1453,
-          column: 7
+          line: 1450,
+          column: 73
         }
       },
       "648": {
         start: {
-          line: 1450,
-          column: 8
+          line: 1451,
+          column: 4
         },
         end: {
-          line: 1450,
-          column: 62
+          line: 1464,
+          column: 5
         }
       },
       "649": {
         start: {
           line: 1452,
-          column: 8
+          column: 6
         },
         end: {
           line: 1452,
@@ -139598,22 +139598,22 @@ function cov_1zuoahvrop() {
       },
       "650": {
         start: {
-          line: 1454,
-          column: 11
+          line: 1453,
+          column: 6
         },
         end: {
-          line: 1460,
-          column: 5
+          line: 1457,
+          column: 7
         }
       },
       "651": {
         start: {
-          line: 1455,
-          column: 6
+          line: 1454,
+          column: 8
         },
         end: {
-          line: 1459,
-          column: 7
+          line: 1454,
+          column: 62
         }
       },
       "652": {
@@ -139623,97 +139623,97 @@ function cov_1zuoahvrop() {
         },
         end: {
           line: 1456,
-          column: 63
+          column: 64
         }
       },
       "653": {
         start: {
           line: 1458,
-          column: 8
+          column: 11
         },
         end: {
-          line: 1458,
-          column: 65
+          line: 1464,
+          column: 5
         }
       },
       "654": {
         start: {
-          line: 1463,
-          column: 32
+          line: 1459,
+          column: 6
         },
         end: {
-          line: 1478,
-          column: 3
+          line: 1463,
+          column: 7
         }
       },
       "655": {
         start: {
-          line: 1464,
-          column: 31
+          line: 1460,
+          column: 8
         },
         end: {
-          line: 1464,
-          column: 73
+          line: 1460,
+          column: 63
         }
       },
       "656": {
         start: {
-          line: 1465,
-          column: 4
+          line: 1462,
+          column: 8
         },
         end: {
-          line: 1477,
-          column: 5
+          line: 1462,
+          column: 65
         }
       },
       "657": {
         start: {
-          line: 1466,
-          column: 6
+          line: 1467,
+          column: 32
         },
         end: {
-          line: 1470,
-          column: 7
+          line: 1482,
+          column: 3
         }
       },
       "658": {
         start: {
-          line: 1467,
-          column: 8
+          line: 1468,
+          column: 31
         },
         end: {
-          line: 1467,
-          column: 61
+          line: 1468,
+          column: 73
         }
       },
       "659": {
         start: {
           line: 1469,
-          column: 8
+          column: 4
         },
         end: {
-          line: 1469,
-          column: 63
+          line: 1481,
+          column: 5
         }
       },
       "660": {
         start: {
-          line: 1471,
-          column: 11
+          line: 1470,
+          column: 6
         },
         end: {
-          line: 1477,
-          column: 5
+          line: 1474,
+          column: 7
         }
       },
       "661": {
         start: {
-          line: 1472,
-          column: 6
+          line: 1471,
+          column: 8
         },
         end: {
-          line: 1476,
-          column: 7
+          line: 1471,
+          column: 61
         }
       },
       "662": {
@@ -139723,137 +139723,137 @@ function cov_1zuoahvrop() {
         },
         end: {
           line: 1473,
-          column: 62
+          column: 63
         }
       },
       "663": {
         start: {
           line: 1475,
-          column: 8
+          column: 11
         },
         end: {
-          line: 1475,
-          column: 64
+          line: 1481,
+          column: 5
         }
       },
       "664": {
         start: {
-          line: 1480,
-          column: 16
+          line: 1476,
+          column: 6
         },
         end: {
-          line: 1485,
-          column: 3
+          line: 1480,
+          column: 7
         }
       },
       "665": {
         start: {
-          line: 1481,
-          column: 4
+          line: 1477,
+          column: 8
         },
         end: {
-          line: 1483,
-          column: 5
+          line: 1477,
+          column: 62
         }
       },
       "666": {
         start: {
-          line: 1482,
-          column: 6
+          line: 1479,
+          column: 8
         },
         end: {
-          line: 1482,
-          column: 33
+          line: 1479,
+          column: 64
         }
       },
       "667": {
         start: {
           line: 1484,
-          column: 4
+          column: 16
         },
         end: {
-          line: 1484,
-          column: 16
+          line: 1489,
+          column: 3
         }
       },
       "668": {
         start: {
-          line: 1487,
-          column: 26
+          line: 1485,
+          column: 4
         },
         end: {
-          line: 1503,
-          column: 3
+          line: 1487,
+          column: 5
         }
       },
       "669": {
         start: {
-          line: 1488,
-          column: 30
+          line: 1486,
+          column: 6
         },
         end: {
-          line: 1488,
-          column: 76
+          line: 1486,
+          column: 33
         }
       },
       "670": {
         start: {
-          line: 1489,
-          column: 24
+          line: 1488,
+          column: 4
         },
         end: {
-          line: 1489,
-          column: 57
+          line: 1488,
+          column: 16
         }
       },
       "671": {
         start: {
-          line: 1490,
-          column: 4
+          line: 1491,
+          column: 26
         },
         end: {
-          line: 1493,
-          column: 5
+          line: 1507,
+          column: 3
         }
       },
       "672": {
         start: {
-          line: 1491,
-          column: 6
+          line: 1492,
+          column: 30
         },
         end: {
-          line: 1491,
-          column: 27
+          line: 1492,
+          column: 76
         }
       },
       "673": {
         start: {
-          line: 1492,
-          column: 6
+          line: 1493,
+          column: 24
         },
         end: {
-          line: 1492,
-          column: 47
+          line: 1493,
+          column: 57
         }
       },
       "674": {
         start: {
           line: 1494,
-          column: 27
+          column: 4
         },
         end: {
-          line: 1494,
-          column: 63
+          line: 1497,
+          column: 5
         }
       },
       "675": {
         start: {
           line: 1495,
-          column: 4
+          column: 6
         },
         end: {
-          line: 1498,
-          column: 5
+          line: 1495,
+          column: 27
         }
       },
       "676": {
@@ -139863,446 +139863,476 @@ function cov_1zuoahvrop() {
         },
         end: {
           line: 1496,
-          column: 31
+          column: 47
         }
       },
       "677": {
         start: {
-          line: 1497,
-          column: 6
+          line: 1498,
+          column: 27
         },
         end: {
-          line: 1497,
-          column: 49
+          line: 1498,
+          column: 63
         }
       },
       "678": {
         start: {
           line: 1499,
-          column: 31
+          column: 4
         },
         end: {
-          line: 1499,
-          column: 73
+          line: 1502,
+          column: 5
         }
       },
       "679": {
         start: {
           line: 1500,
-          column: 4
+          column: 6
         },
         end: {
           line: 1500,
-          column: 215
+          column: 31
         }
       },
       "680": {
         start: {
           line: 1501,
-          column: 4
+          column: 6
         },
         end: {
           line: 1501,
-          column: 34
+          column: 49
         }
       },
       "681": {
         start: {
-          line: 1502,
-          column: 4
+          line: 1503,
+          column: 31
         },
         end: {
-          line: 1502,
-          column: 51
+          line: 1503,
+          column: 73
         }
       },
       "682": {
         start: {
-          line: 1508,
-          column: 23
+          line: 1504,
+          column: 4
         },
         end: {
-          line: 1520,
-          column: 3
+          line: 1504,
+          column: 215
         }
       },
       "683": {
         start: {
-          line: 1509,
+          line: 1505,
           column: 4
         },
         end: {
-          line: 1509,
-          column: 42
+          line: 1505,
+          column: 34
         }
       },
       "684": {
         start: {
-          line: 1510,
+          line: 1506,
           column: 4
         },
         end: {
-          line: 1510,
-          column: 31
+          line: 1506,
+          column: 51
         }
       },
       "685": {
         start: {
-          line: 1511,
-          column: 4
+          line: 1512,
+          column: 23
         },
         end: {
-          line: 1511,
-          column: 35
+          line: 1524,
+          column: 3
         }
       },
       "686": {
         start: {
-          line: 1512,
+          line: 1513,
           column: 4
         },
         end: {
-          line: 1512,
-          column: 37
+          line: 1513,
+          column: 42
         }
       },
       "687": {
         start: {
-          line: 1513,
+          line: 1514,
           column: 4
         },
         end: {
-          line: 1513,
-          column: 33
+          line: 1514,
+          column: 31
         }
       },
       "688": {
         start: {
-          line: 1514,
+          line: 1515,
           column: 4
         },
         end: {
-          line: 1514,
-          column: 49
+          line: 1515,
+          column: 35
         }
       },
       "689": {
         start: {
-          line: 1515,
+          line: 1516,
           column: 4
         },
         end: {
-          line: 1515,
-          column: 51
+          line: 1516,
+          column: 37
         }
       },
       "690": {
         start: {
-          line: 1516,
+          line: 1517,
           column: 4
         },
         end: {
-          line: 1516,
-          column: 71
+          line: 1517,
+          column: 33
         }
       },
       "691": {
         start: {
-          line: 1517,
+          line: 1518,
           column: 4
         },
         end: {
-          line: 1517,
-          column: 41
+          line: 1518,
+          column: 49
         }
       },
       "692": {
         start: {
-          line: 1518,
+          line: 1519,
           column: 4
         },
         end: {
-          line: 1518,
-          column: 63
+          line: 1519,
+          column: 51
         }
       },
       "693": {
         start: {
-          line: 1519,
+          line: 1520,
           column: 4
         },
         end: {
-          line: 1519,
-          column: 47
+          line: 1520,
+          column: 71
         }
       },
       "694": {
         start: {
-          line: 1522,
-          column: 29
+          line: 1521,
+          column: 4
         },
         end: {
-          line: 1542,
-          column: 3
+          line: 1521,
+          column: 41
         }
       },
       "695": {
+        start: {
+          line: 1522,
+          column: 4
+        },
+        end: {
+          line: 1522,
+          column: 63
+        }
+      },
+      "696": {
         start: {
           line: 1523,
           column: 4
         },
         end: {
           line: 1523,
-          column: 24
-        }
-      },
-      "696": {
-        start: {
-          line: 1525,
-          column: 40
-        },
-        end: {
-          line: 1525,
-          column: 44
+          column: 47
         }
       },
       "697": {
         start: {
           line: 1526,
-          column: 4
+          column: 29
         },
         end: {
-          line: 1528,
-          column: 5
+          line: 1546,
+          column: 3
         }
       },
       "698": {
         start: {
           line: 1527,
-          column: 6
+          column: 4
         },
         end: {
           line: 1527,
-          column: 104
+          column: 24
         }
       },
       "699": {
         start: {
           line: 1529,
-          column: 4
+          column: 40
         },
         end: {
-          line: 1541,
-          column: 6
+          line: 1529,
+          column: 44
         }
       },
       "700": {
         start: {
-          line: 1544,
-          column: 24
+          line: 1530,
+          column: 4
         },
         end: {
-          line: 1559,
-          column: 3
+          line: 1532,
+          column: 5
         }
       },
       "701": {
         start: {
-          line: 1545,
-          column: 4
+          line: 1531,
+          column: 6
         },
         end: {
-          line: 1545,
-          column: 34
+          line: 1531,
+          column: 104
         }
       },
       "702": {
         start: {
-          line: 1546,
-          column: 15
+          line: 1533,
+          column: 4
         },
         end: {
-          line: 1546,
-          column: 19
+          line: 1545,
+          column: 6
         }
       },
       "703": {
         start: {
-          line: 1547,
-          column: 4
+          line: 1548,
+          column: 24
         },
         end: {
-          line: 1558,
-          column: 6
+          line: 1563,
+          column: 3
         }
       },
       "704": {
         start: {
-          line: 1548,
-          column: 6
+          line: 1549,
+          column: 4
         },
         end: {
-          line: 1557,
-          column: 8
+          line: 1549,
+          column: 34
         }
       },
       "705": {
         start: {
-          line: 1551,
-          column: 19
+          line: 1550,
+          column: 15
         },
         end: {
-          line: 1551,
-          column: 59
+          line: 1550,
+          column: 19
         }
       },
       "706": {
         start: {
-          line: 1552,
-          column: 21
+          line: 1551,
+          column: 4
         },
         end: {
-          line: 1552,
-          column: 23
+          line: 1562,
+          column: 6
         }
       },
       "707": {
         start: {
-          line: 1553,
-          column: 8
+          line: 1552,
+          column: 6
         },
         end: {
-          line: 1555,
-          column: 11
+          line: 1561,
+          column: 8
         }
       },
       "708": {
         start: {
-          line: 1554,
-          column: 10
+          line: 1555,
+          column: 19
         },
         end: {
-          line: 1554,
-          column: 34
+          line: 1555,
+          column: 59
         }
       },
       "709": {
         start: {
           line: 1556,
-          column: 8
+          column: 21
         },
         end: {
           line: 1556,
-          column: 105
+          column: 23
         }
       },
       "710": {
         start: {
-          line: 1561,
-          column: 2
+          line: 1557,
+          column: 8
         },
         end: {
-          line: 1563,
-          column: 4
+          line: 1559,
+          column: 11
         }
       },
       "711": {
         start: {
-          line: 1562,
-          column: 4
+          line: 1558,
+          column: 10
         },
         end: {
-          line: 1562,
-          column: 63
+          line: 1558,
+          column: 34
         }
       },
       "712": {
         start: {
-          line: 1564,
-          column: 2
+          line: 1560,
+          column: 8
         },
         end: {
-          line: 1566,
-          column: 4
+          line: 1560,
+          column: 105
         }
       },
       "713": {
         start: {
           line: 1565,
-          column: 4
+          column: 2
         },
         end: {
-          line: 1565,
-          column: 62
+          line: 1567,
+          column: 4
         }
       },
       "714": {
         start: {
-          line: 1567,
-          column: 2
+          line: 1566,
+          column: 4
         },
         end: {
-          line: 1569,
-          column: 4
+          line: 1566,
+          column: 63
         }
       },
       "715": {
         start: {
           line: 1568,
-          column: 4
+          column: 2
         },
         end: {
-          line: 1568,
-          column: 61
+          line: 1570,
+          column: 4
         }
       },
       "716": {
         start: {
-          line: 1570,
-          column: 2
+          line: 1569,
+          column: 4
         },
         end: {
-          line: 1572,
-          column: 4
+          line: 1569,
+          column: 62
         }
       },
       "717": {
         start: {
           line: 1571,
-          column: 4
+          column: 2
         },
         end: {
-          line: 1571,
-          column: 62
+          line: 1573,
+          column: 4
         }
       },
       "718": {
         start: {
-          line: 1573,
-          column: 2
+          line: 1572,
+          column: 4
         },
         end: {
-          line: 1575,
-          column: 4
+          line: 1572,
+          column: 61
         }
       },
       "719": {
         start: {
           line: 1574,
-          column: 4
+          column: 2
         },
         end: {
-          line: 1574,
-          column: 63
+          line: 1576,
+          column: 4
         }
       },
       "720": {
+        start: {
+          line: 1575,
+          column: 4
+        },
+        end: {
+          line: 1575,
+          column: 62
+        }
+      },
+      "721": {
         start: {
           line: 1577,
           column: 2
         },
         end: {
-          line: 1577,
+          line: 1579,
+          column: 4
+        }
+      },
+      "722": {
+        start: {
+          line: 1578,
+          column: 4
+        },
+        end: {
+          line: 1578,
+          column: 63
+        }
+      },
+      "723": {
+        start: {
+          line: 1581,
+          column: 2
+        },
+        end: {
+          line: 1581,
           column: 46
         }
       }
@@ -140326,7 +140356,7 @@ function cov_1zuoahvrop() {
             column: 13
           },
           end: {
-            line: 1578,
+            line: 1582,
             column: 1
           }
         },
@@ -141622,7 +141652,7 @@ function cov_1zuoahvrop() {
             column: 52
           },
           end: {
-            line: 880,
+            line: 884,
             column: 3
           }
         },
@@ -141632,1777 +141662,1777 @@ function cov_1zuoahvrop() {
         name: "(anonymous_55)",
         decl: {
           start: {
-            line: 883,
+            line: 887,
             column: 34
           },
           end: {
-            line: 883,
+            line: 887,
             column: 35
           }
         },
         loc: {
           start: {
-            line: 883,
+            line: 887,
             column: 46
           },
           end: {
-            line: 886,
+            line: 890,
             column: 3
           }
         },
-        line: 883
+        line: 887
       },
       "56": {
         name: "(anonymous_56)",
         decl: {
           start: {
-            line: 888,
+            line: 892,
             column: 34
           },
           end: {
-            line: 888,
+            line: 892,
             column: 35
           }
         },
         loc: {
           start: {
-            line: 888,
+            line: 892,
             column: 45
           },
           end: {
-            line: 891,
+            line: 895,
             column: 3
           }
         },
-        line: 888
+        line: 892
       },
       "57": {
         name: "(anonymous_57)",
         decl: {
           start: {
-            line: 893,
+            line: 897,
             column: 37
           },
           end: {
-            line: 893,
+            line: 897,
             column: 38
           }
         },
         loc: {
           start: {
-            line: 893,
+            line: 897,
             column: 71
           },
           end: {
-            line: 896,
+            line: 900,
             column: 3
           }
         },
-        line: 893
+        line: 897
       },
       "58": {
         name: "(anonymous_58)",
         decl: {
           start: {
-            line: 895,
+            line: 899,
             column: 76
           },
           end: {
-            line: 895,
+            line: 899,
             column: 77
           }
         },
         loc: {
           start: {
-            line: 895,
+            line: 899,
             column: 86
           },
           end: {
-            line: 895,
+            line: 899,
             column: 142
           }
         },
-        line: 895
+        line: 899
       },
       "59": {
         name: "(anonymous_59)",
         decl: {
           start: {
-            line: 898,
+            line: 902,
             column: 36
           },
           end: {
-            line: 898,
+            line: 902,
             column: 37
           }
         },
         loc: {
           start: {
-            line: 898,
+            line: 902,
             column: 48
           },
           end: {
-            line: 924,
+            line: 928,
             column: 3
           }
         },
-        line: 898
+        line: 902
       },
       "60": {
         name: "(anonymous_60)",
         decl: {
           start: {
-            line: 902,
+            line: 906,
             column: 14
           },
           end: {
-            line: 902,
+            line: 906,
             column: 15
           }
         },
         loc: {
           start: {
-            line: 902,
+            line: 906,
             column: 40
           },
           end: {
-            line: 916,
+            line: 920,
             column: 9
           }
         },
-        line: 902
+        line: 906
       },
       "61": {
         name: "(anonymous_61)",
         decl: {
           start: {
-            line: 903,
+            line: 907,
             column: 38
           },
           end: {
-            line: 903,
+            line: 907,
             column: 39
           }
         },
         loc: {
           start: {
-            line: 903,
+            line: 907,
             column: 48
           },
           end: {
-            line: 915,
+            line: 919,
             column: 11
           }
         },
-        line: 903
+        line: 907
       },
       "62": {
         name: "(anonymous_62)",
         decl: {
           start: {
-            line: 917,
+            line: 921,
             column: 15
           },
           end: {
-            line: 917,
+            line: 921,
             column: 16
           }
         },
         loc: {
           start: {
-            line: 917,
+            line: 921,
             column: 28
           },
           end: {
-            line: 919,
+            line: 923,
             column: 9
           }
         },
-        line: 917
+        line: 921
       },
       "63": {
         name: "(anonymous_63)",
         decl: {
           start: {
-            line: 927,
+            line: 931,
             column: 31
           },
           end: {
-            line: 927,
+            line: 931,
             column: 32
           }
         },
         loc: {
           start: {
-            line: 927,
+            line: 931,
             column: 55
           },
           end: {
-            line: 933,
+            line: 937,
             column: 3
           }
         },
-        line: 927
+        line: 931
       },
       "64": {
         name: "(anonymous_64)",
         decl: {
           start: {
-            line: 937,
+            line: 941,
             column: 19
           },
           end: {
-            line: 937,
+            line: 941,
             column: 20
           }
         },
         loc: {
           start: {
-            line: 937,
+            line: 941,
             column: 35
           },
           end: {
-            line: 981,
+            line: 985,
             column: 3
           }
         },
-        line: 937
+        line: 941
       },
       "65": {
         name: "(anonymous_65)",
         decl: {
           start: {
-            line: 983,
+            line: 987,
             column: 25
           },
           end: {
-            line: 983,
+            line: 987,
             column: 26
           }
         },
         loc: {
           start: {
-            line: 983,
+            line: 987,
             column: 46
           },
           end: {
-            line: 1006,
+            line: 1010,
             column: 3
           }
         },
-        line: 983
+        line: 987
       },
       "66": {
         name: "(anonymous_66)",
         decl: {
           start: {
-            line: 994,
+            line: 998,
             column: 50
           },
           end: {
-            line: 994,
+            line: 998,
             column: 51
           }
         },
         loc: {
           start: {
-            line: 994,
+            line: 998,
             column: 56
           },
           end: {
-            line: 1000,
+            line: 1004,
             column: 7
           }
         },
-        line: 994
+        line: 998
       },
       "67": {
         name: "(anonymous_67)",
         decl: {
           start: {
-            line: 1000,
+            line: 1004,
             column: 15
           },
           end: {
-            line: 1000,
+            line: 1004,
             column: 16
           }
         },
         loc: {
           start: {
-            line: 1000,
+            line: 1004,
             column: 22
           },
           end: {
-            line: 1002,
+            line: 1006,
             column: 7
           }
         },
-        line: 1000
+        line: 1004
       },
       "68": {
         name: "(anonymous_68)",
         decl: {
           start: {
-            line: 1008,
+            line: 1012,
             column: 28
           },
           end: {
-            line: 1008,
+            line: 1012,
             column: 29
           }
         },
         loc: {
           start: {
-            line: 1008,
+            line: 1012,
             column: 49
           },
           end: {
-            line: 1057,
+            line: 1061,
             column: 3
           }
         },
-        line: 1008
+        line: 1012
       },
       "69": {
         name: "(anonymous_69)",
         decl: {
           start: {
-            line: 1031,
+            line: 1035,
             column: 12
           },
           end: {
-            line: 1031,
+            line: 1035,
             column: 13
           }
         },
         loc: {
           start: {
-            line: 1031,
+            line: 1035,
             column: 37
           },
           end: {
-            line: 1054,
+            line: 1058,
             column: 7
           }
         },
-        line: 1031
+        line: 1035
       },
       "70": {
         name: "(anonymous_70)",
         decl: {
           start: {
-            line: 1038,
+            line: 1042,
             column: 80
           },
           end: {
-            line: 1038,
+            line: 1042,
             column: 81
           }
         },
         loc: {
           start: {
-            line: 1038,
+            line: 1042,
             column: 92
           },
           end: {
-            line: 1043,
+            line: 1047,
             column: 15
           }
         },
-        line: 1038
+        line: 1042
       },
       "71": {
         name: "(anonymous_71)",
         decl: {
           start: {
-            line: 1054,
+            line: 1058,
             column: 15
           },
           end: {
-            line: 1054,
+            line: 1058,
             column: 16
           }
         },
         loc: {
           start: {
-            line: 1054,
+            line: 1058,
             column: 22
           },
           end: {
-            line: 1056,
+            line: 1060,
             column: 5
           }
         },
-        line: 1054
+        line: 1058
       },
       "72": {
         name: "(anonymous_72)",
         decl: {
           start: {
-            line: 1059,
+            line: 1063,
             column: 36
           },
           end: {
-            line: 1059,
+            line: 1063,
             column: 37
           }
         },
         loc: {
           start: {
-            line: 1059,
+            line: 1063,
             column: 66
           },
           end: {
-            line: 1092,
+            line: 1096,
             column: 3
           }
         },
-        line: 1059
+        line: 1063
       },
       "73": {
         name: "(anonymous_73)",
         decl: {
           start: {
-            line: 1095,
+            line: 1099,
             column: 24
           },
           end: {
-            line: 1095,
+            line: 1099,
             column: 25
           }
         },
         loc: {
           start: {
-            line: 1095,
+            line: 1099,
             column: 52
           },
           end: {
-            line: 1099,
+            line: 1103,
             column: 3
           }
         },
-        line: 1095
+        line: 1099
       },
       "74": {
         name: "(anonymous_74)",
         decl: {
           start: {
-            line: 1101,
+            line: 1105,
             column: 23
           },
           end: {
-            line: 1101,
+            line: 1105,
             column: 24
           }
         },
         loc: {
           start: {
-            line: 1101,
+            line: 1105,
             column: 46
           },
           end: {
-            line: 1141,
+            line: 1145,
             column: 3
           }
         },
-        line: 1101
+        line: 1105
       },
       "75": {
         name: "(anonymous_75)",
         decl: {
           start: {
-            line: 1103,
+            line: 1107,
             column: 45
           },
           end: {
-            line: 1103,
+            line: 1107,
             column: 46
           }
         },
         loc: {
           start: {
-            line: 1103,
+            line: 1107,
             column: 57
           },
           end: {
-            line: 1103,
+            line: 1107,
             column: 60
           }
         },
-        line: 1103
+        line: 1107
       },
       "76": {
         name: "(anonymous_76)",
         decl: {
           start: {
-            line: 1104,
+            line: 1108,
             column: 45
           },
           end: {
-            line: 1104,
+            line: 1108,
             column: 46
           }
         },
         loc: {
           start: {
-            line: 1104,
+            line: 1108,
             column: 57
           },
           end: {
-            line: 1104,
+            line: 1108,
             column: 60
           }
         },
-        line: 1104
+        line: 1108
       },
       "77": {
         name: "(anonymous_77)",
         decl: {
           start: {
-            line: 1121,
+            line: 1125,
             column: 28
           },
           end: {
-            line: 1121,
+            line: 1125,
             column: 29
           }
         },
         loc: {
           start: {
-            line: 1121,
+            line: 1125,
             column: 55
           },
           end: {
-            line: 1123,
+            line: 1127,
             column: 7
           }
         },
-        line: 1121
+        line: 1125
       },
       "78": {
         name: "(anonymous_78)",
         decl: {
           start: {
-            line: 1130,
+            line: 1134,
             column: 17
           },
           end: {
-            line: 1130,
+            line: 1134,
             column: 18
           }
         },
         loc: {
           start: {
-            line: 1130,
+            line: 1134,
             column: 35
           },
           end: {
-            line: 1137,
+            line: 1141,
             column: 5
           }
         },
-        line: 1130
+        line: 1134
       },
       "79": {
         name: "(anonymous_79)",
         decl: {
           start: {
-            line: 1137,
+            line: 1141,
             column: 7
           },
           end: {
-            line: 1137,
+            line: 1141,
             column: 8
           }
         },
         loc: {
           start: {
-            line: 1137,
+            line: 1141,
             column: 22
           },
           end: {
-            line: 1139,
+            line: 1143,
             column: 5
           }
         },
-        line: 1137
+        line: 1141
       },
       "80": {
         name: "(anonymous_80)",
         decl: {
           start: {
-            line: 1143,
+            line: 1147,
             column: 21
           },
           end: {
-            line: 1143,
+            line: 1147,
             column: 22
           }
         },
         loc: {
           start: {
-            line: 1143,
+            line: 1147,
             column: 64
           },
           end: {
-            line: 1151,
+            line: 1155,
             column: 3
           }
         },
-        line: 1143
+        line: 1147
       },
       "81": {
         name: "(anonymous_81)",
         decl: {
           start: {
-            line: 1153,
+            line: 1157,
             column: 44
           },
           end: {
-            line: 1153,
+            line: 1157,
             column: 45
           }
         },
         loc: {
           start: {
-            line: 1153,
+            line: 1157,
             column: 73
           },
           end: {
-            line: 1157,
+            line: 1161,
             column: 3
           }
         },
-        line: 1153
+        line: 1157
       },
       "82": {
         name: "(anonymous_82)",
         decl: {
           start: {
-            line: 1159,
+            line: 1163,
             column: 30
           },
           end: {
-            line: 1159,
+            line: 1163,
             column: 31
           }
         },
         loc: {
           start: {
-            line: 1159,
+            line: 1163,
             column: 68
           },
           end: {
-            line: 1169,
+            line: 1173,
             column: 3
           }
         },
-        line: 1159
+        line: 1163
       },
       "83": {
         name: "(anonymous_83)",
         decl: {
           start: {
-            line: 1172,
+            line: 1176,
             column: 50
           },
           end: {
-            line: 1172,
+            line: 1176,
             column: 51
           }
         },
         loc: {
           start: {
-            line: 1172,
+            line: 1176,
             column: 101
           },
           end: {
-            line: 1179,
+            line: 1183,
             column: 3
           }
         },
-        line: 1172
+        line: 1176
       },
       "84": {
         name: "(anonymous_84)",
         decl: {
           start: {
-            line: 1181,
+            line: 1185,
             column: 49
           },
           end: {
-            line: 1181,
+            line: 1185,
             column: 50
           }
         },
         loc: {
           start: {
-            line: 1181,
+            line: 1185,
             column: 61
           },
           end: {
-            line: 1196,
+            line: 1200,
             column: 3
           }
         },
-        line: 1181
+        line: 1185
       },
       "85": {
         name: "(anonymous_85)",
         decl: {
           start: {
-            line: 1198,
+            line: 1202,
             column: 29
           },
           end: {
-            line: 1198,
+            line: 1202,
             column: 30
           }
         },
         loc: {
           start: {
-            line: 1198,
+            line: 1202,
             column: 48
           },
           end: {
-            line: 1216,
+            line: 1220,
             column: 3
           }
         },
-        line: 1198
+        line: 1202
       },
       "86": {
         name: "(anonymous_86)",
         decl: {
           start: {
-            line: 1205,
+            line: 1209,
             column: 17
           },
           end: {
-            line: 1205,
+            line: 1209,
             column: 18
           }
         },
         loc: {
           start: {
-            line: 1205,
+            line: 1209,
             column: 29
           },
           end: {
-            line: 1208,
-            column: 9
-          }
-        },
-        line: 1205
-      },
-      "87": {
-        name: "(anonymous_87)",
-        decl: {
-          start: {
-            line: 1209,
-            column: 17
-          },
-          end: {
-            line: 1209,
-            column: 18
-          }
-        },
-        loc: {
-          start: {
-            line: 1209,
-            column: 33
-          },
-          end: {
-            line: 1213,
+            line: 1212,
             column: 9
           }
         },
         line: 1209
       },
+      "87": {
+        name: "(anonymous_87)",
+        decl: {
+          start: {
+            line: 1213,
+            column: 17
+          },
+          end: {
+            line: 1213,
+            column: 18
+          }
+        },
+        loc: {
+          start: {
+            line: 1213,
+            column: 33
+          },
+          end: {
+            line: 1217,
+            column: 9
+          }
+        },
+        line: 1213
+      },
       "88": {
         name: "(anonymous_88)",
         decl: {
           start: {
-            line: 1218,
+            line: 1222,
             column: 28
           },
           end: {
-            line: 1218,
+            line: 1222,
             column: 29
           }
         },
         loc: {
           start: {
-            line: 1218,
+            line: 1222,
             column: 89
           },
           end: {
-            line: 1344,
+            line: 1348,
             column: 3
           }
         },
-        line: 1218
+        line: 1222
       },
       "89": {
         name: "(anonymous_89)",
         decl: {
           start: {
-            line: 1248,
+            line: 1252,
             column: 15
           },
           end: {
-            line: 1248,
+            line: 1252,
             column: 16
           }
         },
         loc: {
           start: {
-            line: 1248,
+            line: 1252,
             column: 27
           },
           end: {
-            line: 1251,
-            column: 7
-          }
-        },
-        line: 1248
-      },
-      "90": {
-        name: "(anonymous_90)",
-        decl: {
-          start: {
-            line: 1252,
-            column: 15
-          },
-          end: {
-            line: 1252,
-            column: 16
-          }
-        },
-        loc: {
-          start: {
-            line: 1252,
-            column: 31
-          },
-          end: {
-            line: 1256,
+            line: 1255,
             column: 7
           }
         },
         line: 1252
       },
+      "90": {
+        name: "(anonymous_90)",
+        decl: {
+          start: {
+            line: 1256,
+            column: 15
+          },
+          end: {
+            line: 1256,
+            column: 16
+          }
+        },
+        loc: {
+          start: {
+            line: 1256,
+            column: 31
+          },
+          end: {
+            line: 1260,
+            column: 7
+          }
+        },
+        line: 1256
+      },
       "91": {
         name: "(anonymous_91)",
         decl: {
           start: {
-            line: 1262,
+            line: 1266,
             column: 73
           },
           end: {
-            line: 1262,
+            line: 1266,
             column: 74
           }
         },
         loc: {
           start: {
-            line: 1262,
+            line: 1266,
             column: 82
           },
           end: {
-            line: 1262,
+            line: 1266,
             column: 100
           }
         },
-        line: 1262
+        line: 1266
       },
       "92": {
         name: "(anonymous_92)",
         decl: {
           start: {
-            line: 1263,
+            line: 1267,
             column: 72
           },
           end: {
-            line: 1263,
+            line: 1267,
             column: 73
           }
         },
         loc: {
           start: {
-            line: 1263,
+            line: 1267,
             column: 81
           },
           end: {
-            line: 1263,
+            line: 1267,
             column: 98
           }
         },
-        line: 1263
+        line: 1267
       },
       "93": {
         name: "(anonymous_93)",
         decl: {
           start: {
-            line: 1264,
+            line: 1268,
             column: 71
           },
           end: {
-            line: 1264,
+            line: 1268,
             column: 72
           }
         },
         loc: {
           start: {
-            line: 1264,
+            line: 1268,
             column: 80
           },
           end: {
-            line: 1264,
+            line: 1268,
             column: 96
           }
         },
-        line: 1264
+        line: 1268
       },
       "94": {
         name: "(anonymous_94)",
         decl: {
           start: {
-            line: 1265,
+            line: 1269,
             column: 79
           },
           end: {
-            line: 1265,
+            line: 1269,
             column: 80
           }
         },
         loc: {
           start: {
-            line: 1265,
+            line: 1269,
             column: 88
           },
           end: {
-            line: 1265,
+            line: 1269,
             column: 112
           }
         },
-        line: 1265
+        line: 1269
       },
       "95": {
         name: "(anonymous_95)",
         decl: {
           start: {
-            line: 1266,
+            line: 1270,
             column: 90
           },
           end: {
-            line: 1266,
+            line: 1270,
             column: 91
           }
         },
         loc: {
           start: {
-            line: 1266,
+            line: 1270,
             column: 99
           },
           end: {
-            line: 1266,
+            line: 1270,
             column: 134
           }
         },
-        line: 1266
+        line: 1270
       },
       "96": {
         name: "(anonymous_96)",
         decl: {
           start: {
-            line: 1267,
+            line: 1271,
             column: 78
           },
           end: {
-            line: 1267,
+            line: 1271,
             column: 79
           }
         },
         loc: {
           start: {
-            line: 1267,
+            line: 1271,
             column: 87
           },
           end: {
-            line: 1267,
+            line: 1271,
             column: 110
           }
         },
-        line: 1267
+        line: 1271
       },
       "97": {
         name: "(anonymous_97)",
         decl: {
           start: {
-            line: 1270,
+            line: 1274,
             column: 74
           },
           end: {
-            line: 1270,
+            line: 1274,
             column: 75
           }
         },
         loc: {
           start: {
-            line: 1270,
+            line: 1274,
             column: 83
           },
           end: {
-            line: 1270,
+            line: 1274,
             column: 101
           }
         },
-        line: 1270
+        line: 1274
       },
       "98": {
         name: "(anonymous_98)",
         decl: {
           start: {
-            line: 1271,
+            line: 1275,
             column: 73
           },
           end: {
-            line: 1271,
+            line: 1275,
             column: 74
           }
         },
         loc: {
           start: {
-            line: 1271,
+            line: 1275,
             column: 82
           },
           end: {
-            line: 1271,
+            line: 1275,
             column: 99
           }
         },
-        line: 1271
+        line: 1275
       },
       "99": {
         name: "(anonymous_99)",
         decl: {
           start: {
-            line: 1272,
+            line: 1276,
             column: 72
           },
           end: {
-            line: 1272,
+            line: 1276,
             column: 73
           }
         },
         loc: {
           start: {
-            line: 1272,
+            line: 1276,
             column: 81
           },
           end: {
-            line: 1272,
+            line: 1276,
             column: 97
           }
         },
-        line: 1272
+        line: 1276
       },
       "100": {
         name: "(anonymous_100)",
         decl: {
           start: {
-            line: 1273,
+            line: 1277,
             column: 80
           },
           end: {
-            line: 1273,
+            line: 1277,
             column: 81
           }
         },
         loc: {
           start: {
-            line: 1273,
+            line: 1277,
             column: 89
           },
           end: {
-            line: 1273,
+            line: 1277,
             column: 113
           }
         },
-        line: 1273
+        line: 1277
       },
       "101": {
         name: "(anonymous_101)",
         decl: {
           start: {
-            line: 1274,
+            line: 1278,
             column: 81
           },
           end: {
-            line: 1274,
+            line: 1278,
             column: 82
           }
         },
         loc: {
           start: {
-            line: 1274,
+            line: 1278,
             column: 90
           },
           end: {
-            line: 1274,
+            line: 1278,
             column: 115
           }
         },
-        line: 1274
+        line: 1278
       },
       "102": {
         name: "(anonymous_102)",
         decl: {
           start: {
-            line: 1275,
+            line: 1279,
             column: 76
           },
           end: {
-            line: 1275,
+            line: 1279,
             column: 77
           }
         },
         loc: {
           start: {
-            line: 1275,
+            line: 1279,
             column: 85
           },
           end: {
-            line: 1275,
+            line: 1279,
             column: 105
           }
         },
-        line: 1275
+        line: 1279
       },
       "103": {
         name: "(anonymous_103)",
         decl: {
           start: {
-            line: 1276,
+            line: 1280,
             column: 87
           },
           end: {
-            line: 1276,
+            line: 1280,
             column: 88
           }
         },
         loc: {
           start: {
-            line: 1276,
+            line: 1280,
             column: 96
           },
           end: {
-            line: 1276,
+            line: 1280,
             column: 127
           }
         },
-        line: 1276
+        line: 1280
       },
       "104": {
         name: "(anonymous_104)",
         decl: {
           start: {
-            line: 1346,
+            line: 1350,
             column: 32
           },
           end: {
-            line: 1346,
+            line: 1350,
             column: 33
           }
         },
         loc: {
           start: {
-            line: 1346,
+            line: 1350,
             column: 63
           },
           end: {
-            line: 1374,
+            line: 1378,
             column: 3
           }
         },
-        line: 1346
+        line: 1350
       },
       "105": {
         name: "(anonymous_105)",
         decl: {
           start: {
-            line: 1349,
+            line: 1353,
             column: 59
           },
           end: {
-            line: 1349,
+            line: 1353,
             column: 60
           }
         },
         loc: {
           start: {
-            line: 1349,
+            line: 1353,
             column: 71
           },
           end: {
-            line: 1373,
+            line: 1377,
             column: 5
           }
         },
-        line: 1349
+        line: 1353
       },
       "106": {
         name: "(anonymous_106)",
         decl: {
           start: {
-            line: 1350,
+            line: 1354,
             column: 42
           },
           end: {
-            line: 1350,
+            line: 1354,
             column: 43
           }
         },
         loc: {
           start: {
-            line: 1350,
+            line: 1354,
             column: 59
           },
           end: {
-            line: 1356,
+            line: 1360,
             column: 7
           }
         },
-        line: 1350
+        line: 1354
       },
       "107": {
         name: "(anonymous_107)",
         decl: {
           start: {
-            line: 1356,
+            line: 1360,
             column: 9
           },
           end: {
-            line: 1356,
+            line: 1360,
             column: 10
           }
         },
         loc: {
           start: {
-            line: 1356,
+            line: 1360,
             column: 26
           },
           end: {
-            line: 1358,
+            line: 1362,
             column: 7
           }
         },
-        line: 1356
+        line: 1360
       },
       "108": {
         name: "(anonymous_108)",
         decl: {
           start: {
-            line: 1359,
+            line: 1363,
             column: 44
           },
           end: {
-            line: 1359,
+            line: 1363,
             column: 45
           }
         },
         loc: {
           start: {
-            line: 1359,
+            line: 1363,
             column: 61
           },
           end: {
-            line: 1365,
+            line: 1369,
             column: 7
           }
         },
-        line: 1359
+        line: 1363
       },
       "109": {
         name: "(anonymous_109)",
         decl: {
           start: {
-            line: 1365,
+            line: 1369,
             column: 9
           },
           end: {
-            line: 1365,
+            line: 1369,
             column: 10
           }
         },
         loc: {
           start: {
-            line: 1365,
+            line: 1369,
             column: 26
           },
           end: {
-            line: 1367,
+            line: 1371,
             column: 7
           }
         },
-        line: 1365
+        line: 1369
       },
       "110": {
         name: "(anonymous_110)",
         decl: {
           start: {
-            line: 1376,
+            line: 1380,
             column: 31
           },
           end: {
-            line: 1376,
+            line: 1380,
             column: 32
           }
         },
         loc: {
           start: {
-            line: 1376,
+            line: 1380,
             column: 50
           },
           end: {
-            line: 1381,
+            line: 1385,
             column: 3
           }
         },
-        line: 1376
+        line: 1380
       },
       "111": {
         name: "(anonymous_111)",
         decl: {
           start: {
-            line: 1378,
+            line: 1382,
             column: 62
           },
           end: {
-            line: 1378,
+            line: 1382,
             column: 63
           }
         },
         loc: {
           start: {
-            line: 1378,
+            line: 1382,
             column: 74
           },
           end: {
-            line: 1380,
+            line: 1384,
             column: 5
           }
         },
-        line: 1378
+        line: 1382
       },
       "112": {
         name: "(anonymous_112)",
         decl: {
           start: {
-            line: 1383,
+            line: 1387,
             column: 27
           },
           end: {
-            line: 1383,
+            line: 1387,
             column: 28
           }
         },
         loc: {
           start: {
-            line: 1383,
+            line: 1387,
             column: 97
           },
           end: {
-            line: 1428,
+            line: 1432,
             column: 3
           }
         },
-        line: 1383
+        line: 1387
       },
       "113": {
         name: "(anonymous_113)",
         decl: {
           start: {
-            line: 1430,
+            line: 1434,
             column: 48
           },
           end: {
-            line: 1430,
+            line: 1434,
             column: 49
           }
         },
         loc: {
           start: {
-            line: 1430,
+            line: 1434,
             column: 93
           },
           end: {
-            line: 1443,
+            line: 1447,
             column: 3
           }
         },
-        line: 1430
+        line: 1434
       },
       "114": {
         name: "(anonymous_114)",
         decl: {
           start: {
-            line: 1445,
+            line: 1449,
             column: 34
           },
           end: {
-            line: 1445,
+            line: 1449,
             column: 35
           }
         },
         loc: {
           start: {
-            line: 1445,
+            line: 1449,
             column: 89
           },
           end: {
-            line: 1461,
+            line: 1465,
             column: 3
           }
         },
-        line: 1445
+        line: 1449
       },
       "115": {
         name: "(anonymous_115)",
         decl: {
           start: {
-            line: 1463,
+            line: 1467,
             column: 32
           },
           end: {
-            line: 1463,
+            line: 1467,
             column: 33
           }
         },
         loc: {
           start: {
-            line: 1463,
+            line: 1467,
             column: 85
           },
           end: {
-            line: 1478,
+            line: 1482,
             column: 3
           }
         },
-        line: 1463
+        line: 1467
       },
       "116": {
         name: "(anonymous_116)",
         decl: {
           start: {
-            line: 1480,
+            line: 1484,
             column: 16
           },
           end: {
-            line: 1480,
+            line: 1484,
             column: 17
           }
         },
         loc: {
           start: {
-            line: 1480,
+            line: 1484,
             column: 32
           },
           end: {
-            line: 1485,
+            line: 1489,
             column: 3
           }
         },
-        line: 1480
+        line: 1484
       },
       "117": {
         name: "(anonymous_117)",
         decl: {
           start: {
-            line: 1487,
+            line: 1491,
             column: 26
           },
           end: {
-            line: 1487,
+            line: 1491,
             column: 27
           }
         },
         loc: {
           start: {
-            line: 1487,
+            line: 1491,
             column: 60
           },
           end: {
-            line: 1503,
+            line: 1507,
             column: 3
           }
         },
-        line: 1487
+        line: 1491
       },
       "118": {
         name: "(anonymous_118)",
         decl: {
           start: {
-            line: 1508,
+            line: 1512,
             column: 23
           },
           end: {
-            line: 1508,
+            line: 1512,
             column: 24
           }
         },
         loc: {
           start: {
-            line: 1508,
+            line: 1512,
             column: 229
           },
           end: {
-            line: 1520,
+            line: 1524,
             column: 3
           }
         },
-        line: 1508
+        line: 1512
       },
       "119": {
         name: "(anonymous_119)",
         decl: {
           start: {
-            line: 1522,
+            line: 1526,
             column: 29
           },
           end: {
-            line: 1522,
+            line: 1526,
             column: 30
           }
         },
         loc: {
           start: {
-            line: 1522,
+            line: 1526,
             column: 58
           },
           end: {
-            line: 1542,
+            line: 1546,
             column: 3
           }
         },
-        line: 1522
+        line: 1526
       },
       "120": {
         name: "(anonymous_120)",
         decl: {
           start: {
-            line: 1544,
+            line: 1548,
             column: 24
           },
           end: {
-            line: 1544,
+            line: 1548,
             column: 25
           }
         },
         loc: {
           start: {
-            line: 1544,
+            line: 1548,
             column: 42
-          },
-          end: {
-            line: 1559,
-            column: 3
-          }
-        },
-        line: 1544
-      },
-      "121": {
-        name: "(anonymous_121)",
-        decl: {
-          start: {
-            line: 1547,
-            column: 16
-          },
-          end: {
-            line: 1547,
-            column: 17
-          }
-        },
-        loc: {
-          start: {
-            line: 1547,
-            column: 41
-          },
-          end: {
-            line: 1558,
-            column: 5
-          }
-        },
-        line: 1547
-      },
-      "122": {
-        name: "(anonymous_122)",
-        decl: {
-          start: {
-            line: 1548,
-            column: 13
-          },
-          end: {
-            line: 1548,
-            column: 14
-          }
-        },
-        loc: {
-          start: {
-            line: 1548,
-            column: 25
-          },
-          end: {
-            line: 1557,
-            column: 7
-          }
-        },
-        line: 1548
-      },
-      "123": {
-        name: "(anonymous_123)",
-        decl: {
-          start: {
-            line: 1553,
-            column: 21
-          },
-          end: {
-            line: 1553,
-            column: 22
-          }
-        },
-        loc: {
-          start: {
-            line: 1553,
-            column: 33
-          },
-          end: {
-            line: 1555,
-            column: 9
-          }
-        },
-        line: 1553
-      },
-      "124": {
-        name: "(anonymous_124)",
-        decl: {
-          start: {
-            line: 1561,
-            column: 36
-          },
-          end: {
-            line: 1561,
-            column: 37
-          }
-        },
-        loc: {
-          start: {
-            line: 1561,
-            column: 48
           },
           end: {
             line: 1563,
             column: 3
           }
         },
-        line: 1561
+        line: 1548
       },
-      "125": {
-        name: "(anonymous_125)",
+      "121": {
+        name: "(anonymous_121)",
         decl: {
           start: {
-            line: 1564,
-            column: 35
+            line: 1551,
+            column: 16
           },
           end: {
-            line: 1564,
-            column: 36
+            line: 1551,
+            column: 17
           }
         },
         loc: {
           start: {
-            line: 1564,
-            column: 47
+            line: 1551,
+            column: 41
           },
           end: {
-            line: 1566,
-            column: 3
+            line: 1562,
+            column: 5
           }
         },
-        line: 1564
+        line: 1551
       },
-      "126": {
-        name: "(anonymous_126)",
+      "122": {
+        name: "(anonymous_122)",
         decl: {
           start: {
-            line: 1567,
-            column: 34
+            line: 1552,
+            column: 13
           },
           end: {
-            line: 1567,
-            column: 35
+            line: 1552,
+            column: 14
           }
         },
         loc: {
           start: {
-            line: 1567,
-            column: 46
+            line: 1552,
+            column: 25
           },
           end: {
-            line: 1569,
-            column: 3
+            line: 1561,
+            column: 7
           }
         },
-        line: 1567
+        line: 1552
       },
-      "127": {
-        name: "(anonymous_127)",
+      "123": {
+        name: "(anonymous_123)",
         decl: {
           start: {
-            line: 1570,
-            column: 35
+            line: 1557,
+            column: 21
           },
           end: {
-            line: 1570,
-            column: 36
+            line: 1557,
+            column: 22
           }
         },
         loc: {
           start: {
-            line: 1570,
-            column: 47
+            line: 1557,
+            column: 33
           },
           end: {
-            line: 1572,
-            column: 3
+            line: 1559,
+            column: 9
           }
         },
-        line: 1570
+        line: 1557
       },
-      "128": {
-        name: "(anonymous_128)",
+      "124": {
+        name: "(anonymous_124)",
         decl: {
           start: {
-            line: 1573,
+            line: 1565,
             column: 36
           },
           end: {
-            line: 1573,
+            line: 1565,
             column: 37
           }
         },
         loc: {
           start: {
-            line: 1573,
+            line: 1565,
             column: 48
           },
           end: {
-            line: 1575,
+            line: 1567,
             column: 3
           }
         },
-        line: 1573
+        line: 1565
+      },
+      "125": {
+        name: "(anonymous_125)",
+        decl: {
+          start: {
+            line: 1568,
+            column: 35
+          },
+          end: {
+            line: 1568,
+            column: 36
+          }
+        },
+        loc: {
+          start: {
+            line: 1568,
+            column: 47
+          },
+          end: {
+            line: 1570,
+            column: 3
+          }
+        },
+        line: 1568
+      },
+      "126": {
+        name: "(anonymous_126)",
+        decl: {
+          start: {
+            line: 1571,
+            column: 34
+          },
+          end: {
+            line: 1571,
+            column: 35
+          }
+        },
+        loc: {
+          start: {
+            line: 1571,
+            column: 46
+          },
+          end: {
+            line: 1573,
+            column: 3
+          }
+        },
+        line: 1571
+      },
+      "127": {
+        name: "(anonymous_127)",
+        decl: {
+          start: {
+            line: 1574,
+            column: 35
+          },
+          end: {
+            line: 1574,
+            column: 36
+          }
+        },
+        loc: {
+          start: {
+            line: 1574,
+            column: 47
+          },
+          end: {
+            line: 1576,
+            column: 3
+          }
+        },
+        line: 1574
+      },
+      "128": {
+        name: "(anonymous_128)",
+        decl: {
+          start: {
+            line: 1577,
+            column: 36
+          },
+          end: {
+            line: 1577,
+            column: 37
+          }
+        },
+        loc: {
+          start: {
+            line: 1577,
+            column: 48
+          },
+          end: {
+            line: 1579,
+            column: 3
+          }
+        },
+        line: 1577
       }
     },
     branchMap: {
@@ -146797,7 +146827,7 @@ function cov_1zuoahvrop() {
             column: 4
           },
           end: {
-            line: 879,
+            line: 883,
             column: 5
           }
         },
@@ -146808,16 +146838,16 @@ function cov_1zuoahvrop() {
             column: 4
           },
           end: {
-            line: 879,
+            line: 883,
             column: 5
           }
         }, {
           start: {
-            line: 877,
+            line: 881,
             column: 11
           },
           end: {
-            line: 879,
+            line: 883,
             column: 5
           }
         }],
@@ -146859,22 +146889,22 @@ function cov_1zuoahvrop() {
       "101": {
         loc: {
           start: {
-            line: 900,
+            line: 868,
             column: 6
           },
           end: {
-            line: 920,
+            line: 871,
             column: 7
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 900,
+            line: 868,
             column: 6
           },
           end: {
-            line: 920,
+            line: 871,
             column: 7
           }
         }, {
@@ -146887,94 +146917,94 @@ function cov_1zuoahvrop() {
             column: undefined
           }
         }],
-        line: 900
+        line: 868
       },
       "102": {
         loc: {
           start: {
-            line: 900,
+            line: 904,
+            column: 6
+          },
+          end: {
+            line: 924,
+            column: 7
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 904,
+            column: 6
+          },
+          end: {
+            line: 924,
+            column: 7
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 904
+      },
+      "103": {
+        loc: {
+          start: {
+            line: 904,
             column: 10
           },
           end: {
-            line: 900,
+            line: 904,
             column: 77
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 900,
+            line: 904,
             column: 10
           },
           end: {
-            line: 900,
+            line: 904,
             column: 35
           }
         }, {
           start: {
-            line: 900,
+            line: 904,
             column: 39
           },
           end: {
-            line: 900,
+            line: 904,
             column: 77
           }
         }],
-        line: 900
-      },
-      "103": {
-        loc: {
-          start: {
-            line: 910,
-            column: 12
-          },
-          end: {
-            line: 914,
-            column: 13
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 910,
-            column: 12
-          },
-          end: {
-            line: 914,
-            column: 13
-          }
-        }, {
-          start: {
-            line: undefined,
-            column: undefined
-          },
-          end: {
-            line: undefined,
-            column: undefined
-          }
-        }],
-        line: 910
+        line: 904
       },
       "104": {
         loc: {
           start: {
-            line: 939,
-            column: 4
+            line: 914,
+            column: 12
           },
           end: {
-            line: 941,
-            column: 5
+            line: 918,
+            column: 13
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 939,
-            column: 4
+            line: 914,
+            column: 12
           },
           end: {
-            line: 941,
-            column: 5
+            line: 918,
+            column: 13
           }
         }, {
           start: {
@@ -146986,7 +147016,7 @@ function cov_1zuoahvrop() {
             column: undefined
           }
         }],
-        line: 939
+        line: 914
       },
       "105": {
         loc: {
@@ -147024,88 +147054,121 @@ function cov_1zuoahvrop() {
       "106": {
         loc: {
           start: {
-            line: 943,
-            column: 8
+            line: 947,
+            column: 4
           },
           end: {
-            line: 943,
-            column: 39
+            line: 949,
+            column: 5
           }
         },
-        type: "binary-expr",
+        type: "if",
         locations: [{
           start: {
-            line: 943,
-            column: 8
+            line: 947,
+            column: 4
           },
           end: {
-            line: 943,
-            column: 12
+            line: 949,
+            column: 5
           }
         }, {
           start: {
-            line: 943,
-            column: 16
+            line: undefined,
+            column: undefined
           },
           end: {
-            line: 943,
-            column: 39
+            line: undefined,
+            column: undefined
           }
         }],
-        line: 943
+        line: 947
       },
       "107": {
         loc: {
           start: {
-            line: 948,
-            column: 6
+            line: 947,
+            column: 8
           },
           end: {
-            line: 974,
-            column: 7
+            line: 947,
+            column: 39
           }
         },
-        type: "if",
+        type: "binary-expr",
         locations: [{
           start: {
-            line: 948,
-            column: 6
+            line: 947,
+            column: 8
           },
           end: {
-            line: 974,
-            column: 7
+            line: 947,
+            column: 12
           }
         }, {
           start: {
-            line: undefined,
-            column: undefined
+            line: 947,
+            column: 16
           },
           end: {
-            line: undefined,
-            column: undefined
+            line: 947,
+            column: 39
           }
         }],
-        line: 948
+        line: 947
       },
       "108": {
         loc: {
           start: {
-            line: 958,
+            line: 952,
+            column: 6
+          },
+          end: {
+            line: 978,
+            column: 7
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 952,
+            column: 6
+          },
+          end: {
+            line: 978,
+            column: 7
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 952
+      },
+      "109": {
+        loc: {
+          start: {
+            line: 962,
             column: 8
           },
           end: {
-            line: 973,
+            line: 977,
             column: 9
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 958,
+            line: 962,
             column: 8
           },
           end: {
-            line: 973,
+            line: 977,
             column: 9
           }
         }, {
@@ -147118,103 +147181,70 @@ function cov_1zuoahvrop() {
             column: undefined
           }
         }],
-        line: 958
+        line: 962
       },
-      "109": {
+      "110": {
         loc: {
           start: {
-            line: 958,
+            line: 962,
             column: 12
           },
           end: {
-            line: 958,
+            line: 962,
             column: 41
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 958,
+            line: 962,
             column: 12
           },
           end: {
-            line: 958,
+            line: 962,
             column: 22
           }
         }, {
           start: {
-            line: 958,
+            line: 962,
             column: 26
           },
           end: {
-            line: 958,
+            line: 962,
             column: 41
           }
         }],
-        line: 958
-      },
-      "110": {
-        loc: {
-          start: {
-            line: 960,
-            column: 10
-          },
-          end: {
-            line: 972,
-            column: 11
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 960,
-            column: 10
-          },
-          end: {
-            line: 972,
-            column: 11
-          }
-        }, {
-          start: {
-            line: 970,
-            column: 17
-          },
-          end: {
-            line: 972,
-            column: 11
-          }
-        }],
-        line: 960
+        line: 962
       },
       "111": {
         loc: {
           start: {
             line: 964,
-            column: 12
+            column: 10
           },
           end: {
-            line: 968,
-            column: 13
+            line: 976,
+            column: 11
           }
         },
         type: "if",
         locations: [{
           start: {
             line: 964,
-            column: 12
+            column: 10
           },
           end: {
-            line: 968,
-            column: 13
+            line: 976,
+            column: 11
           }
         }, {
           start: {
-            line: 966,
-            column: 19
+            line: 974,
+            column: 17
           },
           end: {
-            line: 968,
-            column: 13
+            line: 976,
+            column: 11
           }
         }],
         line: 964
@@ -147222,314 +147252,314 @@ function cov_1zuoahvrop() {
       "112": {
         loc: {
           start: {
-            line: 971,
-            column: 21
+            line: 968,
+            column: 12
           },
           end: {
-            line: 971,
-            column: 66
+            line: 972,
+            column: 13
           }
         },
-        type: "binary-expr",
+        type: "if",
         locations: [{
           start: {
-            line: 971,
-            column: 21
+            line: 968,
+            column: 12
           },
           end: {
-            line: 971,
-            column: 57
+            line: 972,
+            column: 13
           }
         }, {
           start: {
-            line: 971,
-            column: 61
+            line: 970,
+            column: 19
           },
           end: {
-            line: 971,
-            column: 66
+            line: 972,
+            column: 13
           }
         }],
-        line: 971
+        line: 968
       },
       "113": {
         loc: {
           start: {
-            line: 983,
-            column: 35
+            line: 975,
+            column: 21
           },
           end: {
-            line: 983,
-            column: 44
+            line: 975,
+            column: 66
           }
         },
-        type: "default-arg",
+        type: "binary-expr",
         locations: [{
           start: {
-            line: 983,
-            column: 42
+            line: 975,
+            column: 21
           },
           end: {
-            line: 983,
-            column: 44
+            line: 975,
+            column: 57
+          }
+        }, {
+          start: {
+            line: 975,
+            column: 61
+          },
+          end: {
+            line: 975,
+            column: 66
           }
         }],
-        line: 983
+        line: 975
       },
       "114": {
         loc: {
           start: {
-            line: 984,
-            column: 21
-          },
-          end: {
-            line: 984,
-            column: 40
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 984,
-            column: 21
-          },
-          end: {
-            line: 984,
-            column: 34
-          }
-        }, {
-          start: {
-            line: 984,
-            column: 38
-          },
-          end: {
-            line: 984,
-            column: 40
-          }
-        }],
-        line: 984
-      },
-      "115": {
-        loc: {
-          start: {
             line: 987,
-            column: 4
+            column: 35
           },
           end: {
-            line: 990,
-            column: 5
+            line: 987,
+            column: 44
           }
         },
-        type: "if",
+        type: "default-arg",
         locations: [{
           start: {
             line: 987,
-            column: 4
+            column: 42
           },
           end: {
-            line: 990,
-            column: 5
-          }
-        }, {
-          start: {
-            line: undefined,
-            column: undefined
-          },
-          end: {
-            line: undefined,
-            column: undefined
+            line: 987,
+            column: 44
           }
         }],
         line: 987
       },
-      "116": {
+      "115": {
         loc: {
           start: {
-            line: 992,
-            column: 29
+            line: 988,
+            column: 21
           },
           end: {
-            line: 992,
-            column: 132
+            line: 988,
+            column: 40
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 992,
-            column: 29
+            line: 988,
+            column: 21
           },
           end: {
-            line: 992,
-            column: 68
+            line: 988,
+            column: 34
           }
         }, {
           start: {
-            line: 992,
-            column: 72
+            line: 988,
+            column: 38
           },
           end: {
-            line: 992,
-            column: 132
+            line: 988,
+            column: 40
           }
         }],
-        line: 992
+        line: 988
       },
-      "117": {
+      "116": {
         loc: {
           start: {
-            line: 993,
+            line: 991,
             column: 4
           },
           end: {
-            line: 1005,
+            line: 994,
             column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 993,
+            line: 991,
             column: 4
           },
           end: {
-            line: 1005,
+            line: 994,
             column: 5
           }
         }, {
           start: {
-            line: 1003,
-            column: 11
+            line: undefined,
+            column: undefined
           },
           end: {
-            line: 1005,
-            column: 5
+            line: undefined,
+            column: undefined
           }
         }],
-        line: 993
+        line: 991
+      },
+      "117": {
+        loc: {
+          start: {
+            line: 996,
+            column: 29
+          },
+          end: {
+            line: 996,
+            column: 132
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 996,
+            column: 29
+          },
+          end: {
+            line: 996,
+            column: 68
+          }
+        }, {
+          start: {
+            line: 996,
+            column: 72
+          },
+          end: {
+            line: 996,
+            column: 132
+          }
+        }],
+        line: 996
       },
       "118": {
         loc: {
           start: {
-            line: 993,
+            line: 997,
+            column: 4
+          },
+          end: {
+            line: 1009,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 997,
+            column: 4
+          },
+          end: {
+            line: 1009,
+            column: 5
+          }
+        }, {
+          start: {
+            line: 1007,
+            column: 11
+          },
+          end: {
+            line: 1009,
+            column: 5
+          }
+        }],
+        line: 997
+      },
+      "119": {
+        loc: {
+          start: {
+            line: 997,
             column: 8
           },
           end: {
-            line: 993,
+            line: 997,
             column: 80
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 993,
+            line: 997,
             column: 8
           },
           end: {
-            line: 993,
+            line: 997,
             column: 26
           }
         }, {
           start: {
-            line: 993,
+            line: 997,
             column: 30
           },
           end: {
-            line: 993,
+            line: 997,
             column: 80
           }
         }],
-        line: 993
+        line: 997
       },
-      "119": {
+      "120": {
         loc: {
           start: {
-            line: 1008,
+            line: 1012,
             column: 38
           },
           end: {
-            line: 1008,
+            line: 1012,
             column: 47
           }
         },
         type: "default-arg",
         locations: [{
           start: {
-            line: 1008,
+            line: 1012,
             column: 45
           },
           end: {
-            line: 1008,
+            line: 1012,
             column: 47
           }
         }],
-        line: 1008
+        line: 1012
       },
-      "120": {
+      "121": {
         loc: {
           start: {
-            line: 1009,
+            line: 1013,
             column: 21
           },
           end: {
-            line: 1009,
+            line: 1013,
             column: 40
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1009,
+            line: 1013,
             column: 21
           },
           end: {
-            line: 1009,
+            line: 1013,
             column: 34
           }
         }, {
           start: {
-            line: 1009,
+            line: 1013,
             column: 38
           },
           end: {
-            line: 1009,
+            line: 1013,
             column: 40
           }
         }],
-        line: 1009
-      },
-      "121": {
-        loc: {
-          start: {
-            line: 1012,
-            column: 4
-          },
-          end: {
-            line: 1015,
-            column: 5
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 1012,
-            column: 4
-          },
-          end: {
-            line: 1015,
-            column: 5
-          }
-        }, {
-          start: {
-            line: undefined,
-            column: undefined
-          },
-          end: {
-            line: undefined,
-            column: undefined
-          }
-        }],
-        line: 1012
+        line: 1013
       },
       "122": {
         loc: {
@@ -147567,23 +147597,23 @@ function cov_1zuoahvrop() {
       "123": {
         loc: {
           start: {
-            line: 1022,
+            line: 1020,
             column: 4
           },
           end: {
-            line: 1022,
-            column: 80
+            line: 1023,
+            column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1022,
+            line: 1020,
             column: 4
           },
           end: {
-            line: 1022,
-            column: 80
+            line: 1023,
+            column: 5
           }
         }, {
           start: {
@@ -147595,28 +147625,28 @@ function cov_1zuoahvrop() {
             column: undefined
           }
         }],
-        line: 1022
+        line: 1020
       },
       "124": {
         loc: {
           start: {
-            line: 1035,
-            column: 12
+            line: 1026,
+            column: 4
           },
           end: {
-            line: 1044,
-            column: 13
+            line: 1026,
+            column: 80
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1035,
-            column: 12
+            line: 1026,
+            column: 4
           },
           end: {
-            line: 1044,
-            column: 13
+            line: 1026,
+            column: 80
           }
         }, {
           start: {
@@ -147628,60 +147658,60 @@ function cov_1zuoahvrop() {
             column: undefined
           }
         }],
-        line: 1035
+        line: 1026
       },
       "125": {
         loc: {
           start: {
-            line: 1060,
-            column: 4
+            line: 1039,
+            column: 12
           },
           end: {
-            line: 1091,
-            column: 5
+            line: 1048,
+            column: 13
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1060,
-            column: 4
+            line: 1039,
+            column: 12
           },
           end: {
-            line: 1091,
-            column: 5
+            line: 1048,
+            column: 13
           }
         }, {
           start: {
-            line: 1068,
-            column: 11
+            line: undefined,
+            column: undefined
           },
           end: {
-            line: 1091,
-            column: 5
+            line: undefined,
+            column: undefined
           }
         }],
-        line: 1060
+        line: 1039
       },
       "126": {
         loc: {
           start: {
-            line: 1068,
-            column: 11
+            line: 1064,
+            column: 4
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1068,
-            column: 11
+            line: 1064,
+            column: 4
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }, {
@@ -147690,11 +147720,11 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }],
-        line: 1068
+        line: 1064
       },
       "127": {
         loc: {
@@ -147703,7 +147733,7 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         },
@@ -147714,7 +147744,7 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }, {
@@ -147723,7 +147753,7 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }],
@@ -147736,7 +147766,7 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         },
@@ -147747,7 +147777,7 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }, {
@@ -147756,7 +147786,7 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }],
@@ -147765,44 +147795,11 @@ function cov_1zuoahvrop() {
       "129": {
         loc: {
           start: {
-            line: 1076,
-            column: 15
-          },
-          end: {
-            line: 1076,
-            column: 113
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1076,
-            column: 15
-          },
-          end: {
-            line: 1076,
-            column: 63
-          }
-        }, {
-          start: {
-            line: 1076,
-            column: 67
-          },
-          end: {
-            line: 1076,
-            column: 113
-          }
-        }],
-        line: 1076
-      },
-      "130": {
-        loc: {
-          start: {
             line: 1080,
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         },
@@ -147813,7 +147810,7 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }, {
@@ -147822,8 +147819,41 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
+          }
+        }],
+        line: 1080
+      },
+      "130": {
+        loc: {
+          start: {
+            line: 1080,
+            column: 15
+          },
+          end: {
+            line: 1080,
+            column: 113
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1080,
+            column: 15
+          },
+          end: {
+            line: 1080,
+            column: 63
+          }
+        }, {
+          start: {
+            line: 1080,
+            column: 67
+          },
+          end: {
+            line: 1080,
+            column: 113
           }
         }],
         line: 1080
@@ -147835,7 +147865,7 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         },
@@ -147846,16 +147876,16 @@ function cov_1zuoahvrop() {
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }, {
           start: {
-            line: 1087,
+            line: 1088,
             column: 11
           },
           end: {
-            line: 1091,
+            line: 1095,
             column: 5
           }
         }],
@@ -147864,407 +147894,374 @@ function cov_1zuoahvrop() {
       "132": {
         loc: {
           start: {
-            line: 1102,
-            column: 20
+            line: 1088,
+            column: 11
           },
           end: {
-            line: 1102,
-            column: 37
+            line: 1095,
+            column: 5
           }
         },
-        type: "binary-expr",
+        type: "if",
         locations: [{
           start: {
-            line: 1102,
-            column: 20
+            line: 1088,
+            column: 11
           },
           end: {
-            line: 1102,
-            column: 31
+            line: 1095,
+            column: 5
           }
         }, {
           start: {
-            line: 1102,
-            column: 35
+            line: 1091,
+            column: 11
           },
           end: {
-            line: 1102,
-            column: 37
+            line: 1095,
+            column: 5
           }
         }],
-        line: 1102
+        line: 1088
       },
       "133": {
         loc: {
           start: {
-            line: 1103,
-            column: 24
+            line: 1106,
+            column: 20
           },
           end: {
-            line: 1103,
-            column: 60
+            line: 1106,
+            column: 37
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1103,
-            column: 24
+            line: 1106,
+            column: 20
           },
           end: {
-            line: 1103,
-            column: 41
+            line: 1106,
+            column: 31
           }
         }, {
           start: {
-            line: 1103,
-            column: 45
+            line: 1106,
+            column: 35
           },
           end: {
-            line: 1103,
-            column: 60
+            line: 1106,
+            column: 37
           }
         }],
-        line: 1103
+        line: 1106
       },
       "134": {
         loc: {
           start: {
-            line: 1104,
+            line: 1107,
             column: 24
           },
           end: {
-            line: 1104,
+            line: 1107,
             column: 60
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1104,
+            line: 1107,
             column: 24
           },
           end: {
-            line: 1104,
+            line: 1107,
             column: 41
           }
         }, {
           start: {
-            line: 1104,
+            line: 1107,
             column: 45
           },
           end: {
-            line: 1104,
+            line: 1107,
             column: 60
           }
         }],
-        line: 1104
+        line: 1107
       },
       "135": {
         loc: {
           start: {
-            line: 1112,
-            column: 4
+            line: 1108,
+            column: 24
           },
           end: {
-            line: 1115,
-            column: 5
+            line: 1108,
+            column: 60
           }
         },
-        type: "if",
+        type: "binary-expr",
         locations: [{
           start: {
-            line: 1112,
-            column: 4
+            line: 1108,
+            column: 24
           },
           end: {
-            line: 1115,
-            column: 5
+            line: 1108,
+            column: 41
           }
         }, {
           start: {
-            line: undefined,
-            column: undefined
+            line: 1108,
+            column: 45
           },
           end: {
-            line: undefined,
-            column: undefined
+            line: 1108,
+            column: 60
           }
         }],
-        line: 1112
+        line: 1108
       },
       "136": {
         loc: {
           start: {
-            line: 1117,
+            line: 1116,
             column: 4
           },
           end: {
-            line: 1128,
+            line: 1119,
             column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1117,
+            line: 1116,
             column: 4
           },
           end: {
-            line: 1128,
+            line: 1119,
             column: 5
           }
         }, {
           start: {
-            line: 1120,
-            column: 11
+            line: undefined,
+            column: undefined
           },
           end: {
-            line: 1128,
-            column: 5
+            line: undefined,
+            column: undefined
           }
         }],
-        line: 1117
+        line: 1116
       },
       "137": {
         loc: {
           start: {
-            line: 1117,
-            column: 8
+            line: 1121,
+            column: 4
           },
           end: {
-            line: 1117,
-            column: 111
+            line: 1132,
+            column: 5
           }
         },
-        type: "binary-expr",
+        type: "if",
         locations: [{
           start: {
-            line: 1117,
-            column: 8
+            line: 1121,
+            column: 4
           },
           end: {
-            line: 1117,
-            column: 50
+            line: 1132,
+            column: 5
           }
         }, {
           start: {
-            line: 1117,
-            column: 54
+            line: 1124,
+            column: 11
           },
           end: {
-            line: 1117,
-            column: 111
+            line: 1132,
+            column: 5
           }
         }],
-        line: 1117
+        line: 1121
       },
       "138": {
         loc: {
           start: {
-            line: 1120,
-            column: 11
+            line: 1121,
+            column: 8
           },
           end: {
-            line: 1128,
-            column: 5
+            line: 1121,
+            column: 111
           }
         },
-        type: "if",
+        type: "binary-expr",
         locations: [{
           start: {
-            line: 1120,
-            column: 11
+            line: 1121,
+            column: 8
           },
           end: {
-            line: 1128,
-            column: 5
+            line: 1121,
+            column: 50
           }
         }, {
           start: {
-            line: 1125,
-            column: 11
+            line: 1121,
+            column: 54
           },
           end: {
-            line: 1128,
-            column: 5
+            line: 1121,
+            column: 111
           }
         }],
-        line: 1120
+        line: 1121
       },
       "139": {
         loc: {
           start: {
-            line: 1132,
-            column: 6
+            line: 1124,
+            column: 11
           },
           end: {
-            line: 1136,
-            column: 7
+            line: 1132,
+            column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1132,
-            column: 6
+            line: 1124,
+            column: 11
           },
           end: {
-            line: 1136,
-            column: 7
+            line: 1132,
+            column: 5
           }
         }, {
           start: {
-            line: 1134,
-            column: 13
+            line: 1129,
+            column: 11
           },
           end: {
-            line: 1136,
-            column: 7
+            line: 1132,
+            column: 5
           }
         }],
-        line: 1132
+        line: 1124
       },
       "140": {
         loc: {
           start: {
-            line: 1132,
-            column: 10
+            line: 1136,
+            column: 6
           },
           end: {
-            line: 1132,
-            column: 47
+            line: 1140,
+            column: 7
           }
         },
-        type: "binary-expr",
+        type: "if",
         locations: [{
           start: {
-            line: 1132,
-            column: 10
+            line: 1136,
+            column: 6
           },
           end: {
-            line: 1132,
-            column: 21
+            line: 1140,
+            column: 7
           }
         }, {
           start: {
-            line: 1132,
-            column: 25
+            line: 1138,
+            column: 13
           },
           end: {
-            line: 1132,
-            column: 47
+            line: 1140,
+            column: 7
           }
         }],
-        line: 1132
+        line: 1136
       },
       "141": {
         loc: {
           start: {
-            line: 1145,
-            column: 6
+            line: 1136,
+            column: 10
           },
           end: {
-            line: 1145,
-            column: 19
+            line: 1136,
+            column: 47
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1145,
-            column: 6
+            line: 1136,
+            column: 10
           },
           end: {
-            line: 1145,
-            column: 13
+            line: 1136,
+            column: 21
           }
         }, {
           start: {
-            line: 1145,
-            column: 17
+            line: 1136,
+            column: 25
           },
           end: {
-            line: 1145,
-            column: 19
+            line: 1136,
+            column: 47
           }
         }],
-        line: 1145
+        line: 1136
       },
       "142": {
         loc: {
           start: {
-            line: 1183,
-            column: 4
+            line: 1149,
+            column: 6
           },
           end: {
-            line: 1195,
-            column: 5
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 1183,
-            column: 4
-          },
-          end: {
-            line: 1195,
-            column: 5
-          }
-        }, {
-          start: {
-            line: 1187,
-            column: 9
-          },
-          end: {
-            line: 1195,
-            column: 5
-          }
-        }],
-        line: 1183
-      },
-      "143": {
-        loc: {
-          start: {
-            line: 1183,
-            column: 8
-          },
-          end: {
-            line: 1183,
-            column: 73
+            line: 1149,
+            column: 19
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1183,
-            column: 8
+            line: 1149,
+            column: 6
           },
           end: {
-            line: 1183,
-            column: 32
+            line: 1149,
+            column: 13
           }
         }, {
           start: {
-            line: 1183,
-            column: 36
+            line: 1149,
+            column: 17
           },
           end: {
-            line: 1183,
-            column: 73
+            line: 1149,
+            column: 19
           }
         }],
-        line: 1183
+        line: 1149
       },
-      "144": {
+      "143": {
         loc: {
           start: {
             line: 1187,
-            column: 9
+            column: 4
           },
           end: {
-            line: 1195,
+            line: 1199,
             column: 5
           }
         },
@@ -148272,10 +148269,10 @@ function cov_1zuoahvrop() {
         locations: [{
           start: {
             line: 1187,
-            column: 9
+            column: 4
           },
           end: {
-            line: 1195,
+            line: 1199,
             column: 5
           }
         }, {
@@ -148284,8 +148281,41 @@ function cov_1zuoahvrop() {
             column: 9
           },
           end: {
-            line: 1195,
+            line: 1199,
             column: 5
+          }
+        }],
+        line: 1187
+      },
+      "144": {
+        loc: {
+          start: {
+            line: 1187,
+            column: 8
+          },
+          end: {
+            line: 1187,
+            column: 73
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1187,
+            column: 8
+          },
+          end: {
+            line: 1187,
+            column: 32
+          }
+        }, {
+          start: {
+            line: 1187,
+            column: 36
+          },
+          end: {
+            line: 1187,
+            column: 73
           }
         }],
         line: 1187
@@ -148293,44 +148323,11 @@ function cov_1zuoahvrop() {
       "145": {
         loc: {
           start: {
-            line: 1187,
-            column: 13
-          },
-          end: {
-            line: 1187,
-            column: 80
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1187,
-            column: 13
-          },
-          end: {
-            line: 1187,
-            column: 38
-          }
-        }, {
-          start: {
-            line: 1187,
-            column: 42
-          },
-          end: {
-            line: 1187,
-            column: 80
-          }
-        }],
-        line: 1187
-      },
-      "146": {
-        loc: {
-          start: {
             line: 1191,
             column: 9
           },
           end: {
-            line: 1195,
+            line: 1199,
             column: 5
           }
         },
@@ -148341,17 +148338,50 @@ function cov_1zuoahvrop() {
             column: 9
           },
           end: {
-            line: 1195,
+            line: 1199,
             column: 5
           }
         }, {
           start: {
-            line: 1193,
-            column: 11
+            line: 1195,
+            column: 9
           },
           end: {
-            line: 1195,
+            line: 1199,
             column: 5
+          }
+        }],
+        line: 1191
+      },
+      "146": {
+        loc: {
+          start: {
+            line: 1191,
+            column: 13
+          },
+          end: {
+            line: 1191,
+            column: 80
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1191,
+            column: 13
+          },
+          end: {
+            line: 1191,
+            column: 38
+          }
+        }, {
+          start: {
+            line: 1191,
+            column: 42
+          },
+          end: {
+            line: 1191,
+            column: 80
           }
         }],
         line: 1191
@@ -148359,1963 +148389,1963 @@ function cov_1zuoahvrop() {
       "147": {
         loc: {
           start: {
-            line: 1191,
-            column: 13
+            line: 1195,
+            column: 9
           },
           end: {
-            line: 1191,
-            column: 82
+            line: 1199,
+            column: 5
           }
         },
-        type: "binary-expr",
+        type: "if",
         locations: [{
           start: {
-            line: 1191,
-            column: 13
+            line: 1195,
+            column: 9
           },
           end: {
-            line: 1191,
-            column: 39
+            line: 1199,
+            column: 5
           }
         }, {
           start: {
-            line: 1191,
-            column: 43
+            line: 1197,
+            column: 11
           },
           end: {
-            line: 1191,
-            column: 82
+            line: 1199,
+            column: 5
           }
         }],
-        line: 1191
+        line: 1195
       },
       "148": {
         loc: {
           start: {
-            line: 1203,
-            column: 4
+            line: 1195,
+            column: 13
           },
           end: {
-            line: 1215,
-            column: 5
+            line: 1195,
+            column: 82
           }
         },
-        type: "if",
+        type: "binary-expr",
         locations: [{
           start: {
-            line: 1203,
-            column: 4
+            line: 1195,
+            column: 13
           },
           end: {
-            line: 1215,
-            column: 5
+            line: 1195,
+            column: 39
           }
         }, {
           start: {
-            line: undefined,
-            column: undefined
+            line: 1195,
+            column: 43
           },
           end: {
-            line: undefined,
-            column: undefined
+            line: 1195,
+            column: 82
           }
         }],
-        line: 1203
+        line: 1195
       },
       "149": {
         loc: {
           start: {
-            line: 1284,
-            column: 28
+            line: 1207,
+            column: 4
           },
           end: {
-            line: 1284,
-            column: 63
+            line: 1219,
+            column: 5
           }
         },
-        type: "binary-expr",
+        type: "if",
         locations: [{
           start: {
-            line: 1284,
-            column: 28
+            line: 1207,
+            column: 4
           },
           end: {
-            line: 1284,
-            column: 55
+            line: 1219,
+            column: 5
           }
         }, {
           start: {
-            line: 1284,
-            column: 59
+            line: undefined,
+            column: undefined
           },
           end: {
-            line: 1284,
-            column: 63
+            line: undefined,
+            column: undefined
           }
         }],
-        line: 1284
+        line: 1207
       },
       "150": {
         loc: {
           start: {
-            line: 1285,
+            line: 1288,
             column: 28
           },
           end: {
-            line: 1285,
+            line: 1288,
             column: 63
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1285,
+            line: 1288,
             column: 28
           },
           end: {
-            line: 1285,
+            line: 1288,
             column: 55
           }
         }, {
           start: {
-            line: 1285,
+            line: 1288,
             column: 59
           },
           end: {
-            line: 1285,
+            line: 1288,
             column: 63
           }
         }],
-        line: 1285
+        line: 1288
       },
       "151": {
         loc: {
           start: {
-            line: 1286,
-            column: 20
+            line: 1289,
+            column: 28
           },
           end: {
-            line: 1286,
-            column: 47
+            line: 1289,
+            column: 63
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1286,
-            column: 20
+            line: 1289,
+            column: 28
           },
           end: {
-            line: 1286,
-            column: 39
+            line: 1289,
+            column: 55
           }
         }, {
           start: {
-            line: 1286,
-            column: 43
+            line: 1289,
+            column: 59
           },
           end: {
-            line: 1286,
-            column: 47
+            line: 1289,
+            column: 63
           }
         }],
-        line: 1286
+        line: 1289
       },
       "152": {
         loc: {
           start: {
-            line: 1287,
-            column: 26
-          },
-          end: {
-            line: 1287,
-            column: 59
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1287,
-            column: 26
-          },
-          end: {
-            line: 1287,
-            column: 51
-          }
-        }, {
-          start: {
-            line: 1287,
-            column: 55
-          },
-          end: {
-            line: 1287,
-            column: 59
-          }
-        }],
-        line: 1287
-      },
-      "153": {
-        loc: {
-          start: {
             line: 1290,
-            column: 42
+            column: 20
           },
           end: {
             line: 1290,
-            column: 92
+            column: 47
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1290,
-            column: 42
+            column: 20
           },
           end: {
             line: 1290,
-            column: 83
+            column: 39
           }
         }, {
           start: {
             line: 1290,
-            column: 87
+            column: 43
           },
           end: {
             line: 1290,
-            column: 92
+            column: 47
           }
         }],
         line: 1290
       },
+      "153": {
+        loc: {
+          start: {
+            line: 1291,
+            column: 26
+          },
+          end: {
+            line: 1291,
+            column: 59
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1291,
+            column: 26
+          },
+          end: {
+            line: 1291,
+            column: 51
+          }
+        }, {
+          start: {
+            line: 1291,
+            column: 55
+          },
+          end: {
+            line: 1291,
+            column: 59
+          }
+        }],
+        line: 1291
+      },
       "154": {
         loc: {
           start: {
-            line: 1298,
-            column: 19
+            line: 1294,
+            column: 42
           },
           end: {
-            line: 1298,
-            column: 38
+            line: 1294,
+            column: 92
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1298,
-            column: 19
+            line: 1294,
+            column: 42
           },
           end: {
-            line: 1298,
-            column: 30
-          }
-        }, {
-          start: {
-            line: 1298,
-            column: 34
-          },
-          end: {
-            line: 1298,
-            column: 38
-          }
-        }],
-        line: 1298
-      },
-      "155": {
-        loc: {
-          start: {
-            line: 1299,
-            column: 19
-          },
-          end: {
-            line: 1299,
-            column: 45
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1299,
-            column: 19
-          },
-          end: {
-            line: 1299,
-            column: 37
-          }
-        }, {
-          start: {
-            line: 1299,
-            column: 41
-          },
-          end: {
-            line: 1299,
-            column: 45
-          }
-        }],
-        line: 1299
-      },
-      "156": {
-        loc: {
-          start: {
-            line: 1300,
-            column: 25
-          },
-          end: {
-            line: 1300,
-            column: 91
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1300,
-            column: 25
-          },
-          end: {
-            line: 1300,
-            column: 48
-          }
-        }, {
-          start: {
-            line: 1300,
-            column: 52
-          },
-          end: {
-            line: 1300,
+            line: 1294,
             column: 83
           }
         }, {
           start: {
-            line: 1300,
+            line: 1294,
             column: 87
           },
           end: {
-            line: 1300,
-            column: 91
+            line: 1294,
+            column: 92
           }
         }],
-        line: 1300
+        line: 1294
+      },
+      "155": {
+        loc: {
+          start: {
+            line: 1302,
+            column: 19
+          },
+          end: {
+            line: 1302,
+            column: 38
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1302,
+            column: 19
+          },
+          end: {
+            line: 1302,
+            column: 30
+          }
+        }, {
+          start: {
+            line: 1302,
+            column: 34
+          },
+          end: {
+            line: 1302,
+            column: 38
+          }
+        }],
+        line: 1302
+      },
+      "156": {
+        loc: {
+          start: {
+            line: 1303,
+            column: 19
+          },
+          end: {
+            line: 1303,
+            column: 45
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1303,
+            column: 19
+          },
+          end: {
+            line: 1303,
+            column: 37
+          }
+        }, {
+          start: {
+            line: 1303,
+            column: 41
+          },
+          end: {
+            line: 1303,
+            column: 45
+          }
+        }],
+        line: 1303
       },
       "157": {
         loc: {
           start: {
-            line: 1301,
-            column: 21
+            line: 1304,
+            column: 25
           },
           end: {
-            line: 1301,
-            column: 49
+            line: 1304,
+            column: 91
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1301,
-            column: 21
+            line: 1304,
+            column: 25
           },
           end: {
-            line: 1301,
-            column: 41
+            line: 1304,
+            column: 48
           }
         }, {
           start: {
-            line: 1301,
-            column: 45
+            line: 1304,
+            column: 52
           },
           end: {
-            line: 1301,
-            column: 49
+            line: 1304,
+            column: 83
+          }
+        }, {
+          start: {
+            line: 1304,
+            column: 87
+          },
+          end: {
+            line: 1304,
+            column: 91
           }
         }],
-        line: 1301
+        line: 1304
       },
       "158": {
         loc: {
           start: {
-            line: 1306,
-            column: 33
+            line: 1305,
+            column: 21
           },
           end: {
-            line: 1306,
-            column: 74
+            line: 1305,
+            column: 49
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1306,
-            column: 33
+            line: 1305,
+            column: 21
           },
           end: {
-            line: 1306,
-            column: 66
+            line: 1305,
+            column: 41
           }
         }, {
           start: {
-            line: 1306,
-            column: 70
+            line: 1305,
+            column: 45
           },
           end: {
-            line: 1306,
-            column: 74
+            line: 1305,
+            column: 49
           }
         }],
-        line: 1306
+        line: 1305
       },
       "159": {
         loc: {
           start: {
-            line: 1307,
-            column: 19
-          },
-          end: {
-            line: 1307,
-            column: 45
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1307,
-            column: 19
-          },
-          end: {
-            line: 1307,
-            column: 37
-          }
-        }, {
-          start: {
-            line: 1307,
-            column: 41
-          },
-          end: {
-            line: 1307,
-            column: 45
-          }
-        }],
-        line: 1307
-      },
-      "160": {
-        loc: {
-          start: {
-            line: 1308,
-            column: 27
-          },
-          end: {
-            line: 1308,
-            column: 61
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1308,
-            column: 27
-          },
-          end: {
-            line: 1308,
-            column: 53
-          }
-        }, {
-          start: {
-            line: 1308,
-            column: 57
-          },
-          end: {
-            line: 1308,
-            column: 61
-          }
-        }],
-        line: 1308
-      },
-      "161": {
-        loc: {
-          start: {
-            line: 1309,
-            column: 43
-          },
-          end: {
-            line: 1309,
-            column: 93
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1309,
-            column: 43
-          },
-          end: {
-            line: 1309,
-            column: 85
-          }
-        }, {
-          start: {
-            line: 1309,
-            column: 89
-          },
-          end: {
-            line: 1309,
-            column: 93
-          }
-        }],
-        line: 1309
-      },
-      "162": {
-        loc: {
-          start: {
             line: 1310,
-            column: 26
+            column: 33
           },
           end: {
             line: 1310,
-            column: 56
+            column: 74
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1310,
-            column: 26
+            column: 33
           },
           end: {
             line: 1310,
-            column: 51
+            column: 66
           }
         }, {
           start: {
             line: 1310,
-            column: 55
+            column: 70
           },
           end: {
             line: 1310,
-            column: 56
+            column: 74
           }
         }],
         line: 1310
       },
-      "163": {
+      "160": {
         loc: {
           start: {
             line: 1311,
-            column: 27
+            column: 19
           },
           end: {
             line: 1311,
-            column: 58
+            column: 45
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1311,
-            column: 27
+            column: 19
           },
           end: {
             line: 1311,
-            column: 53
+            column: 37
           }
         }, {
           start: {
             line: 1311,
-            column: 57
+            column: 41
           },
           end: {
             line: 1311,
-            column: 58
+            column: 45
           }
         }],
         line: 1311
       },
-      "164": {
+      "161": {
         loc: {
           start: {
             line: 1312,
-            column: 31
-          },
-          end: {
-            line: 1312,
-            column: 66
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1312,
-            column: 31
+            column: 27
           },
           end: {
             line: 1312,
             column: 61
           }
-        }, {
+        },
+        type: "binary-expr",
+        locations: [{
           start: {
             line: 1312,
-            column: 65
+            column: 27
           },
           end: {
             line: 1312,
-            column: 66
+            column: 53
+          }
+        }, {
+          start: {
+            line: 1312,
+            column: 57
+          },
+          end: {
+            line: 1312,
+            column: 61
           }
         }],
         line: 1312
       },
-      "165": {
+      "162": {
         loc: {
           start: {
             line: 1313,
-            column: 28
+            column: 43
           },
           end: {
             line: 1313,
-            column: 63
+            column: 93
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1313,
-            column: 28
+            column: 43
           },
           end: {
             line: 1313,
-            column: 55
+            column: 85
           }
         }, {
           start: {
             line: 1313,
-            column: 59
+            column: 89
           },
           end: {
             line: 1313,
-            column: 63
+            column: 93
           }
         }],
         line: 1313
       },
-      "166": {
+      "163": {
         loc: {
           start: {
             line: 1314,
-            column: 24
+            column: 26
           },
           end: {
             line: 1314,
-            column: 55
+            column: 56
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1314,
-            column: 24
+            column: 26
           },
           end: {
             line: 1314,
-            column: 47
+            column: 51
           }
         }, {
           start: {
             line: 1314,
-            column: 51
+            column: 55
           },
           end: {
             line: 1314,
-            column: 55
+            column: 56
           }
         }],
         line: 1314
       },
-      "167": {
+      "164": {
+        loc: {
+          start: {
+            line: 1315,
+            column: 27
+          },
+          end: {
+            line: 1315,
+            column: 58
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1315,
+            column: 27
+          },
+          end: {
+            line: 1315,
+            column: 53
+          }
+        }, {
+          start: {
+            line: 1315,
+            column: 57
+          },
+          end: {
+            line: 1315,
+            column: 58
+          }
+        }],
+        line: 1315
+      },
+      "165": {
         loc: {
           start: {
             line: 1316,
-            column: 28
+            column: 31
           },
           end: {
             line: 1316,
-            column: 63
+            column: 66
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1316,
-            column: 28
+            column: 31
           },
           end: {
             line: 1316,
-            column: 55
+            column: 61
           }
         }, {
           start: {
             line: 1316,
-            column: 59
+            column: 65
           },
           end: {
             line: 1316,
-            column: 63
+            column: 66
           }
         }],
         line: 1316
       },
-      "168": {
+      "166": {
         loc: {
           start: {
             line: 1317,
-            column: 20
+            column: 28
           },
           end: {
             line: 1317,
-            column: 47
+            column: 63
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1317,
-            column: 20
+            column: 28
           },
           end: {
             line: 1317,
-            column: 39
+            column: 55
           }
         }, {
           start: {
             line: 1317,
-            column: 43
+            column: 59
           },
           end: {
             line: 1317,
-            column: 47
+            column: 63
           }
         }],
         line: 1317
       },
-      "169": {
+      "167": {
         loc: {
           start: {
-            line: 1319,
+            line: 1318,
             column: 24
           },
           end: {
-            line: 1319,
+            line: 1318,
             column: 55
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1319,
+            line: 1318,
             column: 24
           },
           end: {
-            line: 1319,
+            line: 1318,
             column: 47
           }
         }, {
           start: {
-            line: 1319,
+            line: 1318,
             column: 51
           },
           end: {
-            line: 1319,
+            line: 1318,
             column: 55
           }
         }],
-        line: 1319
+        line: 1318
       },
-      "170": {
+      "168": {
         loc: {
           start: {
             line: 1320,
-            column: 23
+            column: 28
           },
           end: {
             line: 1320,
-            column: 53
+            column: 63
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1320,
-            column: 23
+            column: 28
           },
           end: {
             line: 1320,
-            column: 45
+            column: 55
           }
         }, {
           start: {
             line: 1320,
-            column: 49
+            column: 59
           },
           end: {
             line: 1320,
-            column: 53
+            column: 63
           }
         }],
         line: 1320
       },
-      "171": {
+      "169": {
         loc: {
           start: {
             line: 1321,
-            column: 24
+            column: 20
           },
           end: {
             line: 1321,
-            column: 55
+            column: 47
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
             line: 1321,
-            column: 24
+            column: 20
           },
           end: {
             line: 1321,
-            column: 47
+            column: 39
           }
         }, {
           start: {
             line: 1321,
-            column: 51
+            column: 43
           },
           end: {
             line: 1321,
-            column: 55
+            column: 47
           }
         }],
         line: 1321
       },
-      "172": {
+      "170": {
         loc: {
           start: {
-            line: 1322,
-            column: 22
-          },
-          end: {
-            line: 1322,
-            column: 51
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1322,
-            column: 22
-          },
-          end: {
-            line: 1322,
-            column: 43
-          }
-        }, {
-          start: {
-            line: 1322,
-            column: 47
-          },
-          end: {
-            line: 1322,
-            column: 51
-          }
-        }],
-        line: 1322
-      },
-      "173": {
-        loc: {
-          start: {
-            line: 1324,
-            column: 28
-          },
-          end: {
-            line: 1324,
-            column: 63
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1324,
-            column: 28
-          },
-          end: {
-            line: 1324,
-            column: 55
-          }
-        }, {
-          start: {
-            line: 1324,
-            column: 59
-          },
-          end: {
-            line: 1324,
-            column: 63
-          }
-        }],
-        line: 1324
-      },
-      "174": {
-        loc: {
-          start: {
-            line: 1325,
-            column: 18
-          },
-          end: {
-            line: 1325,
-            column: 43
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1325,
-            column: 18
-          },
-          end: {
-            line: 1325,
-            column: 35
-          }
-        }, {
-          start: {
-            line: 1325,
-            column: 39
-          },
-          end: {
-            line: 1325,
-            column: 43
-          }
-        }],
-        line: 1325
-      },
-      "175": {
-        loc: {
-          start: {
-            line: 1327,
-            column: 25
-          },
-          end: {
-            line: 1327,
-            column: 57
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1327,
-            column: 25
-          },
-          end: {
-            line: 1327,
-            column: 49
-          }
-        }, {
-          start: {
-            line: 1327,
-            column: 53
-          },
-          end: {
-            line: 1327,
-            column: 57
-          }
-        }],
-        line: 1327
-      },
-      "176": {
-        loc: {
-          start: {
-            line: 1328,
-            column: 26
-          },
-          end: {
-            line: 1328,
-            column: 59
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1328,
-            column: 26
-          },
-          end: {
-            line: 1328,
-            column: 51
-          }
-        }, {
-          start: {
-            line: 1328,
-            column: 55
-          },
-          end: {
-            line: 1328,
-            column: 59
-          }
-        }],
-        line: 1328
-      },
-      "177": {
-        loc: {
-          start: {
-            line: 1329,
-            column: 32
-          },
-          end: {
-            line: 1329,
-            column: 71
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1329,
-            column: 32
-          },
-          end: {
-            line: 1329,
-            column: 63
-          }
-        }, {
-          start: {
-            line: 1329,
-            column: 67
-          },
-          end: {
-            line: 1329,
-            column: 71
-          }
-        }],
-        line: 1329
-      },
-      "178": {
-        loc: {
-          start: {
-            line: 1330,
-            column: 37
-          },
-          end: {
-            line: 1330,
-            column: 81
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1330,
-            column: 37
-          },
-          end: {
-            line: 1330,
-            column: 73
-          }
-        }, {
-          start: {
-            line: 1330,
-            column: 77
-          },
-          end: {
-            line: 1330,
-            column: 81
-          }
-        }],
-        line: 1330
-      },
-      "179": {
-        loc: {
-          start: {
-            line: 1368,
-            column: 6
-          },
-          end: {
-            line: 1372,
-            column: 7
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 1368,
-            column: 6
-          },
-          end: {
-            line: 1372,
-            column: 7
-          }
-        }, {
-          start: {
-            line: 1370,
-            column: 13
-          },
-          end: {
-            line: 1372,
-            column: 7
-          }
-        }],
-        line: 1368
-      },
-      "180": {
-        loc: {
-          start: {
-            line: 1384,
-            column: 4
-          },
-          end: {
-            line: 1427,
-            column: 5
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 1384,
-            column: 4
-          },
-          end: {
-            line: 1427,
-            column: 5
-          }
-        }, {
-          start: {
-            line: 1410,
-            column: 11
-          },
-          end: {
-            line: 1427,
-            column: 5
-          }
-        }],
-        line: 1384
-      },
-      "181": {
-        loc: {
-          start: {
-            line: 1384,
-            column: 8
-          },
-          end: {
-            line: 1384,
-            column: 37
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1384,
-            column: 8
-          },
-          end: {
-            line: 1384,
-            column: 21
-          }
-        }, {
-          start: {
-            line: 1384,
-            column: 25
-          },
-          end: {
-            line: 1384,
-            column: 37
-          }
-        }],
-        line: 1384
-      },
-      "182": {
-        loc: {
-          start: {
-            line: 1385,
+            line: 1323,
             column: 24
           },
           end: {
-            line: 1385,
-            column: 135
-          }
-        },
-        type: "cond-expr",
-        locations: [{
-          start: {
-            line: 1385,
-            column: 79
-          },
-          end: {
-            line: 1385,
-            column: 131
-          }
-        }, {
-          start: {
-            line: 1385,
-            column: 134
-          },
-          end: {
-            line: 1385,
-            column: 135
-          }
-        }],
-        line: 1385
-      },
-      "183": {
-        loc: {
-          start: {
-            line: 1386,
-            column: 25
-          },
-          end: {
-            line: 1386,
-            column: 140
-          }
-        },
-        type: "cond-expr",
-        locations: [{
-          start: {
-            line: 1386,
-            column: 82
-          },
-          end: {
-            line: 1386,
-            column: 136
-          }
-        }, {
-          start: {
-            line: 1386,
-            column: 139
-          },
-          end: {
-            line: 1386,
-            column: 140
-          }
-        }],
-        line: 1386
-      },
-      "184": {
-        loc: {
-          start: {
-            line: 1389,
-            column: 30
-          },
-          end: {
-            line: 1389,
-            column: 165
-          }
-        },
-        type: "cond-expr",
-        locations: [{
-          start: {
-            line: 1389,
-            column: 97
-          },
-          end: {
-            line: 1389,
-            column: 161
-          }
-        }, {
-          start: {
-            line: 1389,
-            column: 164
-          },
-          end: {
-            line: 1389,
-            column: 165
-          }
-        }],
-        line: 1389
-      },
-      "185": {
-        loc: {
-          start: {
-            line: 1392,
-            column: 6
-          },
-          end: {
-            line: 1397,
-            column: 7
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 1392,
-            column: 6
-          },
-          end: {
-            line: 1397,
-            column: 7
-          }
-        }, {
-          start: {
-            line: undefined,
-            column: undefined
-          },
-          end: {
-            line: undefined,
-            column: undefined
-          }
-        }],
-        line: 1392
-      },
-      "186": {
-        loc: {
-          start: {
-            line: 1392,
-            column: 10
-          },
-          end: {
-            line: 1393,
-            column: 105
+            line: 1323,
+            column: 55
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1392,
-            column: 10
+            line: 1323,
+            column: 24
           },
           end: {
-            line: 1392,
+            line: 1323,
+            column: 47
+          }
+        }, {
+          start: {
+            line: 1323,
+            column: 51
+          },
+          end: {
+            line: 1323,
+            column: 55
+          }
+        }],
+        line: 1323
+      },
+      "171": {
+        loc: {
+          start: {
+            line: 1324,
+            column: 23
+          },
+          end: {
+            line: 1324,
+            column: 53
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1324,
+            column: 23
+          },
+          end: {
+            line: 1324,
             column: 45
           }
         }, {
           start: {
-            line: 1392,
+            line: 1324,
             column: 49
           },
           end: {
-            line: 1392,
-            column: 85
+            line: 1324,
+            column: 53
+          }
+        }],
+        line: 1324
+      },
+      "172": {
+        loc: {
+          start: {
+            line: 1325,
+            column: 24
+          },
+          end: {
+            line: 1325,
+            column: 55
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1325,
+            column: 24
+          },
+          end: {
+            line: 1325,
+            column: 47
           }
         }, {
           start: {
-            line: 1393,
-            column: 10
+            line: 1325,
+            column: 51
           },
           end: {
-            line: 1393,
+            line: 1325,
+            column: 55
+          }
+        }],
+        line: 1325
+      },
+      "173": {
+        loc: {
+          start: {
+            line: 1326,
+            column: 22
+          },
+          end: {
+            line: 1326,
+            column: 51
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1326,
+            column: 22
+          },
+          end: {
+            line: 1326,
+            column: 43
+          }
+        }, {
+          start: {
+            line: 1326,
+            column: 47
+          },
+          end: {
+            line: 1326,
+            column: 51
+          }
+        }],
+        line: 1326
+      },
+      "174": {
+        loc: {
+          start: {
+            line: 1328,
+            column: 28
+          },
+          end: {
+            line: 1328,
+            column: 63
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1328,
+            column: 28
+          },
+          end: {
+            line: 1328,
             column: 55
           }
         }, {
           start: {
-            line: 1393,
+            line: 1328,
             column: 59
           },
           end: {
-            line: 1393,
-            column: 105
+            line: 1328,
+            column: 63
           }
         }],
-        line: 1392
+        line: 1328
       },
-      "187": {
+      "175": {
         loc: {
           start: {
-            line: 1394,
-            column: 24
+            line: 1329,
+            column: 18
           },
           end: {
-            line: 1394,
-            column: 147
-          }
-        },
-        type: "cond-expr",
-        locations: [{
-          start: {
-            line: 1394,
-            column: 85
-          },
-          end: {
-            line: 1394,
-            column: 143
-          }
-        }, {
-          start: {
-            line: 1394,
-            column: 146
-          },
-          end: {
-            line: 1394,
-            column: 147
-          }
-        }],
-        line: 1394
-      },
-      "188": {
-        loc: {
-          start: {
-            line: 1395,
-            column: 25
-          },
-          end: {
-            line: 1395,
-            column: 188
-          }
-        },
-        type: "cond-expr",
-        locations: [{
-          start: {
-            line: 1395,
-            column: 106
-          },
-          end: {
-            line: 1395,
-            column: 184
-          }
-        }, {
-          start: {
-            line: 1395,
-            column: 187
-          },
-          end: {
-            line: 1395,
-            column: 188
-          }
-        }],
-        line: 1395
-      },
-      "189": {
-        loc: {
-          start: {
-            line: 1396,
-            column: 40
-          },
-          end: {
-            line: 1396,
-            column: 95
-          }
-        },
-        type: "cond-expr",
-        locations: [{
-          start: {
-            line: 1396,
-            column: 57
-          },
-          end: {
-            line: 1396,
-            column: 91
-          }
-        }, {
-          start: {
-            line: 1396,
-            column: 94
-          },
-          end: {
-            line: 1396,
-            column: 95
-          }
-        }],
-        line: 1396
-      },
-      "190": {
-        loc: {
-          start: {
-            line: 1421,
-            column: 8
-          },
-          end: {
-            line: 1423,
-            column: 13
-          }
-        },
-        type: "cond-expr",
-        locations: [{
-          start: {
-            line: 1422,
-            column: 12
-          },
-          end: {
-            line: 1422,
-            column: 91
-          }
-        }, {
-          start: {
-            line: 1423,
-            column: 12
-          },
-          end: {
-            line: 1423,
-            column: 13
-          }
-        }],
-        line: 1421
-      },
-      "191": {
-        loc: {
-          start: {
-            line: 1421,
-            column: 8
-          },
-          end: {
-            line: 1421,
-            column: 88
+            line: 1329,
+            column: 43
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1421,
-            column: 8
+            line: 1329,
+            column: 18
           },
           end: {
-            line: 1421,
+            line: 1329,
+            column: 35
+          }
+        }, {
+          start: {
+            line: 1329,
+            column: 39
+          },
+          end: {
+            line: 1329,
+            column: 43
+          }
+        }],
+        line: 1329
+      },
+      "176": {
+        loc: {
+          start: {
+            line: 1331,
+            column: 25
+          },
+          end: {
+            line: 1331,
+            column: 57
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1331,
+            column: 25
+          },
+          end: {
+            line: 1331,
             column: 49
           }
         }, {
           start: {
-            line: 1421,
+            line: 1331,
             column: 53
           },
           end: {
-            line: 1421,
-            column: 88
+            line: 1331,
+            column: 57
           }
         }],
-        line: 1421
+        line: 1331
+      },
+      "177": {
+        loc: {
+          start: {
+            line: 1332,
+            column: 26
+          },
+          end: {
+            line: 1332,
+            column: 59
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1332,
+            column: 26
+          },
+          end: {
+            line: 1332,
+            column: 51
+          }
+        }, {
+          start: {
+            line: 1332,
+            column: 55
+          },
+          end: {
+            line: 1332,
+            column: 59
+          }
+        }],
+        line: 1332
+      },
+      "178": {
+        loc: {
+          start: {
+            line: 1333,
+            column: 32
+          },
+          end: {
+            line: 1333,
+            column: 71
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1333,
+            column: 32
+          },
+          end: {
+            line: 1333,
+            column: 63
+          }
+        }, {
+          start: {
+            line: 1333,
+            column: 67
+          },
+          end: {
+            line: 1333,
+            column: 71
+          }
+        }],
+        line: 1333
+      },
+      "179": {
+        loc: {
+          start: {
+            line: 1334,
+            column: 37
+          },
+          end: {
+            line: 1334,
+            column: 81
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1334,
+            column: 37
+          },
+          end: {
+            line: 1334,
+            column: 73
+          }
+        }, {
+          start: {
+            line: 1334,
+            column: 77
+          },
+          end: {
+            line: 1334,
+            column: 81
+          }
+        }],
+        line: 1334
+      },
+      "180": {
+        loc: {
+          start: {
+            line: 1372,
+            column: 6
+          },
+          end: {
+            line: 1376,
+            column: 7
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 1372,
+            column: 6
+          },
+          end: {
+            line: 1376,
+            column: 7
+          }
+        }, {
+          start: {
+            line: 1374,
+            column: 13
+          },
+          end: {
+            line: 1376,
+            column: 7
+          }
+        }],
+        line: 1372
+      },
+      "181": {
+        loc: {
+          start: {
+            line: 1388,
+            column: 4
+          },
+          end: {
+            line: 1431,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 1388,
+            column: 4
+          },
+          end: {
+            line: 1431,
+            column: 5
+          }
+        }, {
+          start: {
+            line: 1414,
+            column: 11
+          },
+          end: {
+            line: 1431,
+            column: 5
+          }
+        }],
+        line: 1388
+      },
+      "182": {
+        loc: {
+          start: {
+            line: 1388,
+            column: 8
+          },
+          end: {
+            line: 1388,
+            column: 37
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1388,
+            column: 8
+          },
+          end: {
+            line: 1388,
+            column: 21
+          }
+        }, {
+          start: {
+            line: 1388,
+            column: 25
+          },
+          end: {
+            line: 1388,
+            column: 37
+          }
+        }],
+        line: 1388
+      },
+      "183": {
+        loc: {
+          start: {
+            line: 1389,
+            column: 24
+          },
+          end: {
+            line: 1389,
+            column: 135
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 1389,
+            column: 79
+          },
+          end: {
+            line: 1389,
+            column: 131
+          }
+        }, {
+          start: {
+            line: 1389,
+            column: 134
+          },
+          end: {
+            line: 1389,
+            column: 135
+          }
+        }],
+        line: 1389
+      },
+      "184": {
+        loc: {
+          start: {
+            line: 1390,
+            column: 25
+          },
+          end: {
+            line: 1390,
+            column: 140
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 1390,
+            column: 82
+          },
+          end: {
+            line: 1390,
+            column: 136
+          }
+        }, {
+          start: {
+            line: 1390,
+            column: 139
+          },
+          end: {
+            line: 1390,
+            column: 140
+          }
+        }],
+        line: 1390
+      },
+      "185": {
+        loc: {
+          start: {
+            line: 1393,
+            column: 30
+          },
+          end: {
+            line: 1393,
+            column: 165
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 1393,
+            column: 97
+          },
+          end: {
+            line: 1393,
+            column: 161
+          }
+        }, {
+          start: {
+            line: 1393,
+            column: 164
+          },
+          end: {
+            line: 1393,
+            column: 165
+          }
+        }],
+        line: 1393
+      },
+      "186": {
+        loc: {
+          start: {
+            line: 1396,
+            column: 6
+          },
+          end: {
+            line: 1401,
+            column: 7
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 1396,
+            column: 6
+          },
+          end: {
+            line: 1401,
+            column: 7
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 1396
+      },
+      "187": {
+        loc: {
+          start: {
+            line: 1396,
+            column: 10
+          },
+          end: {
+            line: 1397,
+            column: 105
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1396,
+            column: 10
+          },
+          end: {
+            line: 1396,
+            column: 45
+          }
+        }, {
+          start: {
+            line: 1396,
+            column: 49
+          },
+          end: {
+            line: 1396,
+            column: 85
+          }
+        }, {
+          start: {
+            line: 1397,
+            column: 10
+          },
+          end: {
+            line: 1397,
+            column: 55
+          }
+        }, {
+          start: {
+            line: 1397,
+            column: 59
+          },
+          end: {
+            line: 1397,
+            column: 105
+          }
+        }],
+        line: 1396
+      },
+      "188": {
+        loc: {
+          start: {
+            line: 1398,
+            column: 24
+          },
+          end: {
+            line: 1398,
+            column: 147
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 1398,
+            column: 85
+          },
+          end: {
+            line: 1398,
+            column: 143
+          }
+        }, {
+          start: {
+            line: 1398,
+            column: 146
+          },
+          end: {
+            line: 1398,
+            column: 147
+          }
+        }],
+        line: 1398
+      },
+      "189": {
+        loc: {
+          start: {
+            line: 1399,
+            column: 25
+          },
+          end: {
+            line: 1399,
+            column: 188
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 1399,
+            column: 106
+          },
+          end: {
+            line: 1399,
+            column: 184
+          }
+        }, {
+          start: {
+            line: 1399,
+            column: 187
+          },
+          end: {
+            line: 1399,
+            column: 188
+          }
+        }],
+        line: 1399
+      },
+      "190": {
+        loc: {
+          start: {
+            line: 1400,
+            column: 40
+          },
+          end: {
+            line: 1400,
+            column: 95
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 1400,
+            column: 57
+          },
+          end: {
+            line: 1400,
+            column: 91
+          }
+        }, {
+          start: {
+            line: 1400,
+            column: 94
+          },
+          end: {
+            line: 1400,
+            column: 95
+          }
+        }],
+        line: 1400
+      },
+      "191": {
+        loc: {
+          start: {
+            line: 1425,
+            column: 8
+          },
+          end: {
+            line: 1427,
+            column: 13
+          }
+        },
+        type: "cond-expr",
+        locations: [{
+          start: {
+            line: 1426,
+            column: 12
+          },
+          end: {
+            line: 1426,
+            column: 91
+          }
+        }, {
+          start: {
+            line: 1427,
+            column: 12
+          },
+          end: {
+            line: 1427,
+            column: 13
+          }
+        }],
+        line: 1425
       },
       "192": {
         loc: {
           start: {
-            line: 1432,
-            column: 4
+            line: 1425,
+            column: 8
           },
           end: {
-            line: 1442,
-            column: 5
+            line: 1425,
+            column: 88
           }
         },
-        type: "if",
+        type: "binary-expr",
         locations: [{
           start: {
-            line: 1432,
-            column: 4
+            line: 1425,
+            column: 8
           },
           end: {
-            line: 1442,
-            column: 5
+            line: 1425,
+            column: 49
           }
         }, {
           start: {
-            line: 1437,
-            column: 11
+            line: 1425,
+            column: 53
           },
           end: {
-            line: 1442,
-            column: 5
+            line: 1425,
+            column: 88
           }
         }],
-        line: 1432
+        line: 1425
       },
       "193": {
         loc: {
           start: {
-            line: 1437,
-            column: 11
+            line: 1436,
+            column: 4
           },
           end: {
-            line: 1442,
+            line: 1446,
             column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1437,
-            column: 11
+            line: 1436,
+            column: 4
           },
           end: {
-            line: 1442,
+            line: 1446,
             column: 5
           }
         }, {
           start: {
-            line: undefined,
-            column: undefined
+            line: 1441,
+            column: 11
           },
           end: {
-            line: undefined,
-            column: undefined
+            line: 1446,
+            column: 5
           }
         }],
-        line: 1437
+        line: 1436
       },
       "194": {
         loc: {
           start: {
-            line: 1447,
-            column: 4
+            line: 1441,
+            column: 11
           },
           end: {
-            line: 1460,
+            line: 1446,
             column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1447,
-            column: 4
+            line: 1441,
+            column: 11
           },
           end: {
-            line: 1460,
+            line: 1446,
             column: 5
           }
         }, {
           start: {
-            line: 1454,
-            column: 11
+            line: undefined,
+            column: undefined
           },
           end: {
-            line: 1460,
-            column: 5
+            line: undefined,
+            column: undefined
           }
         }],
-        line: 1447
+        line: 1441
       },
       "195": {
         loc: {
           start: {
-            line: 1449,
-            column: 6
+            line: 1451,
+            column: 4
           },
           end: {
-            line: 1453,
-            column: 7
+            line: 1464,
+            column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1449,
-            column: 6
+            line: 1451,
+            column: 4
           },
           end: {
-            line: 1453,
-            column: 7
+            line: 1464,
+            column: 5
           }
         }, {
           start: {
-            line: 1451,
-            column: 13
+            line: 1458,
+            column: 11
           },
           end: {
-            line: 1453,
-            column: 7
+            line: 1464,
+            column: 5
           }
         }],
-        line: 1449
+        line: 1451
       },
       "196": {
         loc: {
           start: {
-            line: 1454,
-            column: 11
+            line: 1453,
+            column: 6
           },
           end: {
-            line: 1460,
-            column: 5
+            line: 1457,
+            column: 7
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1454,
-            column: 11
+            line: 1453,
+            column: 6
           },
           end: {
-            line: 1460,
-            column: 5
+            line: 1457,
+            column: 7
           }
         }, {
           start: {
-            line: undefined,
-            column: undefined
+            line: 1455,
+            column: 13
           },
           end: {
-            line: undefined,
-            column: undefined
+            line: 1457,
+            column: 7
           }
         }],
-        line: 1454
+        line: 1453
       },
       "197": {
         loc: {
           start: {
-            line: 1455,
-            column: 6
+            line: 1458,
+            column: 11
           },
           end: {
-            line: 1459,
-            column: 7
+            line: 1464,
+            column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1455,
-            column: 6
+            line: 1458,
+            column: 11
           },
           end: {
-            line: 1459,
-            column: 7
+            line: 1464,
+            column: 5
           }
         }, {
           start: {
-            line: 1457,
-            column: 13
+            line: undefined,
+            column: undefined
           },
           end: {
-            line: 1459,
-            column: 7
+            line: undefined,
+            column: undefined
           }
         }],
-        line: 1455
+        line: 1458
       },
       "198": {
         loc: {
           start: {
-            line: 1465,
-            column: 4
+            line: 1459,
+            column: 6
           },
           end: {
-            line: 1477,
-            column: 5
+            line: 1463,
+            column: 7
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1465,
-            column: 4
+            line: 1459,
+            column: 6
           },
           end: {
-            line: 1477,
-            column: 5
+            line: 1463,
+            column: 7
           }
         }, {
           start: {
-            line: 1471,
-            column: 11
+            line: 1461,
+            column: 13
           },
           end: {
-            line: 1477,
-            column: 5
+            line: 1463,
+            column: 7
           }
         }],
-        line: 1465
+        line: 1459
       },
       "199": {
         loc: {
           start: {
-            line: 1466,
-            column: 6
+            line: 1469,
+            column: 4
           },
           end: {
-            line: 1470,
-            column: 7
+            line: 1481,
+            column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1466,
-            column: 6
+            line: 1469,
+            column: 4
           },
           end: {
-            line: 1470,
-            column: 7
+            line: 1481,
+            column: 5
           }
         }, {
           start: {
-            line: 1468,
-            column: 13
+            line: 1475,
+            column: 11
           },
           end: {
-            line: 1470,
-            column: 7
+            line: 1481,
+            column: 5
           }
         }],
-        line: 1466
+        line: 1469
       },
       "200": {
         loc: {
           start: {
-            line: 1466,
-            column: 10
+            line: 1470,
+            column: 6
           },
           end: {
-            line: 1466,
-            column: 72
+            line: 1474,
+            column: 7
           }
         },
-        type: "binary-expr",
+        type: "if",
         locations: [{
           start: {
-            line: 1466,
-            column: 10
+            line: 1470,
+            column: 6
           },
           end: {
-            line: 1466,
-            column: 29
+            line: 1474,
+            column: 7
           }
         }, {
           start: {
-            line: 1466,
-            column: 33
+            line: 1472,
+            column: 13
           },
           end: {
-            line: 1466,
-            column: 72
+            line: 1474,
+            column: 7
           }
         }],
-        line: 1466
+        line: 1470
       },
       "201": {
         loc: {
           start: {
-            line: 1471,
-            column: 11
-          },
-          end: {
-            line: 1477,
-            column: 5
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 1471,
-            column: 11
-          },
-          end: {
-            line: 1477,
-            column: 5
-          }
-        }, {
-          start: {
-            line: undefined,
-            column: undefined
-          },
-          end: {
-            line: undefined,
-            column: undefined
-          }
-        }],
-        line: 1471
-      },
-      "202": {
-        loc: {
-          start: {
-            line: 1472,
-            column: 6
-          },
-          end: {
-            line: 1476,
-            column: 7
-          }
-        },
-        type: "if",
-        locations: [{
-          start: {
-            line: 1472,
-            column: 6
-          },
-          end: {
-            line: 1476,
-            column: 7
-          }
-        }, {
-          start: {
-            line: 1474,
-            column: 13
-          },
-          end: {
-            line: 1476,
-            column: 7
-          }
-        }],
-        line: 1472
-      },
-      "203": {
-        loc: {
-          start: {
-            line: 1472,
+            line: 1470,
             column: 10
           },
           end: {
-            line: 1472,
+            line: 1470,
             column: 72
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1472,
+            line: 1470,
             column: 10
           },
           end: {
-            line: 1472,
+            line: 1470,
             column: 29
           }
         }, {
           start: {
-            line: 1472,
+            line: 1470,
             column: 33
           },
           end: {
-            line: 1472,
+            line: 1470,
             column: 72
           }
         }],
-        line: 1472
+        line: 1470
+      },
+      "202": {
+        loc: {
+          start: {
+            line: 1475,
+            column: 11
+          },
+          end: {
+            line: 1481,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 1475,
+            column: 11
+          },
+          end: {
+            line: 1481,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 1475
+      },
+      "203": {
+        loc: {
+          start: {
+            line: 1476,
+            column: 6
+          },
+          end: {
+            line: 1480,
+            column: 7
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 1476,
+            column: 6
+          },
+          end: {
+            line: 1480,
+            column: 7
+          }
+        }, {
+          start: {
+            line: 1478,
+            column: 13
+          },
+          end: {
+            line: 1480,
+            column: 7
+          }
+        }],
+        line: 1476
       },
       "204": {
         loc: {
           start: {
-            line: 1481,
-            column: 4
+            line: 1476,
+            column: 10
           },
           end: {
-            line: 1483,
-            column: 5
+            line: 1476,
+            column: 72
           }
         },
-        type: "if",
+        type: "binary-expr",
         locations: [{
           start: {
-            line: 1481,
-            column: 4
+            line: 1476,
+            column: 10
           },
           end: {
-            line: 1483,
-            column: 5
+            line: 1476,
+            column: 29
           }
         }, {
           start: {
-            line: undefined,
-            column: undefined
+            line: 1476,
+            column: 33
           },
           end: {
-            line: undefined,
-            column: undefined
+            line: 1476,
+            column: 72
           }
         }],
-        line: 1481
+        line: 1476
       },
       "205": {
         loc: {
           start: {
-            line: 1490,
+            line: 1485,
             column: 4
           },
           end: {
-            line: 1493,
+            line: 1487,
             column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1490,
+            line: 1485,
             column: 4
           },
           end: {
-            line: 1493,
+            line: 1487,
             column: 5
           }
         }, {
@@ -150328,27 +150358,27 @@ function cov_1zuoahvrop() {
             column: undefined
           }
         }],
-        line: 1490
+        line: 1485
       },
       "206": {
         loc: {
           start: {
-            line: 1495,
+            line: 1494,
             column: 4
           },
           end: {
-            line: 1498,
+            line: 1497,
             column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1495,
+            line: 1494,
             column: 4
           },
           end: {
-            line: 1498,
+            line: 1497,
             column: 5
           }
         }, {
@@ -150361,60 +150391,27 @@ function cov_1zuoahvrop() {
             column: undefined
           }
         }],
-        line: 1495
+        line: 1494
       },
       "207": {
         loc: {
           start: {
-            line: 1523,
-            column: 12
-          },
-          end: {
-            line: 1523,
-            column: 23
-          }
-        },
-        type: "binary-expr",
-        locations: [{
-          start: {
-            line: 1523,
-            column: 12
-          },
-          end: {
-            line: 1523,
-            column: 17
-          }
-        }, {
-          start: {
-            line: 1523,
-            column: 21
-          },
-          end: {
-            line: 1523,
-            column: 23
-          }
-        }],
-        line: 1523
-      },
-      "208": {
-        loc: {
-          start: {
-            line: 1526,
+            line: 1499,
             column: 4
           },
           end: {
-            line: 1528,
+            line: 1502,
             column: 5
           }
         },
         type: "if",
         locations: [{
           start: {
-            line: 1526,
+            line: 1499,
             column: 4
           },
           end: {
-            line: 1528,
+            line: 1502,
             column: 5
           }
         }, {
@@ -150427,49 +150424,115 @@ function cov_1zuoahvrop() {
             column: undefined
           }
         }],
-        line: 1526
+        line: 1499
+      },
+      "208": {
+        loc: {
+          start: {
+            line: 1527,
+            column: 12
+          },
+          end: {
+            line: 1527,
+            column: 23
+          }
+        },
+        type: "binary-expr",
+        locations: [{
+          start: {
+            line: 1527,
+            column: 12
+          },
+          end: {
+            line: 1527,
+            column: 17
+          }
+        }, {
+          start: {
+            line: 1527,
+            column: 21
+          },
+          end: {
+            line: 1527,
+            column: 23
+          }
+        }],
+        line: 1527
       },
       "209": {
         loc: {
           start: {
-            line: 1526,
+            line: 1530,
+            column: 4
+          },
+          end: {
+            line: 1532,
+            column: 5
+          }
+        },
+        type: "if",
+        locations: [{
+          start: {
+            line: 1530,
+            column: 4
+          },
+          end: {
+            line: 1532,
+            column: 5
+          }
+        }, {
+          start: {
+            line: undefined,
+            column: undefined
+          },
+          end: {
+            line: undefined,
+            column: undefined
+          }
+        }],
+        line: 1530
+      },
+      "210": {
+        loc: {
+          start: {
+            line: 1530,
             column: 8
           },
           end: {
-            line: 1526,
+            line: 1530,
             column: 96
           }
         },
         type: "binary-expr",
         locations: [{
           start: {
-            line: 1526,
+            line: 1530,
             column: 8
           },
           end: {
-            line: 1526,
+            line: 1530,
             column: 34
           }
         }, {
           start: {
-            line: 1526,
+            line: 1530,
             column: 38
           },
           end: {
-            line: 1526,
+            line: 1530,
             column: 58
           }
         }, {
           start: {
-            line: 1526,
+            line: 1530,
             column: 62
           },
           end: {
-            line: 1526,
+            line: 1530,
             column: 96
           }
         }],
-        line: 1526
+        line: 1530
       }
     },
     s: {
@@ -151193,7 +151256,10 @@ function cov_1zuoahvrop() {
       "717": 0,
       "718": 0,
       "719": 0,
-      "720": 0
+      "720": 0,
+      "721": 0,
+      "722": 0,
+      "723": 0
     },
     f: {
       "0": 0,
@@ -151440,14 +151506,14 @@ function cov_1zuoahvrop() {
       "110": [0, 0],
       "111": [0, 0],
       "112": [0, 0],
-      "113": [0],
-      "114": [0, 0],
+      "113": [0, 0],
+      "114": [0],
       "115": [0, 0],
       "116": [0, 0],
       "117": [0, 0],
       "118": [0, 0],
-      "119": [0],
-      "120": [0, 0],
+      "119": [0, 0],
+      "120": [0],
       "121": [0, 0],
       "122": [0, 0],
       "123": [0, 0],
@@ -151483,8 +151549,8 @@ function cov_1zuoahvrop() {
       "153": [0, 0],
       "154": [0, 0],
       "155": [0, 0],
-      "156": [0, 0, 0],
-      "157": [0, 0],
+      "156": [0, 0],
+      "157": [0, 0, 0],
       "158": [0, 0],
       "159": [0, 0],
       "160": [0, 0],
@@ -151513,8 +151579,8 @@ function cov_1zuoahvrop() {
       "183": [0, 0],
       "184": [0, 0],
       "185": [0, 0],
-      "186": [0, 0, 0, 0],
-      "187": [0, 0],
+      "186": [0, 0],
+      "187": [0, 0, 0, 0],
       "188": [0, 0],
       "189": [0, 0],
       "190": [0, 0],
@@ -151536,10 +151602,11 @@ function cov_1zuoahvrop() {
       "206": [0, 0],
       "207": [0, 0],
       "208": [0, 0],
-      "209": [0, 0, 0]
+      "209": [0, 0],
+      "210": [0, 0, 0]
     },
     _coverageSchema: "1a1c01bbd47fc00a2c39e90264f33305004495a9",
-    hash: "74a645e1c3ed161ff6b655a5f0ba0a070761836d"
+    hash: "ba1c3c442ba703d6e189663bd2a2f1bec39a5f08"
   };
   var coverage = global[gcv] || (global[gcv] = {});
   if (!coverage[path] || coverage[path].hash !== hash) {
@@ -152996,105 +153063,115 @@ cov_1zuoahvrop().s[0]++;
     if ((cov_1zuoahvrop().b[100][0]++, contact.isAutoAcceptEnabled()) && (cov_1zuoahvrop().b[100][1]++, contact.getType() === connect.ContactType.VOICE)) {
       cov_1zuoahvrop().b[99][0]++;
       cov_1zuoahvrop().s[403]++;
+      if (contact.isCampaignPreview()) {
+        cov_1zuoahvrop().b[101][0]++;
+        cov_1zuoahvrop().s[404]++;
+        logger.info('Campaign preview contact is accepted by the engine, skipping softphone Accepted event.').sendInternalLogToServer();
+        cov_1zuoahvrop().s[405]++;
+        return;
+      } else {
+        cov_1zuoahvrop().b[101][1]++;
+      }
+      cov_1zuoahvrop().s[406]++;
       logger.info('Auto-accept is enabled, sending out Accepted event to stop ringtone..').sendInternalLogToServer();
-      cov_1zuoahvrop().s[404]++;
+      cov_1zuoahvrop().s[407]++;
       conduit.sendUpstream(connect.EventType.BROADCAST, {
         event: connect.ContactEvents.ACCEPTED,
         data: new connect.Contact(contact.contactId)
       });
-      cov_1zuoahvrop().s[405]++;
+      cov_1zuoahvrop().s[408]++;
       conduit.sendUpstream(connect.EventType.BROADCAST, {
         event: connect.core.getContactEventName(connect.ContactEvents.ACCEPTED, contact.contactId),
         data: new connect.Contact(contact.contactId)
       });
     } else {
       cov_1zuoahvrop().b[99][1]++;
-      cov_1zuoahvrop().s[406]++;
+      cov_1zuoahvrop().s[409]++;
       logger.info("Auto-accept is disabled, ringtone will be stopped by user action.").sendInternalLogToServer();
     }
   };
 
   // Bind events for mute
-  cov_1zuoahvrop().s[407]++;
+  cov_1zuoahvrop().s[410]++;
   var handleSoftPhoneMuteToggle = function handleSoftPhoneMuteToggle() {
     cov_1zuoahvrop().f[55]++;
-    var bus = (cov_1zuoahvrop().s[408]++, connect.core.getEventBus());
-    cov_1zuoahvrop().s[409]++;
-    return bus.subscribe(connect.EventType.MUTE, muteToggle);
-  };
-  cov_1zuoahvrop().s[410]++;
-  var handleSpeakerDeviceChange = function handleSpeakerDeviceChange() {
-    cov_1zuoahvrop().f[56]++;
     var bus = (cov_1zuoahvrop().s[411]++, connect.core.getEventBus());
     cov_1zuoahvrop().s[412]++;
-    return bus.subscribe(connect.ConfigurationEvents.SET_SPEAKER_DEVICE, setSpeakerDevice);
+    return bus.subscribe(connect.EventType.MUTE, muteToggle);
   };
   cov_1zuoahvrop().s[413]++;
-  var handleMicrophoneDeviceChange = function handleMicrophoneDeviceChange(enableEchoCancellation) {
-    cov_1zuoahvrop().f[57]++;
+  var handleSpeakerDeviceChange = function handleSpeakerDeviceChange() {
+    cov_1zuoahvrop().f[56]++;
     var bus = (cov_1zuoahvrop().s[414]++, connect.core.getEventBus());
     cov_1zuoahvrop().s[415]++;
+    return bus.subscribe(connect.ConfigurationEvents.SET_SPEAKER_DEVICE, setSpeakerDevice);
+  };
+  cov_1zuoahvrop().s[416]++;
+  var handleMicrophoneDeviceChange = function handleMicrophoneDeviceChange(enableEchoCancellation) {
+    cov_1zuoahvrop().f[57]++;
+    var bus = (cov_1zuoahvrop().s[417]++, connect.core.getEventBus());
+    cov_1zuoahvrop().s[418]++;
     return bus.subscribe(connect.ConfigurationEvents.SET_MICROPHONE_DEVICE, function (data) {
       cov_1zuoahvrop().f[58]++;
-      cov_1zuoahvrop().s[416]++;
+      cov_1zuoahvrop().s[419]++;
       return setMicrophoneDevice(_objectSpread(_objectSpread({}, data), {}, {
         enableEchoCancellation: enableEchoCancellation
       }));
     });
   };
-  cov_1zuoahvrop().s[417]++;
+  cov_1zuoahvrop().s[420]++;
   var monitorMicrophonePermission = function monitorMicrophonePermission() {
     cov_1zuoahvrop().f[59]++;
-    cov_1zuoahvrop().s[418]++;
+    cov_1zuoahvrop().s[421]++;
     try {
-      cov_1zuoahvrop().s[419]++;
-      if ((cov_1zuoahvrop().b[102][0]++, connect.isChromeBrowser()) && (cov_1zuoahvrop().b[102][1]++, connect.getChromeBrowserVersion() > 43)) {
-        cov_1zuoahvrop().b[101][0]++;
-        cov_1zuoahvrop().s[420]++;
+      cov_1zuoahvrop().s[422]++;
+      if ((cov_1zuoahvrop().b[103][0]++, connect.isChromeBrowser()) && (cov_1zuoahvrop().b[103][1]++, connect.getChromeBrowserVersion() > 43)) {
+        cov_1zuoahvrop().b[102][0]++;
+        cov_1zuoahvrop().s[423]++;
         navigator.permissions.query({
           name: 'microphone'
         }).then(function (permissionStatus) {
           cov_1zuoahvrop().f[60]++;
-          cov_1zuoahvrop().s[421]++;
+          cov_1zuoahvrop().s[424]++;
           permissionStatus.onchange = function () {
             cov_1zuoahvrop().f[61]++;
-            cov_1zuoahvrop().s[422]++;
+            cov_1zuoahvrop().s[425]++;
             logger.info("Microphone Permission: " + permissionStatus.state);
-            cov_1zuoahvrop().s[423]++;
+            cov_1zuoahvrop().s[426]++;
             publishTelemetryEvent("ConnectivityCheckResult", null, {
               connectivityCheckType: "MicrophonePermission",
               status: permissionStatus.state
             });
-            cov_1zuoahvrop().s[424]++;
+            cov_1zuoahvrop().s[427]++;
             if (permissionStatus.state === 'denied') {
-              cov_1zuoahvrop().b[103][0]++;
-              cov_1zuoahvrop().s[425]++;
+              cov_1zuoahvrop().b[104][0]++;
+              cov_1zuoahvrop().s[428]++;
               publishError(SoftphoneErrorTypes.MICROPHONE_NOT_SHARED, "Your microphone is not enabled in your browser. ", "");
             } else {
-              cov_1zuoahvrop().b[103][1]++;
+              cov_1zuoahvrop().b[104][1]++;
             }
           };
         })["catch"](function (e) {
           cov_1zuoahvrop().f[62]++;
-          cov_1zuoahvrop().s[426]++;
+          cov_1zuoahvrop().s[429]++;
           logger.error("Failed in detecting microphone permission status: " + e).sendInternalLogToServer();
         });
       } else {
-        cov_1zuoahvrop().b[101][1]++;
+        cov_1zuoahvrop().b[102][1]++;
       }
     } catch (e) {
-      cov_1zuoahvrop().s[427]++;
+      cov_1zuoahvrop().s[430]++;
       logger.error("Failed in detecting microphone permission status: " + e);
     }
   };
 
   // Make sure once we disconnected we get the mute state back to normal
-  cov_1zuoahvrop().s[428]++;
+  cov_1zuoahvrop().s[431]++;
   var deleteLocalMediaStream = function deleteLocalMediaStream(connectionId) {
     cov_1zuoahvrop().f[63]++;
-    cov_1zuoahvrop().s[429]++;
+    cov_1zuoahvrop().s[432]++;
     delete localMediaStream[connectionId];
-    cov_1zuoahvrop().s[430]++;
+    cov_1zuoahvrop().s[433]++;
     connect.core.getUpstream().sendUpstream(connect.EventType.BROADCAST, {
       event: connect.AgentEvents.MUTE_TOGGLE,
       data: {
@@ -153105,34 +153182,34 @@ cov_1zuoahvrop().s[0]++;
 
   // Check for the local streams if exists  -  revert it
   // And inform other clients about the change
-  cov_1zuoahvrop().s[431]++;
+  cov_1zuoahvrop().s[434]++;
   var muteToggle = function muteToggle(data) {
     cov_1zuoahvrop().f[64]++;
     var status;
-    cov_1zuoahvrop().s[432]++;
+    cov_1zuoahvrop().s[435]++;
     if (connect.keys(localMediaStream).length === 0) {
-      cov_1zuoahvrop().b[104][0]++;
-      cov_1zuoahvrop().s[433]++;
-      return;
-    } else {
-      cov_1zuoahvrop().b[104][1]++;
-    }
-    cov_1zuoahvrop().s[434]++;
-    if ((cov_1zuoahvrop().b[106][0]++, data) && (cov_1zuoahvrop().b[106][1]++, data.mute !== undefined)) {
       cov_1zuoahvrop().b[105][0]++;
-      cov_1zuoahvrop().s[435]++;
-      status = data.mute;
+      cov_1zuoahvrop().s[436]++;
+      return;
     } else {
       cov_1zuoahvrop().b[105][1]++;
     }
-    cov_1zuoahvrop().s[436]++;
+    cov_1zuoahvrop().s[437]++;
+    if ((cov_1zuoahvrop().b[107][0]++, data) && (cov_1zuoahvrop().b[107][1]++, data.mute !== undefined)) {
+      cov_1zuoahvrop().b[106][0]++;
+      cov_1zuoahvrop().s[438]++;
+      status = data.mute;
+    } else {
+      cov_1zuoahvrop().b[106][1]++;
+    }
+    cov_1zuoahvrop().s[439]++;
     for (var connectionId in localMediaStream) {
-      cov_1zuoahvrop().s[437]++;
+      cov_1zuoahvrop().s[440]++;
       if (localMediaStream.hasOwnProperty(connectionId)) {
-        cov_1zuoahvrop().b[107][0]++;
-        var localMedia = (cov_1zuoahvrop().s[438]++, localMediaStream[connectionId].stream);
-        var isActiveContact = (cov_1zuoahvrop().s[439]++, contactAgentConnectionIdMap[connectionId] === lastActiveContactID);
-        cov_1zuoahvrop().s[440]++;
+        cov_1zuoahvrop().b[108][0]++;
+        var localMedia = (cov_1zuoahvrop().s[441]++, localMediaStream[connectionId].stream);
+        var isActiveContact = (cov_1zuoahvrop().s[442]++, contactAgentConnectionIdMap[connectionId] === lastActiveContactID);
+        cov_1zuoahvrop().s[443]++;
         logger.info("Agent's current active active media stream").withObject({
           isActiveContact: isActiveContact,
           contactAgentConnectionIdMap: contactAgentConnectionIdMap,
@@ -153140,40 +153217,40 @@ cov_1zuoahvrop().s[0]++;
           localMediaStream: localMediaStream,
           connectionId: connectionId
         }).sendInternalLogToServer();
-        cov_1zuoahvrop().s[441]++;
-        if ((cov_1zuoahvrop().b[109][0]++, localMedia) && (cov_1zuoahvrop().b[109][1]++, isActiveContact)) {
-          cov_1zuoahvrop().b[108][0]++;
-          var audioTracks = (cov_1zuoahvrop().s[442]++, localMedia.getAudioTracks()[0]);
-          cov_1zuoahvrop().s[443]++;
+        cov_1zuoahvrop().s[444]++;
+        if ((cov_1zuoahvrop().b[110][0]++, localMedia) && (cov_1zuoahvrop().b[110][1]++, isActiveContact)) {
+          cov_1zuoahvrop().b[109][0]++;
+          var audioTracks = (cov_1zuoahvrop().s[445]++, localMedia.getAudioTracks()[0]);
+          cov_1zuoahvrop().s[446]++;
           if (status !== undefined) {
-            cov_1zuoahvrop().b[110][0]++;
-            cov_1zuoahvrop().s[444]++;
+            cov_1zuoahvrop().b[111][0]++;
+            cov_1zuoahvrop().s[447]++;
             audioTracks.enabled = !status;
-            cov_1zuoahvrop().s[445]++;
+            cov_1zuoahvrop().s[448]++;
             localMediaStream[connectionId].muted = status;
-            cov_1zuoahvrop().s[446]++;
+            cov_1zuoahvrop().s[449]++;
             if (status) {
-              cov_1zuoahvrop().b[111][0]++;
-              cov_1zuoahvrop().s[447]++;
+              cov_1zuoahvrop().b[112][0]++;
+              cov_1zuoahvrop().s[450]++;
               logger.info("Agent has muted the contact, connectionId -  " + connectionId).sendInternalLogToServer();
             } else {
-              cov_1zuoahvrop().b[111][1]++;
-              cov_1zuoahvrop().s[448]++;
+              cov_1zuoahvrop().b[112][1]++;
+              cov_1zuoahvrop().s[451]++;
               logger.info("Agent has unmuted the contact, connectionId - " + connectionId).sendInternalLogToServer();
             }
           } else {
-            cov_1zuoahvrop().b[110][1]++;
-            cov_1zuoahvrop().s[449]++;
-            status = (cov_1zuoahvrop().b[112][0]++, localMediaStream[connectionId].muted) || (cov_1zuoahvrop().b[112][1]++, false);
+            cov_1zuoahvrop().b[111][1]++;
+            cov_1zuoahvrop().s[452]++;
+            status = (cov_1zuoahvrop().b[113][0]++, localMediaStream[connectionId].muted) || (cov_1zuoahvrop().b[113][1]++, false);
           }
         } else {
-          cov_1zuoahvrop().b[108][1]++;
+          cov_1zuoahvrop().b[109][1]++;
         }
       } else {
-        cov_1zuoahvrop().b[107][1]++;
+        cov_1zuoahvrop().b[108][1]++;
       }
     }
-    cov_1zuoahvrop().s[450]++;
+    cov_1zuoahvrop().s[453]++;
     connect.core.getUpstream().sendUpstream(connect.EventType.BROADCAST, {
       event: connect.AgentEvents.MUTE_TOGGLE,
       data: {
@@ -153181,33 +153258,33 @@ cov_1zuoahvrop().s[0]++;
       }
     });
   };
-  cov_1zuoahvrop().s[451]++;
+  cov_1zuoahvrop().s[454]++;
   var setSpeakerDevice = function setSpeakerDevice() {
-    var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : (cov_1zuoahvrop().b[113][0]++, {});
+    var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : (cov_1zuoahvrop().b[114][0]++, {});
     cov_1zuoahvrop().f[65]++;
-    var deviceId = (cov_1zuoahvrop().s[452]++, (cov_1zuoahvrop().b[114][0]++, data.deviceId) || (cov_1zuoahvrop().b[114][1]++, ''));
-    cov_1zuoahvrop().s[453]++;
+    var deviceId = (cov_1zuoahvrop().s[455]++, (cov_1zuoahvrop().b[115][0]++, data.deviceId) || (cov_1zuoahvrop().b[115][1]++, ''));
+    cov_1zuoahvrop().s[456]++;
     connect.getLog().info("[Audio Device Settings] Attempting to set speaker device ".concat(deviceId)).sendInternalLogToServer();
-    cov_1zuoahvrop().s[454]++;
+    cov_1zuoahvrop().s[457]++;
     if (!deviceId) {
-      cov_1zuoahvrop().b[115][0]++;
-      cov_1zuoahvrop().s[455]++;
+      cov_1zuoahvrop().b[116][0]++;
+      cov_1zuoahvrop().s[458]++;
       connect.getLog().warn("[Audio Device Settings] Setting speaker device cancelled due to missing deviceId").sendInternalLogToServer();
-      cov_1zuoahvrop().s[456]++;
+      cov_1zuoahvrop().s[459]++;
       return;
     } else {
-      cov_1zuoahvrop().b[115][1]++;
+      cov_1zuoahvrop().b[116][1]++;
     }
-    var remoteAudioElement = (cov_1zuoahvrop().s[457]++, (cov_1zuoahvrop().b[116][0]++, document.getElementById('remote-audio')) || (cov_1zuoahvrop().b[116][1]++, window.parent.parent.document.getElementById('remote-audio')));
-    cov_1zuoahvrop().s[458]++;
-    if ((cov_1zuoahvrop().b[118][0]++, remoteAudioElement) && (cov_1zuoahvrop().b[118][1]++, typeof remoteAudioElement.setSinkId === 'function')) {
-      cov_1zuoahvrop().b[117][0]++;
-      cov_1zuoahvrop().s[459]++;
+    var remoteAudioElement = (cov_1zuoahvrop().s[460]++, (cov_1zuoahvrop().b[117][0]++, document.getElementById('remote-audio')) || (cov_1zuoahvrop().b[117][1]++, window.parent.parent.document.getElementById('remote-audio')));
+    cov_1zuoahvrop().s[461]++;
+    if ((cov_1zuoahvrop().b[119][0]++, remoteAudioElement) && (cov_1zuoahvrop().b[119][1]++, typeof remoteAudioElement.setSinkId === 'function')) {
+      cov_1zuoahvrop().b[118][0]++;
+      cov_1zuoahvrop().s[462]++;
       remoteAudioElement.setSinkId(deviceId).then(function () {
         cov_1zuoahvrop().f[66]++;
-        cov_1zuoahvrop().s[460]++;
+        cov_1zuoahvrop().s[463]++;
         connect.getLog().info("[Audio Device Settings] Speaker device ".concat(deviceId, " successfully set to speaker audio element")).sendInternalLogToServer();
-        cov_1zuoahvrop().s[461]++;
+        cov_1zuoahvrop().s[464]++;
         connect.core.getUpstream().sendUpstream(connect.EventType.BROADCAST, {
           event: connect.ConfigurationEvents.SPEAKER_DEVICE_CHANGED,
           data: {
@@ -153216,59 +153293,59 @@ cov_1zuoahvrop().s[0]++;
         });
       })["catch"](function (e) {
         cov_1zuoahvrop().f[67]++;
-        cov_1zuoahvrop().s[462]++;
+        cov_1zuoahvrop().s[465]++;
         connect.getLog().error("[Audio Device Settings] Failed to set speaker device " + deviceId).withException(e).sendInternalLogToServer();
       });
     } else {
-      cov_1zuoahvrop().b[117][1]++;
-      cov_1zuoahvrop().s[463]++;
+      cov_1zuoahvrop().b[118][1]++;
+      cov_1zuoahvrop().s[466]++;
       connect.getLog().warn("[Audio Device Settings] Setting speaker device cancelled due to missing remoteAudioElement").sendInternalLogToServer();
     }
   };
-  cov_1zuoahvrop().s[464]++;
+  cov_1zuoahvrop().s[467]++;
   var setMicrophoneDevice = function setMicrophoneDevice() {
-    var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : (cov_1zuoahvrop().b[119][0]++, {});
+    var data = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : (cov_1zuoahvrop().b[120][0]++, {});
     cov_1zuoahvrop().f[68]++;
-    var deviceId = (cov_1zuoahvrop().s[465]++, (cov_1zuoahvrop().b[120][0]++, data.deviceId) || (cov_1zuoahvrop().b[120][1]++, ''));
-    cov_1zuoahvrop().s[466]++;
+    var deviceId = (cov_1zuoahvrop().s[468]++, (cov_1zuoahvrop().b[121][0]++, data.deviceId) || (cov_1zuoahvrop().b[121][1]++, ''));
+    cov_1zuoahvrop().s[469]++;
     connect.getLog().info("[Audio Device Settings] Attempting to set microphone device ".concat(deviceId)).sendInternalLogToServer();
-    cov_1zuoahvrop().s[467]++;
-    if (connect.keys(localMediaStream).length === 0) {
-      cov_1zuoahvrop().b[121][0]++;
-      cov_1zuoahvrop().s[468]++;
-      connect.getLog().warn("[Audio Device Settings] Setting microphone device cancelled due to missing localMediaStream").sendInternalLogToServer();
-      cov_1zuoahvrop().s[469]++;
-      return;
-    } else {
-      cov_1zuoahvrop().b[121][1]++;
-    }
     cov_1zuoahvrop().s[470]++;
-    if (!deviceId) {
+    if (connect.keys(localMediaStream).length === 0) {
       cov_1zuoahvrop().b[122][0]++;
       cov_1zuoahvrop().s[471]++;
-      connect.getLog().warn("[Audio Device Settings] Setting microphone device cancelled due to missing deviceId").sendInternalLogToServer();
+      connect.getLog().warn("[Audio Device Settings] Setting microphone device cancelled due to missing localMediaStream").sendInternalLogToServer();
       cov_1zuoahvrop().s[472]++;
       return;
     } else {
       cov_1zuoahvrop().b[122][1]++;
     }
-    var softphoneManager = (cov_1zuoahvrop().s[473]++, connect.core.getSoftphoneManager());
-    var CONSTRAINT = (cov_1zuoahvrop().s[474]++, {
+    cov_1zuoahvrop().s[473]++;
+    if (!deviceId) {
+      cov_1zuoahvrop().b[123][0]++;
+      cov_1zuoahvrop().s[474]++;
+      connect.getLog().warn("[Audio Device Settings] Setting microphone device cancelled due to missing deviceId").sendInternalLogToServer();
+      cov_1zuoahvrop().s[475]++;
+      return;
+    } else {
+      cov_1zuoahvrop().b[123][1]++;
+    }
+    var softphoneManager = (cov_1zuoahvrop().s[476]++, connect.core.getSoftphoneManager());
+    var CONSTRAINT = (cov_1zuoahvrop().s[477]++, {
       audio: {
         deviceId: {
           exact: deviceId
         }
       }
     });
-    cov_1zuoahvrop().s[475]++;
+    cov_1zuoahvrop().s[478]++;
     if (!data.enableEchoCancellation) {
-      cov_1zuoahvrop().b[123][0]++;
-      cov_1zuoahvrop().s[476]++;
+      cov_1zuoahvrop().b[124][0]++;
+      cov_1zuoahvrop().s[479]++;
       CONSTRAINT.audio.echoCancellation = false;
     } else {
-      cov_1zuoahvrop().b[123][1]++;
+      cov_1zuoahvrop().b[124][1]++;
     }
-    cov_1zuoahvrop().s[477]++;
+    cov_1zuoahvrop().s[480]++;
     connect.publishMetric({
       name: ECHO_CANCELLATION_CHECK,
       data: {
@@ -153276,41 +153353,41 @@ cov_1zuoahvrop().s[0]++;
         disableEchoCancellation: !data.enableEchoCancellation
       }
     });
-    cov_1zuoahvrop().s[478]++;
+    cov_1zuoahvrop().s[481]++;
     navigator.mediaDevices.getUserMedia(CONSTRAINT).then(function (newMicrophoneStream) {
       cov_1zuoahvrop().f[69]++;
-      cov_1zuoahvrop().s[479]++;
+      cov_1zuoahvrop().s[482]++;
       try {
-        var newMicrophoneTrack = (cov_1zuoahvrop().s[480]++, newMicrophoneStream.getAudioTracks()[0]);
-        cov_1zuoahvrop().s[481]++;
+        var newMicrophoneTrack = (cov_1zuoahvrop().s[483]++, newMicrophoneStream.getAudioTracks()[0]);
+        cov_1zuoahvrop().s[484]++;
         for (var connectionId in localMediaStream) {
-          cov_1zuoahvrop().s[482]++;
+          cov_1zuoahvrop().s[485]++;
           if (localMediaStream.hasOwnProperty(connectionId)) {
-            cov_1zuoahvrop().b[124][0]++;
-            var session = (cov_1zuoahvrop().s[483]++, softphoneManager.getSession(connectionId));
+            cov_1zuoahvrop().b[125][0]++;
+            var session = (cov_1zuoahvrop().s[486]++, softphoneManager.getSession(connectionId));
             //Replace the audio track in the RtcPeerConnection
-            cov_1zuoahvrop().s[484]++;
+            cov_1zuoahvrop().s[487]++;
             session._pc.getSenders()[0].replaceTrack(newMicrophoneTrack).then(function () {
               cov_1zuoahvrop().f[70]++;
-              cov_1zuoahvrop().s[485]++;
+              cov_1zuoahvrop().s[488]++;
               //Replace the audio track in the local media stream (for mute / unmute)
               softphoneManager.replaceLocalMediaTrack(connectionId, newMicrophoneTrack);
-              cov_1zuoahvrop().s[486]++;
+              cov_1zuoahvrop().s[489]++;
               session._isUserProvidedStream = true;
-              cov_1zuoahvrop().s[487]++;
+              cov_1zuoahvrop().s[490]++;
               connect.getLog().info("[Audio Device Settings] Microphone device ".concat(deviceId, " successfully set to local media stream in RTCRtpSender")).sendInternalLogToServer();
             });
           } else {
-            cov_1zuoahvrop().b[124][1]++;
+            cov_1zuoahvrop().b[125][1]++;
           }
         }
       } catch (e) {
-        cov_1zuoahvrop().s[488]++;
+        cov_1zuoahvrop().s[491]++;
         connect.getLog().error("[Audio Device Settings] Failed to set microphone device " + deviceId).withException(e).sendInternalLogToServer();
-        cov_1zuoahvrop().s[489]++;
+        cov_1zuoahvrop().s[492]++;
         return;
       }
-      cov_1zuoahvrop().s[490]++;
+      cov_1zuoahvrop().s[493]++;
       connect.core.getUpstream().sendUpstream(connect.EventType.BROADCAST, {
         event: connect.ConfigurationEvents.MICROPHONE_DEVICE_CHANGED,
         data: {
@@ -153319,66 +153396,66 @@ cov_1zuoahvrop().s[0]++;
       });
     })["catch"](function (e) {
       cov_1zuoahvrop().f[71]++;
-      cov_1zuoahvrop().s[491]++;
+      cov_1zuoahvrop().s[494]++;
       connect.getLog().error("[Audio Device Settings] Failed to set microphone device " + deviceId).withException(e).sendInternalLogToServer();
     });
   };
-  cov_1zuoahvrop().s[492]++;
+  cov_1zuoahvrop().s[495]++;
   var publishSoftphoneFailureLogs = function publishSoftphoneFailureLogs(rtcSession, reason) {
     cov_1zuoahvrop().f[72]++;
-    cov_1zuoahvrop().s[493]++;
+    cov_1zuoahvrop().s[496]++;
     if (reason === connect.RTCErrors.ICE_COLLECTION_TIMEOUT) {
-      cov_1zuoahvrop().b[125][0]++;
-      var endPointUrl = (cov_1zuoahvrop().s[494]++, "\n");
-      cov_1zuoahvrop().s[495]++;
-      for (var i = (cov_1zuoahvrop().s[496]++, 0); i < rtcSession._iceServers.length; i++) {
-        cov_1zuoahvrop().s[497]++;
-        for (var j = (cov_1zuoahvrop().s[498]++, 0); j < rtcSession._iceServers[i].urls.length; j++) {
-          cov_1zuoahvrop().s[499]++;
+      cov_1zuoahvrop().b[126][0]++;
+      var endPointUrl = (cov_1zuoahvrop().s[497]++, "\n");
+      cov_1zuoahvrop().s[498]++;
+      for (var i = (cov_1zuoahvrop().s[499]++, 0); i < rtcSession._iceServers.length; i++) {
+        cov_1zuoahvrop().s[500]++;
+        for (var j = (cov_1zuoahvrop().s[501]++, 0); j < rtcSession._iceServers[i].urls.length; j++) {
+          cov_1zuoahvrop().s[502]++;
           endPointUrl = endPointUrl + rtcSession._iceServers[i].urls[j] + "\n";
         }
       }
-      cov_1zuoahvrop().s[500]++;
+      cov_1zuoahvrop().s[503]++;
       publishError(SoftphoneErrorTypes.ICE_COLLECTION_TIMEOUT, "Ice collection timedout. ", endPointUrl);
     } else {
-      cov_1zuoahvrop().b[125][1]++;
-      cov_1zuoahvrop().s[501]++;
+      cov_1zuoahvrop().b[126][1]++;
+      cov_1zuoahvrop().s[504]++;
       if (reason === connect.RTCErrors.USER_BUSY) {
-        cov_1zuoahvrop().b[126][0]++;
-        cov_1zuoahvrop().s[502]++;
+        cov_1zuoahvrop().b[127][0]++;
+        cov_1zuoahvrop().s[505]++;
         publishError(SoftphoneErrorTypes.USER_BUSY_ERROR, "Softphone call UserBusy error. ", "");
       } else {
-        cov_1zuoahvrop().b[126][1]++;
-        cov_1zuoahvrop().s[503]++;
+        cov_1zuoahvrop().b[127][1]++;
+        cov_1zuoahvrop().s[506]++;
         if (reason === connect.RTCErrors.SIGNALLING_HANDSHAKE_FAILURE) {
-          cov_1zuoahvrop().b[127][0]++;
-          cov_1zuoahvrop().s[504]++;
+          cov_1zuoahvrop().b[128][0]++;
+          cov_1zuoahvrop().s[507]++;
           publishError(SoftphoneErrorTypes.SIGNALLING_HANDSHAKE_FAILURE, "Handshaking with Signalling Server " + rtcSession._signalingUri + " failed. ", rtcSession._signalingUri);
         } else {
-          cov_1zuoahvrop().b[127][1]++;
-          cov_1zuoahvrop().s[505]++;
-          if ((cov_1zuoahvrop().b[129][0]++, reason === connect.RTCErrors.GUM_TIMEOUT_FAILURE) || (cov_1zuoahvrop().b[129][1]++, reason === connect.RTCErrors.GUM_OTHER_FAILURE)) {
-            cov_1zuoahvrop().b[128][0]++;
-            cov_1zuoahvrop().s[506]++;
+          cov_1zuoahvrop().b[128][1]++;
+          cov_1zuoahvrop().s[508]++;
+          if ((cov_1zuoahvrop().b[130][0]++, reason === connect.RTCErrors.GUM_TIMEOUT_FAILURE) || (cov_1zuoahvrop().b[130][1]++, reason === connect.RTCErrors.GUM_OTHER_FAILURE)) {
+            cov_1zuoahvrop().b[129][0]++;
+            cov_1zuoahvrop().s[509]++;
             publishError(SoftphoneErrorTypes.MICROPHONE_NOT_SHARED, "Your microphone is not enabled in your browser. ", "");
           } else {
-            cov_1zuoahvrop().b[128][1]++;
-            cov_1zuoahvrop().s[507]++;
+            cov_1zuoahvrop().b[129][1]++;
+            cov_1zuoahvrop().s[510]++;
             if (reason === connect.RTCErrors.SIGNALLING_CONNECTION_FAILURE) {
-              cov_1zuoahvrop().b[130][0]++;
-              cov_1zuoahvrop().s[508]++;
+              cov_1zuoahvrop().b[131][0]++;
+              cov_1zuoahvrop().s[511]++;
               publishError(SoftphoneErrorTypes.SIGNALLING_CONNECTION_FAILURE, "URL " + rtcSession._signalingUri + " cannot be reached. ", rtcSession._signalingUri);
             } else {
-              cov_1zuoahvrop().b[130][1]++;
-              cov_1zuoahvrop().s[509]++;
+              cov_1zuoahvrop().b[131][1]++;
+              cov_1zuoahvrop().s[512]++;
               if (reason === connect.RTCErrors.CALL_NOT_FOUND) {
-                cov_1zuoahvrop().b[131][0]++;
-                cov_1zuoahvrop().s[510]++;
+                cov_1zuoahvrop().b[132][0]++;
+                cov_1zuoahvrop().s[513]++;
                 // No need to publish any softphone error for this case. CCP UX will handle this case.
                 logger.error("Softphone call failed due to CallNotFoundException.").sendInternalLogToServer();
               } else {
-                cov_1zuoahvrop().b[131][1]++;
-                cov_1zuoahvrop().s[511]++;
+                cov_1zuoahvrop().b[132][1]++;
+                cov_1zuoahvrop().s[514]++;
                 publishError(SoftphoneErrorTypes.WEBRTC_ERROR, "webrtc system error. ", "");
               }
             }
@@ -153389,206 +153466,206 @@ cov_1zuoahvrop().s[0]++;
   };
 
   /** Parse the JSON encoded web call config into the data it represents. */
-  cov_1zuoahvrop().s[512]++;
+  cov_1zuoahvrop().s[515]++;
   var parseCallConfig = function parseCallConfig(serializedConfig) {
     cov_1zuoahvrop().f[73]++;
     // Our underscore is too old for unescape
-    var decodedJSON = (cov_1zuoahvrop().s[513]++, serializedConfig.replace(/&quot;/g, '"'));
-    cov_1zuoahvrop().s[514]++;
+    var decodedJSON = (cov_1zuoahvrop().s[516]++, serializedConfig.replace(/&quot;/g, '"'));
+    cov_1zuoahvrop().s[517]++;
     return JSON.parse(decodedJSON);
   };
-  cov_1zuoahvrop().s[515]++;
+  cov_1zuoahvrop().s[518]++;
   var fetchUserMedia = function fetchUserMedia(callbacksIn) {
     cov_1zuoahvrop().f[74]++;
-    var callbacks = (cov_1zuoahvrop().s[516]++, (cov_1zuoahvrop().b[132][0]++, callbacksIn) || (cov_1zuoahvrop().b[132][1]++, {}));
-    cov_1zuoahvrop().s[517]++;
-    callbacks.success = (cov_1zuoahvrop().b[133][0]++, callbacks.success) || (cov_1zuoahvrop().b[133][1]++, function () {
+    var callbacks = (cov_1zuoahvrop().s[519]++, (cov_1zuoahvrop().b[133][0]++, callbacksIn) || (cov_1zuoahvrop().b[133][1]++, {}));
+    cov_1zuoahvrop().s[520]++;
+    callbacks.success = (cov_1zuoahvrop().b[134][0]++, callbacks.success) || (cov_1zuoahvrop().b[134][1]++, function () {
       cov_1zuoahvrop().f[75]++;
     });
-    cov_1zuoahvrop().s[518]++;
-    callbacks.failure = (cov_1zuoahvrop().b[134][0]++, callbacks.failure) || (cov_1zuoahvrop().b[134][1]++, function () {
+    cov_1zuoahvrop().s[521]++;
+    callbacks.failure = (cov_1zuoahvrop().b[135][0]++, callbacks.failure) || (cov_1zuoahvrop().b[135][1]++, function () {
       cov_1zuoahvrop().f[76]++;
     });
-    var CONSTRAINT = (cov_1zuoahvrop().s[519]++, {
+    var CONSTRAINT = (cov_1zuoahvrop().s[522]++, {
       audio: true
     });
-    var promise = (cov_1zuoahvrop().s[520]++, null);
-    cov_1zuoahvrop().s[521]++;
-    if (typeof Promise !== "function") {
-      cov_1zuoahvrop().b[135][0]++;
-      cov_1zuoahvrop().s[522]++;
-      callbacks.failure(SoftphoneErrorTypes.UNSUPPORTED_BROWSER);
-      cov_1zuoahvrop().s[523]++;
-      return;
-    } else {
-      cov_1zuoahvrop().b[135][1]++;
-    }
+    var promise = (cov_1zuoahvrop().s[523]++, null);
     cov_1zuoahvrop().s[524]++;
-    if ((cov_1zuoahvrop().b[137][0]++, _typeof(navigator.mediaDevices) === "object") && (cov_1zuoahvrop().b[137][1]++, typeof navigator.mediaDevices.getUserMedia === "function")) {
+    if (typeof Promise !== "function") {
       cov_1zuoahvrop().b[136][0]++;
       cov_1zuoahvrop().s[525]++;
-      promise = navigator.mediaDevices.getUserMedia(CONSTRAINT);
+      callbacks.failure(SoftphoneErrorTypes.UNSUPPORTED_BROWSER);
+      cov_1zuoahvrop().s[526]++;
+      return;
     } else {
       cov_1zuoahvrop().b[136][1]++;
-      cov_1zuoahvrop().s[526]++;
+    }
+    cov_1zuoahvrop().s[527]++;
+    if ((cov_1zuoahvrop().b[138][0]++, _typeof(navigator.mediaDevices) === "object") && (cov_1zuoahvrop().b[138][1]++, typeof navigator.mediaDevices.getUserMedia === "function")) {
+      cov_1zuoahvrop().b[137][0]++;
+      cov_1zuoahvrop().s[528]++;
+      promise = navigator.mediaDevices.getUserMedia(CONSTRAINT);
+    } else {
+      cov_1zuoahvrop().b[137][1]++;
+      cov_1zuoahvrop().s[529]++;
       if (typeof navigator.webkitGetUserMedia === "function") {
-        cov_1zuoahvrop().b[138][0]++;
-        cov_1zuoahvrop().s[527]++;
+        cov_1zuoahvrop().b[139][0]++;
+        cov_1zuoahvrop().s[530]++;
         promise = new Promise(function (resolve, reject) {
           cov_1zuoahvrop().f[77]++;
-          cov_1zuoahvrop().s[528]++;
+          cov_1zuoahvrop().s[531]++;
           navigator.webkitGetUserMedia(CONSTRAINT, resolve, reject);
         });
       } else {
-        cov_1zuoahvrop().b[138][1]++;
-        cov_1zuoahvrop().s[529]++;
+        cov_1zuoahvrop().b[139][1]++;
+        cov_1zuoahvrop().s[532]++;
         callbacks.failure(SoftphoneErrorTypes.UNSUPPORTED_BROWSER);
-        cov_1zuoahvrop().s[530]++;
+        cov_1zuoahvrop().s[533]++;
         return;
       }
     }
-    cov_1zuoahvrop().s[531]++;
+    cov_1zuoahvrop().s[534]++;
     promise.then(function (stream) {
       cov_1zuoahvrop().f[78]++;
-      var audioTracks = (cov_1zuoahvrop().s[532]++, stream.getAudioTracks());
-      cov_1zuoahvrop().s[533]++;
-      if ((cov_1zuoahvrop().b[140][0]++, audioTracks) && (cov_1zuoahvrop().b[140][1]++, audioTracks.length > 0)) {
-        cov_1zuoahvrop().b[139][0]++;
-        cov_1zuoahvrop().s[534]++;
+      var audioTracks = (cov_1zuoahvrop().s[535]++, stream.getAudioTracks());
+      cov_1zuoahvrop().s[536]++;
+      if ((cov_1zuoahvrop().b[141][0]++, audioTracks) && (cov_1zuoahvrop().b[141][1]++, audioTracks.length > 0)) {
+        cov_1zuoahvrop().b[140][0]++;
+        cov_1zuoahvrop().s[537]++;
         callbacks.success(stream);
       } else {
-        cov_1zuoahvrop().b[139][1]++;
-        cov_1zuoahvrop().s[535]++;
+        cov_1zuoahvrop().b[140][1]++;
+        cov_1zuoahvrop().s[538]++;
         callbacks.failure(SoftphoneErrorTypes.MICROPHONE_NOT_SHARED);
       }
     }, function (err) {
       cov_1zuoahvrop().f[79]++;
-      cov_1zuoahvrop().s[536]++;
+      cov_1zuoahvrop().s[539]++;
       callbacks.failure(SoftphoneErrorTypes.MICROPHONE_NOT_SHARED);
     });
-    cov_1zuoahvrop().s[537]++;
+    cov_1zuoahvrop().s[540]++;
     return promise;
   };
-  cov_1zuoahvrop().s[538]++;
+  cov_1zuoahvrop().s[541]++;
   var publishError = function publishError(errorType, message, endPointUrl) {
     cov_1zuoahvrop().f[80]++;
-    cov_1zuoahvrop().s[539]++;
-    logger.error("Softphone error occurred : ", errorType, (cov_1zuoahvrop().b[141][0]++, message) || (cov_1zuoahvrop().b[141][1]++, "")).sendInternalLogToServer();
-    cov_1zuoahvrop().s[540]++;
+    cov_1zuoahvrop().s[542]++;
+    logger.error("Softphone error occurred : ", errorType, (cov_1zuoahvrop().b[142][0]++, message) || (cov_1zuoahvrop().b[142][1]++, "")).sendInternalLogToServer();
+    cov_1zuoahvrop().s[543]++;
     connect.core.getUpstream().sendUpstream(connect.EventType.BROADCAST, {
       event: connect.AgentEvents.SOFTPHONE_ERROR,
       data: new connect.SoftphoneError(errorType, message, endPointUrl)
     });
   };
-  cov_1zuoahvrop().s[541]++;
+  cov_1zuoahvrop().s[544]++;
   var publishSessionFailureTelemetryEvent = function publishSessionFailureTelemetryEvent(contactId, reason) {
     cov_1zuoahvrop().f[81]++;
-    cov_1zuoahvrop().s[542]++;
+    cov_1zuoahvrop().s[545]++;
     publishTelemetryEvent("Softphone Session Failed", contactId, {
       failedReason: reason
     });
   };
-  cov_1zuoahvrop().s[543]++;
+  cov_1zuoahvrop().s[546]++;
   var publishTelemetryEvent = function publishTelemetryEvent(eventName, contactId, data) {
     cov_1zuoahvrop().f[82]++;
-    cov_1zuoahvrop().s[544]++;
+    cov_1zuoahvrop().s[547]++;
     try {
-      cov_1zuoahvrop().s[545]++;
+      cov_1zuoahvrop().s[548]++;
       connect.publishMetric({
         name: eventName,
         contactId: contactId,
         data: data
       });
     } catch (e) {
-      cov_1zuoahvrop().s[546]++;
+      cov_1zuoahvrop().s[549]++;
       connect.getLog().error("Error Creating Metric: " + e.message).sendInternalLogToServer();
     }
   };
 
   // Publish the contact and agent information in a multiple sessions scenarios
-  cov_1zuoahvrop().s[547]++;
+  cov_1zuoahvrop().s[550]++;
   _SoftphoneManager.publishMultipleSessionsEvent = function (eventName, contactId, agentConnectionId) {
     cov_1zuoahvrop().f[83]++;
-    cov_1zuoahvrop().s[548]++;
+    cov_1zuoahvrop().s[551]++;
     publishTelemetryEvent(eventName, contactId, [{
       name: "AgentConnectionId",
       value: agentConnectionId
     }]);
-    cov_1zuoahvrop().s[549]++;
+    cov_1zuoahvrop().s[552]++;
     logger.info("Publish multiple session error metrics", eventName, "contactId " + contactId, "agent connectionId " + agentConnectionId).sendInternalLogToServer();
   };
-  cov_1zuoahvrop().s[550]++;
+  cov_1zuoahvrop().s[553]++;
   _SoftphoneManager.isBrowserSoftPhoneSupported = function () {
     cov_1zuoahvrop().f[84]++;
-    cov_1zuoahvrop().s[551]++;
+    cov_1zuoahvrop().s[554]++;
     // In Opera, the true version is after "Opera" or after "Version"
-    if ((cov_1zuoahvrop().b[143][0]++, connect.isOperaBrowser()) && (cov_1zuoahvrop().b[143][1]++, connect.getOperaBrowserVersion() > 17)) {
-      cov_1zuoahvrop().b[142][0]++;
-      cov_1zuoahvrop().s[552]++;
+    if ((cov_1zuoahvrop().b[144][0]++, connect.isOperaBrowser()) && (cov_1zuoahvrop().b[144][1]++, connect.getOperaBrowserVersion() > 17)) {
+      cov_1zuoahvrop().b[143][0]++;
+      cov_1zuoahvrop().s[555]++;
       return true;
     }
     // In Chrome, the true version is after "Chrome"
     else {
-      cov_1zuoahvrop().b[142][1]++;
-      cov_1zuoahvrop().s[553]++;
-      if ((cov_1zuoahvrop().b[145][0]++, connect.isChromeBrowser()) && (cov_1zuoahvrop().b[145][1]++, connect.getChromeBrowserVersion() > 22)) {
-        cov_1zuoahvrop().b[144][0]++;
-        cov_1zuoahvrop().s[554]++;
+      cov_1zuoahvrop().b[143][1]++;
+      cov_1zuoahvrop().s[556]++;
+      if ((cov_1zuoahvrop().b[146][0]++, connect.isChromeBrowser()) && (cov_1zuoahvrop().b[146][1]++, connect.getChromeBrowserVersion() > 22)) {
+        cov_1zuoahvrop().b[145][0]++;
+        cov_1zuoahvrop().s[557]++;
         return true;
       }
       // In Firefox, the true version is after "Firefox"
       else {
-        cov_1zuoahvrop().b[144][1]++;
-        cov_1zuoahvrop().s[555]++;
-        if ((cov_1zuoahvrop().b[147][0]++, connect.isFirefoxBrowser()) && (cov_1zuoahvrop().b[147][1]++, connect.getFirefoxBrowserVersion() > 21)) {
-          cov_1zuoahvrop().b[146][0]++;
-          cov_1zuoahvrop().s[556]++;
+        cov_1zuoahvrop().b[145][1]++;
+        cov_1zuoahvrop().s[558]++;
+        if ((cov_1zuoahvrop().b[148][0]++, connect.isFirefoxBrowser()) && (cov_1zuoahvrop().b[148][1]++, connect.getFirefoxBrowserVersion() > 21)) {
+          cov_1zuoahvrop().b[147][0]++;
+          cov_1zuoahvrop().s[559]++;
           return true;
         } else {
-          cov_1zuoahvrop().b[146][1]++;
-          cov_1zuoahvrop().s[557]++;
+          cov_1zuoahvrop().b[147][1]++;
+          cov_1zuoahvrop().s[560]++;
           return false;
         }
       }
     }
   };
-  cov_1zuoahvrop().s[558]++;
+  cov_1zuoahvrop().s[561]++;
   var sendSoftphoneMetrics = function sendSoftphoneMetrics(contact) {
     cov_1zuoahvrop().f[85]++;
-    var agentConnectionId = (cov_1zuoahvrop().s[559]++, contact.getAgentConnection().getConnectionId());
-    var agentConnectionStats = (cov_1zuoahvrop().s[560]++, getAgentConnectionStats(agentConnectionId));
-    var streamStats = (cov_1zuoahvrop().s[561]++, agentConnectionStats.timeSeriesStreamStatsBuffer.slice());
-    cov_1zuoahvrop().s[562]++;
+    var agentConnectionId = (cov_1zuoahvrop().s[562]++, contact.getAgentConnection().getConnectionId());
+    var agentConnectionStats = (cov_1zuoahvrop().s[563]++, getAgentConnectionStats(agentConnectionId));
+    var streamStats = (cov_1zuoahvrop().s[564]++, agentConnectionStats.timeSeriesStreamStatsBuffer.slice());
+    cov_1zuoahvrop().s[565]++;
     agentConnectionStats.timeSeriesStreamStatsBuffer = [];
-    cov_1zuoahvrop().s[563]++;
+    cov_1zuoahvrop().s[566]++;
     if (streamStats.length > 0) {
-      cov_1zuoahvrop().b[148][0]++;
-      cov_1zuoahvrop().s[564]++;
+      cov_1zuoahvrop().b[149][0]++;
+      cov_1zuoahvrop().s[567]++;
       contact.sendSoftphoneMetrics(streamStats, {
         success: function success() {
           cov_1zuoahvrop().f[86]++;
-          cov_1zuoahvrop().s[565]++;
+          cov_1zuoahvrop().s[568]++;
           logger.info("sendSoftphoneMetrics success" + JSON.stringify(streamStats)).sendInternalLogToServer();
         },
         failure: function failure(data) {
           cov_1zuoahvrop().f[87]++;
-          cov_1zuoahvrop().s[566]++;
+          cov_1zuoahvrop().s[569]++;
           logger.error("sendSoftphoneMetrics failed.").withObject(data).sendInternalLogToServer();
         }
       });
     } else {
-      cov_1zuoahvrop().b[148][1]++;
+      cov_1zuoahvrop().b[149][1]++;
     }
   };
-  cov_1zuoahvrop().s[567]++;
+  cov_1zuoahvrop().s[570]++;
   var sendSoftphoneReport = function sendSoftphoneReport(contact, report, userAudioStats, remoteAudioStats) {
     var _report$citrixVersion, _ref3, _ref4, _ref5, _ref6, _ref7;
     cov_1zuoahvrop().f[88]++;
-    var agentConnectionId = (cov_1zuoahvrop().s[568]++, contact.getAgentConnection().getConnectionId());
+    var agentConnectionId = (cov_1zuoahvrop().s[571]++, contact.getAgentConnection().getConnectionId());
     // userAudioStats and remoteAudioStats are already RTPStreamStats objects from stopJobsAndReport
-    cov_1zuoahvrop().s[569]++;
+    cov_1zuoahvrop().s[572]++;
     report.streamStats = [userAudioStats, remoteAudioStats];
-    var callReport = (cov_1zuoahvrop().s[570]++, {
+    var callReport = (cov_1zuoahvrop().s[573]++, {
       callStartTime: report.sessionStartTime,
       callEndTime: report.sessionEndTime,
       gumTimeMillis: report.gumTimeMillis,
@@ -153612,101 +153689,101 @@ cov_1zuoahvrop().s[0]++;
       setRemoteDescriptionFailure: report.setRemoteDescriptionFailure,
       softphoneStreamStatistics: report.streamStats
     });
-    cov_1zuoahvrop().s[571]++;
+    cov_1zuoahvrop().s[574]++;
     contact.sendSoftphoneReport(callReport, {
       success: function success() {
         cov_1zuoahvrop().f[89]++;
-        cov_1zuoahvrop().s[572]++;
+        cov_1zuoahvrop().s[575]++;
         logger.info("sendSoftphoneReport success" + JSON.stringify(callReport)).sendInternalLogToServer();
       },
       failure: function failure(data) {
         cov_1zuoahvrop().f[90]++;
-        cov_1zuoahvrop().s[573]++;
+        cov_1zuoahvrop().s[576]++;
         logger.error("sendSoftphoneReport failed.").withObject(data).sendInternalLogToServer();
       }
     });
-    var agentConnectionStats = (cov_1zuoahvrop().s[574]++, getAgentConnectionStats(agentConnectionId));
-    var streamPerSecondStats = (cov_1zuoahvrop().s[575]++, {
+    var agentConnectionStats = (cov_1zuoahvrop().s[577]++, getAgentConnectionStats(agentConnectionId));
+    var streamPerSecondStats = (cov_1zuoahvrop().s[578]++, {
       AUDIO_INPUT: {
         packetsCount: agentConnectionStats.inputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[91]++;
-          cov_1zuoahvrop().s[576]++;
+          cov_1zuoahvrop().s[579]++;
           return stats.packetsCount;
         }),
         packetsLost: agentConnectionStats.inputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[92]++;
-          cov_1zuoahvrop().s[577]++;
+          cov_1zuoahvrop().s[580]++;
           return stats.packetsLost;
         }),
         audioLevel: agentConnectionStats.inputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[93]++;
-          cov_1zuoahvrop().s[578]++;
+          cov_1zuoahvrop().s[581]++;
           return stats.audioLevel;
         }),
         jitterBufferMillis: agentConnectionStats.inputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[94]++;
-          cov_1zuoahvrop().s[579]++;
+          cov_1zuoahvrop().s[582]++;
           return stats.jitterBufferMillis;
         }),
         jitterBufferDelayMilliseconds: agentConnectionStats.inputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[95]++;
-          cov_1zuoahvrop().s[580]++;
+          cov_1zuoahvrop().s[583]++;
           return stats.jitterBufferDelayMilliseconds;
         }),
         concealmentEvents: agentConnectionStats.inputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[96]++;
-          cov_1zuoahvrop().s[581]++;
+          cov_1zuoahvrop().s[584]++;
           return stats.concealmentEvents;
         })
       },
       AUDIO_OUTPUT: {
         packetsCount: agentConnectionStats.outputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[97]++;
-          cov_1zuoahvrop().s[582]++;
+          cov_1zuoahvrop().s[585]++;
           return stats.packetsCount;
         }),
         packetsLost: agentConnectionStats.outputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[98]++;
-          cov_1zuoahvrop().s[583]++;
+          cov_1zuoahvrop().s[586]++;
           return stats.packetsLost;
         }),
         audioLevel: agentConnectionStats.outputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[99]++;
-          cov_1zuoahvrop().s[584]++;
+          cov_1zuoahvrop().s[587]++;
           return stats.audioLevel;
         }),
         jitterBufferMillis: agentConnectionStats.outputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[100]++;
-          cov_1zuoahvrop().s[585]++;
+          cov_1zuoahvrop().s[588]++;
           return stats.jitterBufferMillis;
         }),
         roundTripTimeMillis: agentConnectionStats.outputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[101]++;
-          cov_1zuoahvrop().s[586]++;
+          cov_1zuoahvrop().s[589]++;
           return stats.roundTripTimeMillis;
         }),
         echoReturnLoss: agentConnectionStats.outputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[102]++;
-          cov_1zuoahvrop().s[587]++;
+          cov_1zuoahvrop().s[590]++;
           return stats.echoReturnLoss;
         }),
         echoReturnLossEnhancement: agentConnectionStats.outputRTPStreamStatsBuffer.map(function (stats) {
           cov_1zuoahvrop().f[103]++;
-          cov_1zuoahvrop().s[588]++;
+          cov_1zuoahvrop().s[591]++;
           return stats.echoReturnLossEnhancement;
         })
       }
     });
-    var telemetryCallReport = (cov_1zuoahvrop().s[589]++, _objectSpread(_objectSpread({}, callReport), {}, {
+    var telemetryCallReport = (cov_1zuoahvrop().s[592]++, _objectSpread(_objectSpread({}, callReport), {}, {
       softphoneStreamPerSecondStatistics: streamPerSecondStats,
       iceConnectionsLost: report.iceConnectionsLost,
-      iceConnectionsFailed: (cov_1zuoahvrop().b[149][0]++, report.iceConnectionsFailed) || (cov_1zuoahvrop().b[149][1]++, null),
-      peerConnectionFailed: (cov_1zuoahvrop().b[150][0]++, report.peerConnectionFailed) || (cov_1zuoahvrop().b[150][1]++, null),
-      rtcJsVersion: (cov_1zuoahvrop().b[151][0]++, report.rtcJsVersion) || (cov_1zuoahvrop().b[151][1]++, null),
-      firstRTPTimeMillis: (cov_1zuoahvrop().b[152][0]++, report.firstRTPTimeMillis) || (cov_1zuoahvrop().b[152][1]++, null),
+      iceConnectionsFailed: (cov_1zuoahvrop().b[150][0]++, report.iceConnectionsFailed) || (cov_1zuoahvrop().b[150][1]++, null),
+      peerConnectionFailed: (cov_1zuoahvrop().b[151][0]++, report.peerConnectionFailed) || (cov_1zuoahvrop().b[151][1]++, null),
+      rtcJsVersion: (cov_1zuoahvrop().b[152][0]++, report.rtcJsVersion) || (cov_1zuoahvrop().b[152][1]++, null),
+      firstRTPTimeMillis: (cov_1zuoahvrop().b[153][0]++, report.firstRTPTimeMillis) || (cov_1zuoahvrop().b[153][1]++, null),
       isMediaClusterPath: report.isMediaClusterPath,
       isPersistentPeerConnection: report.isPersistentPeerConnection,
-      isExistingPersistentPeerConnection: (cov_1zuoahvrop().b[153][0]++, report.isExistingPersistentPeerConnection) || (cov_1zuoahvrop().b[153][1]++, false),
+      isExistingPersistentPeerConnection: (cov_1zuoahvrop().b[154][0]++, report.isExistingPersistentPeerConnection) || (cov_1zuoahvrop().b[154][1]++, false),
       consecutiveNoAudioInputPackets: agentConnectionStats.consecutiveNoAudioInputPackets,
       consecutiveLowInputAudioLevel: agentConnectionStats.consecutiveLowInputAudioLevel,
       consecutiveNoAudioOutputPackets: agentConnectionStats.consecutiveNoAudioOutputPackets,
@@ -153714,417 +153791,417 @@ cov_1zuoahvrop().s[0]++;
       audioInputConnectedDurationSeconds: agentConnectionStats.audioInputConnectedDurationSeconds,
       ccpMediaReadyLatencyMillis: ccpMediaReadyLatencyMillis,
       contactSubtype: contact.getContactSubtype(),
-      vdiPlatform: (cov_1zuoahvrop().b[154][0]++, vdiPlatform) || (cov_1zuoahvrop().b[154][1]++, null),
-      vdiMetadata: (cov_1zuoahvrop().b[155][0]++, report.vdiMetadata) || (cov_1zuoahvrop().b[155][1]++, null),
-      vdiClientVersion: (cov_1zuoahvrop().b[156][0]++, report.vdiClientVersion) || (cov_1zuoahvrop().b[156][1]++, report === null || report === void 0 || (_report$citrixVersion = report.citrixVersion) === null || _report$citrixVersion === void 0 ? void 0 : _report$citrixVersion.receiver) || (cov_1zuoahvrop().b[156][2]++, null),
-      userAgentData: (cov_1zuoahvrop().b[157][0]++, report.userAgentData) || (cov_1zuoahvrop().b[157][1]++, null),
+      vdiPlatform: (cov_1zuoahvrop().b[155][0]++, vdiPlatform) || (cov_1zuoahvrop().b[155][1]++, null),
+      vdiMetadata: (cov_1zuoahvrop().b[156][0]++, report.vdiMetadata) || (cov_1zuoahvrop().b[156][1]++, null),
+      vdiClientVersion: (cov_1zuoahvrop().b[157][0]++, report.vdiClientVersion) || (cov_1zuoahvrop().b[157][1]++, report === null || report === void 0 || (_report$citrixVersion = report.citrixVersion) === null || _report$citrixVersion === void 0 ? void 0 : _report$citrixVersion.receiver) || (cov_1zuoahvrop().b[157][2]++, null),
+      userAgentData: (cov_1zuoahvrop().b[158][0]++, report.userAgentData) || (cov_1zuoahvrop().b[158][1]++, null),
       isConnected: isConnected,
       consecutiveAudioOutputMuteDurationSeconds: agentConnectionStats.consecutiveAudioOutputMuteDurationSeconds,
       streamJsVersion: connect.version,
       skewTimeMillis: connect.core.getSkew(),
-      activePeerConnectionCount: (cov_1zuoahvrop().b[158][0]++, connect.activePeerConnectionCount) || (cov_1zuoahvrop().b[158][1]++, null),
-      isPCMv2Path: (cov_1zuoahvrop().b[159][0]++, report.isPCMv2Path) || (cov_1zuoahvrop().b[159][1]++, null),
-      iceCredentialSource: (cov_1zuoahvrop().b[160][0]++, report.iceCredentialSource) || (cov_1zuoahvrop().b[160][1]++, null),
-      isContactCredentialsDifferentRegion: (cov_1zuoahvrop().b[161][0]++, report.isContactCredentialsDifferentRegion) || (cov_1zuoahvrop().b[161][1]++, null),
-      iceRestartAttempts: (cov_1zuoahvrop().b[162][0]++, report.iceRestartAttempts) || (cov_1zuoahvrop().b[162][1]++, 0),
-      iceRestartSuccesses: (cov_1zuoahvrop().b[163][0]++, report.iceRestartSuccesses) || (cov_1zuoahvrop().b[163][1]++, 0),
-      iceRestartInviteRetries: (cov_1zuoahvrop().b[164][0]++, report.iceRestartInviteRetries) || (cov_1zuoahvrop().b[164][1]++, 0),
-      iceRestartTimeMillis: (cov_1zuoahvrop().b[165][0]++, report.iceRestartTimeMillis) || (cov_1zuoahvrop().b[165][1]++, null),
-      iceRestartFailed: (cov_1zuoahvrop().b[166][0]++, report.iceRestartFailed) || (cov_1zuoahvrop().b[166][1]++, null),
+      activePeerConnectionCount: (cov_1zuoahvrop().b[159][0]++, connect.activePeerConnectionCount) || (cov_1zuoahvrop().b[159][1]++, null),
+      isPCMv2Path: (cov_1zuoahvrop().b[160][0]++, report.isPCMv2Path) || (cov_1zuoahvrop().b[160][1]++, null),
+      iceCredentialSource: (cov_1zuoahvrop().b[161][0]++, report.iceCredentialSource) || (cov_1zuoahvrop().b[161][1]++, null),
+      isContactCredentialsDifferentRegion: (cov_1zuoahvrop().b[162][0]++, report.isContactCredentialsDifferentRegion) || (cov_1zuoahvrop().b[162][1]++, null),
+      iceRestartAttempts: (cov_1zuoahvrop().b[163][0]++, report.iceRestartAttempts) || (cov_1zuoahvrop().b[163][1]++, 0),
+      iceRestartSuccesses: (cov_1zuoahvrop().b[164][0]++, report.iceRestartSuccesses) || (cov_1zuoahvrop().b[164][1]++, 0),
+      iceRestartInviteRetries: (cov_1zuoahvrop().b[165][0]++, report.iceRestartInviteRetries) || (cov_1zuoahvrop().b[165][1]++, 0),
+      iceRestartTimeMillis: (cov_1zuoahvrop().b[166][0]++, report.iceRestartTimeMillis) || (cov_1zuoahvrop().b[166][1]++, null),
+      iceRestartFailed: (cov_1zuoahvrop().b[167][0]++, report.iceRestartFailed) || (cov_1zuoahvrop().b[167][1]++, null),
       // Device and browser metrics
-      microphonePermission: (cov_1zuoahvrop().b[167][0]++, report.microphonePermission) || (cov_1zuoahvrop().b[167][1]++, null),
-      deviceMemory: (cov_1zuoahvrop().b[168][0]++, report.deviceMemory) || (cov_1zuoahvrop().b[168][1]++, null),
+      microphonePermission: (cov_1zuoahvrop().b[168][0]++, report.microphonePermission) || (cov_1zuoahvrop().b[168][1]++, null),
+      deviceMemory: (cov_1zuoahvrop().b[169][0]++, report.deviceMemory) || (cov_1zuoahvrop().b[169][1]++, null),
       // Audio track settings
-      noiseSuppression: (_ref3 = (cov_1zuoahvrop().b[169][0]++, report.noiseSuppression)) !== null && _ref3 !== void 0 ? _ref3 : (cov_1zuoahvrop().b[169][1]++, null),
-      autoGainControl: (_ref4 = (cov_1zuoahvrop().b[170][0]++, report.autoGainControl)) !== null && _ref4 !== void 0 ? _ref4 : (cov_1zuoahvrop().b[170][1]++, null),
-      echoCancellation: (_ref5 = (cov_1zuoahvrop().b[171][0]++, report.echoCancellation)) !== null && _ref5 !== void 0 ? _ref5 : (cov_1zuoahvrop().b[171][1]++, null),
-      voiceIsolation: (_ref6 = (cov_1zuoahvrop().b[172][0]++, report.voiceIsolation)) !== null && _ref6 !== void 0 ? _ref6 : (cov_1zuoahvrop().b[172][1]++, null),
+      noiseSuppression: (_ref3 = (cov_1zuoahvrop().b[170][0]++, report.noiseSuppression)) !== null && _ref3 !== void 0 ? _ref3 : (cov_1zuoahvrop().b[170][1]++, null),
+      autoGainControl: (_ref4 = (cov_1zuoahvrop().b[171][0]++, report.autoGainControl)) !== null && _ref4 !== void 0 ? _ref4 : (cov_1zuoahvrop().b[171][1]++, null),
+      echoCancellation: (_ref5 = (cov_1zuoahvrop().b[172][0]++, report.echoCancellation)) !== null && _ref5 !== void 0 ? _ref5 : (cov_1zuoahvrop().b[172][1]++, null),
+      voiceIsolation: (_ref6 = (cov_1zuoahvrop().b[173][0]++, report.voiceIsolation)) !== null && _ref6 !== void 0 ? _ref6 : (cov_1zuoahvrop().b[173][1]++, null),
       // Network metrics
-      networkEffectiveType: (cov_1zuoahvrop().b[173][0]++, report.networkEffectiveType) || (cov_1zuoahvrop().b[173][1]++, null),
-      networkRtt: (_ref7 = (cov_1zuoahvrop().b[174][0]++, report.networkRtt)) !== null && _ref7 !== void 0 ? _ref7 : (cov_1zuoahvrop().b[174][1]++, null),
+      networkEffectiveType: (cov_1zuoahvrop().b[174][0]++, report.networkEffectiveType) || (cov_1zuoahvrop().b[174][1]++, null),
+      networkRtt: (_ref7 = (cov_1zuoahvrop().b[175][0]++, report.networkRtt)) !== null && _ref7 !== void 0 ? _ref7 : (cov_1zuoahvrop().b[175][1]++, null),
       // Audio devices
-      audioInputDevices: (cov_1zuoahvrop().b[175][0]++, report.audioInputDevices) || (cov_1zuoahvrop().b[175][1]++, null),
-      audioOutputDevices: (cov_1zuoahvrop().b[176][0]++, report.audioOutputDevices) || (cov_1zuoahvrop().b[176][1]++, null),
-      timeSinceLastCallSeconds: (cov_1zuoahvrop().b[177][0]++, report.timeSinceLastCallSeconds) || (cov_1zuoahvrop().b[177][1]++, null),
-      pcmCreationToFirstCallSeconds: (cov_1zuoahvrop().b[178][0]++, report.pcmCreationToFirstCallSeconds) || (cov_1zuoahvrop().b[178][1]++, null),
+      audioInputDevices: (cov_1zuoahvrop().b[176][0]++, report.audioInputDevices) || (cov_1zuoahvrop().b[176][1]++, null),
+      audioOutputDevices: (cov_1zuoahvrop().b[177][0]++, report.audioOutputDevices) || (cov_1zuoahvrop().b[177][1]++, null),
+      timeSinceLastCallSeconds: (cov_1zuoahvrop().b[178][0]++, report.timeSinceLastCallSeconds) || (cov_1zuoahvrop().b[178][1]++, null),
+      pcmCreationToFirstCallSeconds: (cov_1zuoahvrop().b[179][0]++, report.pcmCreationToFirstCallSeconds) || (cov_1zuoahvrop().b[179][1]++, null),
       isPersistentConnectionOnPageLoadEnabled: true,
       allowExtendedPersistentConnection: allowExtendedPersistentConnection
     }));
-    cov_1zuoahvrop().s[590]++;
+    cov_1zuoahvrop().s[593]++;
     ccpMediaReadyLatencyMillis = 0;
-    cov_1zuoahvrop().s[591]++;
+    cov_1zuoahvrop().s[594]++;
     isConnected = false;
-    cov_1zuoahvrop().s[592]++;
+    cov_1zuoahvrop().s[595]++;
     connect.publishSoftphoneReport({
       contactId: contact.getContactId(),
       ccpVersion: global.ccpVersion,
       report: telemetryCallReport
     });
-    cov_1zuoahvrop().s[593]++;
+    cov_1zuoahvrop().s[596]++;
     logger.info("sent TelemetryCallReport " + JSON.stringify(telemetryCallReport)).sendInternalLogToServer();
   };
-  cov_1zuoahvrop().s[594]++;
+  cov_1zuoahvrop().s[597]++;
   var startStatsCollectionJob = function startStatsCollectionJob(contact, rtcSession) {
     cov_1zuoahvrop().f[104]++;
-    var agentConnectionId = (cov_1zuoahvrop().s[595]++, contact.getAgentConnection().getConnectionId());
-    var agentConnectionStats = (cov_1zuoahvrop().s[596]++, getAgentConnectionStats(agentConnectionId));
-    cov_1zuoahvrop().s[597]++;
+    var agentConnectionId = (cov_1zuoahvrop().s[598]++, contact.getAgentConnection().getConnectionId());
+    var agentConnectionStats = (cov_1zuoahvrop().s[599]++, getAgentConnectionStats(agentConnectionId));
+    cov_1zuoahvrop().s[600]++;
     rtpStatsJobMap[agentConnectionId] = window.setInterval(function () {
       var _rtcSession$mediaStre;
       cov_1zuoahvrop().f[105]++;
-      cov_1zuoahvrop().s[598]++;
+      cov_1zuoahvrop().s[601]++;
       rtcSession.getUserAudioStats().then(function (stats) {
         cov_1zuoahvrop().f[106]++;
-        var previousUserStats = (cov_1zuoahvrop().s[599]++, agentConnectionStats.aggregatedUserAudioStats);
-        cov_1zuoahvrop().s[600]++;
-        agentConnectionStats.aggregatedUserAudioStats = stats;
-        var currRTPStreamStat = (cov_1zuoahvrop().s[601]++, getTimeSeriesStats(agentConnectionStats.aggregatedUserAudioStats, previousUserStats, AUDIO_INPUT, agentConnectionId));
-        cov_1zuoahvrop().s[602]++;
-        agentConnectionStats.timeSeriesStreamStatsBuffer.push(currRTPStreamStat);
+        var previousUserStats = (cov_1zuoahvrop().s[602]++, agentConnectionStats.aggregatedUserAudioStats);
         cov_1zuoahvrop().s[603]++;
+        agentConnectionStats.aggregatedUserAudioStats = stats;
+        var currRTPStreamStat = (cov_1zuoahvrop().s[604]++, getTimeSeriesStats(agentConnectionStats.aggregatedUserAudioStats, previousUserStats, AUDIO_INPUT, agentConnectionId));
+        cov_1zuoahvrop().s[605]++;
+        agentConnectionStats.timeSeriesStreamStatsBuffer.push(currRTPStreamStat);
+        cov_1zuoahvrop().s[606]++;
         telemetryCallReportRTPStreamStatsBuffer(currRTPStreamStat, agentConnectionId);
       }, function (error) {
         cov_1zuoahvrop().f[107]++;
-        cov_1zuoahvrop().s[604]++;
+        cov_1zuoahvrop().s[607]++;
         logger.debug("Failed to get user audio stats.", error).sendInternalLogToServer();
       });
-      cov_1zuoahvrop().s[605]++;
+      cov_1zuoahvrop().s[608]++;
       rtcSession.getRemoteAudioStats().then(function (stats) {
         cov_1zuoahvrop().f[108]++;
-        var previousRemoteStats = (cov_1zuoahvrop().s[606]++, agentConnectionStats.aggregatedRemoteAudioStats);
-        cov_1zuoahvrop().s[607]++;
-        agentConnectionStats.aggregatedRemoteAudioStats = stats;
-        var currRTPStreamStat = (cov_1zuoahvrop().s[608]++, getTimeSeriesStats(agentConnectionStats.aggregatedRemoteAudioStats, previousRemoteStats, AUDIO_OUTPUT, agentConnectionId));
-        cov_1zuoahvrop().s[609]++;
-        agentConnectionStats.timeSeriesStreamStatsBuffer.push(currRTPStreamStat);
+        var previousRemoteStats = (cov_1zuoahvrop().s[609]++, agentConnectionStats.aggregatedRemoteAudioStats);
         cov_1zuoahvrop().s[610]++;
+        agentConnectionStats.aggregatedRemoteAudioStats = stats;
+        var currRTPStreamStat = (cov_1zuoahvrop().s[611]++, getTimeSeriesStats(agentConnectionStats.aggregatedRemoteAudioStats, previousRemoteStats, AUDIO_OUTPUT, agentConnectionId));
+        cov_1zuoahvrop().s[612]++;
+        agentConnectionStats.timeSeriesStreamStatsBuffer.push(currRTPStreamStat);
+        cov_1zuoahvrop().s[613]++;
         telemetryCallReportRTPStreamStatsBuffer(currRTPStreamStat, agentConnectionId);
       }, function (error) {
         cov_1zuoahvrop().f[109]++;
-        cov_1zuoahvrop().s[611]++;
+        cov_1zuoahvrop().s[614]++;
         logger.debug("Failed to get remote audio stats.", error).sendInternalLogToServer();
       });
-      cov_1zuoahvrop().s[612]++;
+      cov_1zuoahvrop().s[615]++;
       if (rtcSession !== null && rtcSession !== void 0 && (_rtcSession$mediaStre = rtcSession.mediaStream) !== null && _rtcSession$mediaStre !== void 0 && (_rtcSession$mediaStre = _rtcSession$mediaStre.getAudioTracks()) !== null && _rtcSession$mediaStre !== void 0 && (_rtcSession$mediaStre = _rtcSession$mediaStre[0]) !== null && _rtcSession$mediaStre !== void 0 && _rtcSession$mediaStre.enabled) {
-        cov_1zuoahvrop().b[179][0]++;
-        cov_1zuoahvrop().s[613]++;
+        cov_1zuoahvrop().b[180][0]++;
+        cov_1zuoahvrop().s[616]++;
         agentConnectionStats.consecutiveAudioOutputMuteDurationSeconds = 0;
       } else {
-        cov_1zuoahvrop().b[179][1]++;
-        cov_1zuoahvrop().s[614]++;
+        cov_1zuoahvrop().b[180][1]++;
+        cov_1zuoahvrop().s[617]++;
         agentConnectionStats.consecutiveAudioOutputMuteDurationSeconds++;
       }
     }, 1000);
   };
-  cov_1zuoahvrop().s[615]++;
+  cov_1zuoahvrop().s[618]++;
   var startStatsReportingJob = function startStatsReportingJob(contact) {
     cov_1zuoahvrop().f[110]++;
-    var agentConnectionId = (cov_1zuoahvrop().s[616]++, contact.getAgentConnection().getConnectionId());
-    cov_1zuoahvrop().s[617]++;
+    var agentConnectionId = (cov_1zuoahvrop().s[619]++, contact.getAgentConnection().getConnectionId());
+    cov_1zuoahvrop().s[620]++;
     reportStatsJobMap[agentConnectionId] = window.setInterval(function () {
       cov_1zuoahvrop().f[111]++;
-      cov_1zuoahvrop().s[618]++;
+      cov_1zuoahvrop().s[621]++;
       sendSoftphoneMetrics(contact);
     }, statsReportingJobIntervalMs);
   };
-  cov_1zuoahvrop().s[619]++;
+  cov_1zuoahvrop().s[622]++;
   var getTimeSeriesStats = function getTimeSeriesStats(currentStats, previousStats, streamType, agentConnectionId) {
     cov_1zuoahvrop().f[112]++;
-    cov_1zuoahvrop().s[620]++;
-    if ((cov_1zuoahvrop().b[181][0]++, previousStats) && (cov_1zuoahvrop().b[181][1]++, currentStats)) {
-      cov_1zuoahvrop().b[180][0]++;
-      var packetsLost = (cov_1zuoahvrop().s[621]++, currentStats.packetsLost > previousStats.packetsLost ? (cov_1zuoahvrop().b[182][0]++, currentStats.packetsLost - previousStats.packetsLost) : (cov_1zuoahvrop().b[182][1]++, 0));
-      var packetsCount = (cov_1zuoahvrop().s[622]++, currentStats.packetsCount > previousStats.packetsCount ? (cov_1zuoahvrop().b[183][0]++, currentStats.packetsCount - previousStats.packetsCount) : (cov_1zuoahvrop().b[183][1]++, 0));
-      cov_1zuoahvrop().s[623]++;
+    cov_1zuoahvrop().s[623]++;
+    if ((cov_1zuoahvrop().b[182][0]++, previousStats) && (cov_1zuoahvrop().b[182][1]++, currentStats)) {
+      cov_1zuoahvrop().b[181][0]++;
+      var packetsLost = (cov_1zuoahvrop().s[624]++, currentStats.packetsLost > previousStats.packetsLost ? (cov_1zuoahvrop().b[183][0]++, currentStats.packetsLost - previousStats.packetsLost) : (cov_1zuoahvrop().b[183][1]++, 0));
+      var packetsCount = (cov_1zuoahvrop().s[625]++, currentStats.packetsCount > previousStats.packetsCount ? (cov_1zuoahvrop().b[184][0]++, currentStats.packetsCount - previousStats.packetsCount) : (cov_1zuoahvrop().b[184][1]++, 0));
+      cov_1zuoahvrop().s[626]++;
       checkConsecutiveNoPackets(packetsCount, streamType, agentConnectionId);
-      cov_1zuoahvrop().s[624]++;
-      checkConsecutiveNoAudio(currentStats.audioLevel, streamType, agentConnectionId);
-      var concealmentEvents = (cov_1zuoahvrop().s[625]++, currentStats.concealmentEvents > previousStats.concealmentEvents ? (cov_1zuoahvrop().b[184][0]++, currentStats.concealmentEvents - previousStats.concealmentEvents) : (cov_1zuoahvrop().b[184][1]++, 0));
-      // Calculate per-second jitter buffer delay
-      var jitterBufferDelayMilliseconds = (cov_1zuoahvrop().s[626]++, null);
       cov_1zuoahvrop().s[627]++;
-      if ((cov_1zuoahvrop().b[186][0]++, currentStats.jbMilliseconds != null) && (cov_1zuoahvrop().b[186][1]++, previousStats.jbMilliseconds != null) && (cov_1zuoahvrop().b[186][2]++, currentStats.jitterBufferEmittedCount != null) && (cov_1zuoahvrop().b[186][3]++, previousStats.jitterBufferEmittedCount != null)) {
-        cov_1zuoahvrop().b[185][0]++;
-        var deltaJbMs = (cov_1zuoahvrop().s[628]++, currentStats.jbMilliseconds > previousStats.jbMilliseconds ? (cov_1zuoahvrop().b[187][0]++, currentStats.jbMilliseconds - previousStats.jbMilliseconds) : (cov_1zuoahvrop().b[187][1]++, 0));
-        var deltaCount = (cov_1zuoahvrop().s[629]++, currentStats.jitterBufferEmittedCount > previousStats.jitterBufferEmittedCount ? (cov_1zuoahvrop().b[188][0]++, currentStats.jitterBufferEmittedCount - previousStats.jitterBufferEmittedCount) : (cov_1zuoahvrop().b[188][1]++, 0));
-        cov_1zuoahvrop().s[630]++;
-        jitterBufferDelayMilliseconds = deltaCount > 0 ? (cov_1zuoahvrop().b[189][0]++, Math.floor(deltaJbMs / deltaCount)) : (cov_1zuoahvrop().b[189][1]++, 0);
+      checkConsecutiveNoAudio(currentStats.audioLevel, streamType, agentConnectionId);
+      var concealmentEvents = (cov_1zuoahvrop().s[628]++, currentStats.concealmentEvents > previousStats.concealmentEvents ? (cov_1zuoahvrop().b[185][0]++, currentStats.concealmentEvents - previousStats.concealmentEvents) : (cov_1zuoahvrop().b[185][1]++, 0));
+      // Calculate per-second jitter buffer delay
+      var jitterBufferDelayMilliseconds = (cov_1zuoahvrop().s[629]++, null);
+      cov_1zuoahvrop().s[630]++;
+      if ((cov_1zuoahvrop().b[187][0]++, currentStats.jbMilliseconds != null) && (cov_1zuoahvrop().b[187][1]++, previousStats.jbMilliseconds != null) && (cov_1zuoahvrop().b[187][2]++, currentStats.jitterBufferEmittedCount != null) && (cov_1zuoahvrop().b[187][3]++, previousStats.jitterBufferEmittedCount != null)) {
+        cov_1zuoahvrop().b[186][0]++;
+        var deltaJbMs = (cov_1zuoahvrop().s[631]++, currentStats.jbMilliseconds > previousStats.jbMilliseconds ? (cov_1zuoahvrop().b[188][0]++, currentStats.jbMilliseconds - previousStats.jbMilliseconds) : (cov_1zuoahvrop().b[188][1]++, 0));
+        var deltaCount = (cov_1zuoahvrop().s[632]++, currentStats.jitterBufferEmittedCount > previousStats.jitterBufferEmittedCount ? (cov_1zuoahvrop().b[189][0]++, currentStats.jitterBufferEmittedCount - previousStats.jitterBufferEmittedCount) : (cov_1zuoahvrop().b[189][1]++, 0));
+        cov_1zuoahvrop().s[633]++;
+        jitterBufferDelayMilliseconds = deltaCount > 0 ? (cov_1zuoahvrop().b[190][0]++, Math.floor(deltaJbMs / deltaCount)) : (cov_1zuoahvrop().b[190][1]++, 0);
       } else {
-        cov_1zuoahvrop().b[185][1]++;
+        cov_1zuoahvrop().b[186][1]++;
       }
-      cov_1zuoahvrop().s[631]++;
+      cov_1zuoahvrop().s[634]++;
       return new RTPStreamStats(currentStats.timestamp, packetsLost, packetsCount, streamType, currentStats.audioLevel, currentStats.jitterMilliseconds, currentStats.rttMilliseconds, jitterBufferDelayMilliseconds, currentStats.echoReturnLoss, currentStats.echoReturnLossEnhancement, concealmentEvents);
     } else {
-      cov_1zuoahvrop().b[180][1]++;
-      cov_1zuoahvrop().s[632]++;
+      cov_1zuoahvrop().b[181][1]++;
+      cov_1zuoahvrop().s[635]++;
       return new RTPStreamStats(currentStats.timestamp, currentStats.packetsLost, currentStats.packetsCount, streamType, currentStats.audioLevel, currentStats.jitterMilliseconds, currentStats.rttMilliseconds,
       // Guarded like the delta branch above, which also yields 0 when nothing was
       // emitted. Unguarded this produces NaN/Infinity, since RtcJS defaults the
       // emitted count to 0 before the jitter buffer has produced any samples.
-      (cov_1zuoahvrop().b[191][0]++, currentStats.jitterBufferEmittedCount > 0) && (cov_1zuoahvrop().b[191][1]++, currentStats.jbMilliseconds != null) ? (cov_1zuoahvrop().b[190][0]++, Math.floor(currentStats.jbMilliseconds / currentStats.jitterBufferEmittedCount)) : (cov_1zuoahvrop().b[190][1]++, 0), currentStats.echoReturnLoss, currentStats.echoReturnLossEnhancement, 0);
+      (cov_1zuoahvrop().b[192][0]++, currentStats.jitterBufferEmittedCount > 0) && (cov_1zuoahvrop().b[192][1]++, currentStats.jbMilliseconds != null) ? (cov_1zuoahvrop().b[191][0]++, Math.floor(currentStats.jbMilliseconds / currentStats.jitterBufferEmittedCount)) : (cov_1zuoahvrop().b[191][1]++, 0), currentStats.echoReturnLoss, currentStats.echoReturnLossEnhancement, 0);
     }
   };
-  cov_1zuoahvrop().s[633]++;
+  cov_1zuoahvrop().s[636]++;
   var telemetryCallReportRTPStreamStatsBuffer = function telemetryCallReportRTPStreamStatsBuffer(rtpStreamStats, agentConnectionId) {
     cov_1zuoahvrop().f[113]++;
-    var agentConnectionStats = (cov_1zuoahvrop().s[634]++, getAgentConnectionStats(agentConnectionId));
-    cov_1zuoahvrop().s[635]++;
+    var agentConnectionStats = (cov_1zuoahvrop().s[637]++, getAgentConnectionStats(agentConnectionId));
+    cov_1zuoahvrop().s[638]++;
     if (rtpStreamStats.softphoneStreamType === AUDIO_INPUT) {
-      cov_1zuoahvrop().b[192][0]++;
-      cov_1zuoahvrop().s[636]++;
+      cov_1zuoahvrop().b[193][0]++;
+      cov_1zuoahvrop().s[639]++;
       while (agentConnectionStats.inputRTPStreamStatsBuffer.length >= MAX_RTP_STREAM_STATS_BUFFER_SIZE) {
-        cov_1zuoahvrop().s[637]++;
+        cov_1zuoahvrop().s[640]++;
         agentConnectionStats.inputRTPStreamStatsBuffer.shift();
       }
-      cov_1zuoahvrop().s[638]++;
+      cov_1zuoahvrop().s[641]++;
       agentConnectionStats.inputRTPStreamStatsBuffer.push(rtpStreamStats);
     } else {
-      cov_1zuoahvrop().b[192][1]++;
-      cov_1zuoahvrop().s[639]++;
+      cov_1zuoahvrop().b[193][1]++;
+      cov_1zuoahvrop().s[642]++;
       if (rtpStreamStats.softphoneStreamType === AUDIO_OUTPUT) {
-        cov_1zuoahvrop().b[193][0]++;
-        cov_1zuoahvrop().s[640]++;
+        cov_1zuoahvrop().b[194][0]++;
+        cov_1zuoahvrop().s[643]++;
         while (agentConnectionStats.outputRTPStreamStatsBuffer.length >= MAX_RTP_STREAM_STATS_BUFFER_SIZE) {
-          cov_1zuoahvrop().s[641]++;
+          cov_1zuoahvrop().s[644]++;
           agentConnectionStats.outputRTPStreamStatsBuffer.shift();
         }
-        cov_1zuoahvrop().s[642]++;
+        cov_1zuoahvrop().s[645]++;
         agentConnectionStats.outputRTPStreamStatsBuffer.push(rtpStreamStats);
       } else {
-        cov_1zuoahvrop().b[193][1]++;
+        cov_1zuoahvrop().b[194][1]++;
       }
     }
   };
-  cov_1zuoahvrop().s[643]++;
+  cov_1zuoahvrop().s[646]++;
   var checkConsecutiveNoPackets = function checkConsecutiveNoPackets(packetsCount, streamType, agentConnectionId) {
     cov_1zuoahvrop().f[114]++;
-    var agentConnectionStats = (cov_1zuoahvrop().s[644]++, getAgentConnectionStats(agentConnectionId));
-    cov_1zuoahvrop().s[645]++;
+    var agentConnectionStats = (cov_1zuoahvrop().s[647]++, getAgentConnectionStats(agentConnectionId));
+    cov_1zuoahvrop().s[648]++;
     if (streamType === AUDIO_INPUT) {
-      cov_1zuoahvrop().b[194][0]++;
-      cov_1zuoahvrop().s[646]++;
+      cov_1zuoahvrop().b[195][0]++;
+      cov_1zuoahvrop().s[649]++;
       agentConnectionStats.audioInputConnectedDurationSeconds++;
-      cov_1zuoahvrop().s[647]++;
+      cov_1zuoahvrop().s[650]++;
       if (packetsCount <= 0) {
-        cov_1zuoahvrop().b[195][0]++;
-        cov_1zuoahvrop().s[648]++;
+        cov_1zuoahvrop().b[196][0]++;
+        cov_1zuoahvrop().s[651]++;
         agentConnectionStats.consecutiveNoAudioInputPackets++;
       } else {
-        cov_1zuoahvrop().b[195][1]++;
-        cov_1zuoahvrop().s[649]++;
+        cov_1zuoahvrop().b[196][1]++;
+        cov_1zuoahvrop().s[652]++;
         agentConnectionStats.consecutiveNoAudioInputPackets = 0;
       }
     } else {
-      cov_1zuoahvrop().b[194][1]++;
-      cov_1zuoahvrop().s[650]++;
+      cov_1zuoahvrop().b[195][1]++;
+      cov_1zuoahvrop().s[653]++;
       if (streamType === AUDIO_OUTPUT) {
-        cov_1zuoahvrop().b[196][0]++;
-        cov_1zuoahvrop().s[651]++;
+        cov_1zuoahvrop().b[197][0]++;
+        cov_1zuoahvrop().s[654]++;
         if (packetsCount <= 0) {
-          cov_1zuoahvrop().b[197][0]++;
-          cov_1zuoahvrop().s[652]++;
+          cov_1zuoahvrop().b[198][0]++;
+          cov_1zuoahvrop().s[655]++;
           agentConnectionStats.consecutiveNoAudioOutputPackets++;
         } else {
-          cov_1zuoahvrop().b[197][1]++;
-          cov_1zuoahvrop().s[653]++;
+          cov_1zuoahvrop().b[198][1]++;
+          cov_1zuoahvrop().s[656]++;
           agentConnectionStats.consecutiveNoAudioOutputPackets = 0;
         }
       } else {
-        cov_1zuoahvrop().b[196][1]++;
+        cov_1zuoahvrop().b[197][1]++;
       }
     }
   };
-  cov_1zuoahvrop().s[654]++;
+  cov_1zuoahvrop().s[657]++;
   var checkConsecutiveNoAudio = function checkConsecutiveNoAudio(audioLevel, streamType, agentConnectionId) {
     cov_1zuoahvrop().f[115]++;
-    var agentConnectionStats = (cov_1zuoahvrop().s[655]++, getAgentConnectionStats(agentConnectionId));
-    cov_1zuoahvrop().s[656]++;
+    var agentConnectionStats = (cov_1zuoahvrop().s[658]++, getAgentConnectionStats(agentConnectionId));
+    cov_1zuoahvrop().s[659]++;
     if (streamType === AUDIO_INPUT) {
-      cov_1zuoahvrop().b[198][0]++;
-      cov_1zuoahvrop().s[657]++;
-      if ((cov_1zuoahvrop().b[200][0]++, audioLevel !== null) && (cov_1zuoahvrop().b[200][1]++, audioLevel <= LOW_AUDIO_LEVEL_THRESHOLD)) {
-        cov_1zuoahvrop().b[199][0]++;
-        cov_1zuoahvrop().s[658]++;
+      cov_1zuoahvrop().b[199][0]++;
+      cov_1zuoahvrop().s[660]++;
+      if ((cov_1zuoahvrop().b[201][0]++, audioLevel !== null) && (cov_1zuoahvrop().b[201][1]++, audioLevel <= LOW_AUDIO_LEVEL_THRESHOLD)) {
+        cov_1zuoahvrop().b[200][0]++;
+        cov_1zuoahvrop().s[661]++;
         agentConnectionStats.consecutiveLowInputAudioLevel++;
       } else {
-        cov_1zuoahvrop().b[199][1]++;
-        cov_1zuoahvrop().s[659]++;
+        cov_1zuoahvrop().b[200][1]++;
+        cov_1zuoahvrop().s[662]++;
         agentConnectionStats.consecutiveLowInputAudioLevel = 0;
       }
     } else {
-      cov_1zuoahvrop().b[198][1]++;
-      cov_1zuoahvrop().s[660]++;
+      cov_1zuoahvrop().b[199][1]++;
+      cov_1zuoahvrop().s[663]++;
       if (streamType === AUDIO_OUTPUT) {
-        cov_1zuoahvrop().b[201][0]++;
-        cov_1zuoahvrop().s[661]++;
-        if ((cov_1zuoahvrop().b[203][0]++, audioLevel !== null) && (cov_1zuoahvrop().b[203][1]++, audioLevel <= LOW_AUDIO_LEVEL_THRESHOLD)) {
-          cov_1zuoahvrop().b[202][0]++;
-          cov_1zuoahvrop().s[662]++;
+        cov_1zuoahvrop().b[202][0]++;
+        cov_1zuoahvrop().s[664]++;
+        if ((cov_1zuoahvrop().b[204][0]++, audioLevel !== null) && (cov_1zuoahvrop().b[204][1]++, audioLevel <= LOW_AUDIO_LEVEL_THRESHOLD)) {
+          cov_1zuoahvrop().b[203][0]++;
+          cov_1zuoahvrop().s[665]++;
           agentConnectionStats.consecutiveLowOutputAudioLevel++;
         } else {
-          cov_1zuoahvrop().b[202][1]++;
-          cov_1zuoahvrop().s[663]++;
+          cov_1zuoahvrop().b[203][1]++;
+          cov_1zuoahvrop().s[666]++;
           agentConnectionStats.consecutiveLowOutputAudioLevel = 0;
         }
       } else {
-        cov_1zuoahvrop().b[201][1]++;
+        cov_1zuoahvrop().b[202][1]++;
       }
     }
   };
-  cov_1zuoahvrop().s[664]++;
+  cov_1zuoahvrop().s[667]++;
   var stopJob = function stopJob(task) {
     cov_1zuoahvrop().f[116]++;
-    cov_1zuoahvrop().s[665]++;
+    cov_1zuoahvrop().s[668]++;
     if (task !== null) {
-      cov_1zuoahvrop().b[204][0]++;
-      cov_1zuoahvrop().s[666]++;
-      window.clearInterval(task);
-    } else {
-      cov_1zuoahvrop().b[204][1]++;
-    }
-    cov_1zuoahvrop().s[667]++;
-    return null;
-  };
-  cov_1zuoahvrop().s[668]++;
-  var stopJobsAndReport = function stopJobsAndReport(contact, sessionReport) {
-    cov_1zuoahvrop().f[117]++;
-    var agentConnectionId = (cov_1zuoahvrop().s[669]++, contact.getAgentConnection().getConnectionId());
-    var rtpStatsJob = (cov_1zuoahvrop().s[670]++, rtpStatsJobMap[agentConnectionId]);
-    cov_1zuoahvrop().s[671]++;
-    if (rtpStatsJob) {
       cov_1zuoahvrop().b[205][0]++;
-      cov_1zuoahvrop().s[672]++;
-      stopJob(rtpStatsJob);
-      cov_1zuoahvrop().s[673]++;
-      delete rtpStatsJobMap[agentConnectionId];
+      cov_1zuoahvrop().s[669]++;
+      window.clearInterval(task);
     } else {
       cov_1zuoahvrop().b[205][1]++;
     }
-    var reportStatsJob = (cov_1zuoahvrop().s[674]++, reportStatsJobMap[agentConnectionId]);
-    cov_1zuoahvrop().s[675]++;
-    if (reportStatsJob) {
+    cov_1zuoahvrop().s[670]++;
+    return null;
+  };
+  cov_1zuoahvrop().s[671]++;
+  var stopJobsAndReport = function stopJobsAndReport(contact, sessionReport) {
+    cov_1zuoahvrop().f[117]++;
+    var agentConnectionId = (cov_1zuoahvrop().s[672]++, contact.getAgentConnection().getConnectionId());
+    var rtpStatsJob = (cov_1zuoahvrop().s[673]++, rtpStatsJobMap[agentConnectionId]);
+    cov_1zuoahvrop().s[674]++;
+    if (rtpStatsJob) {
       cov_1zuoahvrop().b[206][0]++;
+      cov_1zuoahvrop().s[675]++;
+      stopJob(rtpStatsJob);
       cov_1zuoahvrop().s[676]++;
-      stopJob(reportStatsJob);
-      cov_1zuoahvrop().s[677]++;
-      delete reportStatsJobMap[agentConnectionId];
+      delete rtpStatsJobMap[agentConnectionId];
     } else {
       cov_1zuoahvrop().b[206][1]++;
     }
-    var agentConnectionStats = (cov_1zuoahvrop().s[678]++, getAgentConnectionStats(agentConnectionId));
-    cov_1zuoahvrop().s[679]++;
+    var reportStatsJob = (cov_1zuoahvrop().s[677]++, reportStatsJobMap[agentConnectionId]);
+    cov_1zuoahvrop().s[678]++;
+    if (reportStatsJob) {
+      cov_1zuoahvrop().b[207][0]++;
+      cov_1zuoahvrop().s[679]++;
+      stopJob(reportStatsJob);
+      cov_1zuoahvrop().s[680]++;
+      delete reportStatsJobMap[agentConnectionId];
+    } else {
+      cov_1zuoahvrop().b[207][1]++;
+    }
+    var agentConnectionStats = (cov_1zuoahvrop().s[681]++, getAgentConnectionStats(agentConnectionId));
+    cov_1zuoahvrop().s[682]++;
     sendSoftphoneReport(contact, sessionReport, addStreamTypeToStats(agentConnectionStats.aggregatedUserAudioStats, AUDIO_INPUT), addStreamTypeToStats(agentConnectionStats.aggregatedRemoteAudioStats, AUDIO_OUTPUT));
-    cov_1zuoahvrop().s[680]++;
+    cov_1zuoahvrop().s[683]++;
     sendSoftphoneMetrics(contact);
-    cov_1zuoahvrop().s[681]++;
+    cov_1zuoahvrop().s[684]++;
     cleanupAgentConnectionStats(agentConnectionId);
   };
 
   /**
   *   Adding streamtype parameter on top of RTCJS RTStats object.
   */
-  cov_1zuoahvrop().s[682]++;
+  cov_1zuoahvrop().s[685]++;
   var RTPStreamStats = function RTPStreamStats(timestamp, packetsLost, packetsCount, streamType, audioLevel, jitterBufferMillis, roundTripTimeMillis, jitterBufferDelayMilliseconds, echoReturnLoss, echoReturnLossEnhancement, concealmentEvents) {
     cov_1zuoahvrop().f[118]++;
-    cov_1zuoahvrop().s[683]++;
-    this.softphoneStreamType = streamType;
-    cov_1zuoahvrop().s[684]++;
-    this.timestamp = timestamp;
-    cov_1zuoahvrop().s[685]++;
-    this.packetsLost = packetsLost;
     cov_1zuoahvrop().s[686]++;
-    this.packetsCount = packetsCount;
+    this.softphoneStreamType = streamType;
     cov_1zuoahvrop().s[687]++;
-    this.audioLevel = audioLevel;
+    this.timestamp = timestamp;
     cov_1zuoahvrop().s[688]++;
-    this.jitterBufferMillis = jitterBufferMillis;
+    this.packetsLost = packetsLost;
     cov_1zuoahvrop().s[689]++;
-    this.roundTripTimeMillis = roundTripTimeMillis;
+    this.packetsCount = packetsCount;
     cov_1zuoahvrop().s[690]++;
-    this.jitterBufferDelayMilliseconds = jitterBufferDelayMilliseconds;
+    this.audioLevel = audioLevel;
     cov_1zuoahvrop().s[691]++;
-    this.echoReturnLoss = echoReturnLoss;
+    this.jitterBufferMillis = jitterBufferMillis;
     cov_1zuoahvrop().s[692]++;
-    this.echoReturnLossEnhancement = echoReturnLossEnhancement;
+    this.roundTripTimeMillis = roundTripTimeMillis;
     cov_1zuoahvrop().s[693]++;
+    this.jitterBufferDelayMilliseconds = jitterBufferDelayMilliseconds;
+    cov_1zuoahvrop().s[694]++;
+    this.echoReturnLoss = echoReturnLoss;
+    cov_1zuoahvrop().s[695]++;
+    this.echoReturnLossEnhancement = echoReturnLossEnhancement;
+    cov_1zuoahvrop().s[696]++;
     this.concealmentEvents = concealmentEvents;
   };
-  cov_1zuoahvrop().s[694]++;
+  cov_1zuoahvrop().s[697]++;
   var addStreamTypeToStats = function addStreamTypeToStats(stats, streamType) {
     cov_1zuoahvrop().f[119]++;
-    cov_1zuoahvrop().s[695]++;
-    stats = (cov_1zuoahvrop().b[207][0]++, stats) || (cov_1zuoahvrop().b[207][1]++, {});
+    cov_1zuoahvrop().s[698]++;
+    stats = (cov_1zuoahvrop().b[208][0]++, stats) || (cov_1zuoahvrop().b[208][1]++, {});
     // Calculate overall average jitter buffer delay for AUDIO_INPUT
-    var jitterBufferDelayMilliseconds = (cov_1zuoahvrop().s[696]++, null);
-    cov_1zuoahvrop().s[697]++;
-    if ((cov_1zuoahvrop().b[209][0]++, streamType === AUDIO_INPUT) && (cov_1zuoahvrop().b[209][1]++, stats.jbMilliseconds) && (cov_1zuoahvrop().b[209][2]++, stats.jitterBufferEmittedCount > 0)) {
-      cov_1zuoahvrop().b[208][0]++;
-      cov_1zuoahvrop().s[698]++;
+    var jitterBufferDelayMilliseconds = (cov_1zuoahvrop().s[699]++, null);
+    cov_1zuoahvrop().s[700]++;
+    if ((cov_1zuoahvrop().b[210][0]++, streamType === AUDIO_INPUT) && (cov_1zuoahvrop().b[210][1]++, stats.jbMilliseconds) && (cov_1zuoahvrop().b[210][2]++, stats.jitterBufferEmittedCount > 0)) {
+      cov_1zuoahvrop().b[209][0]++;
+      cov_1zuoahvrop().s[701]++;
       jitterBufferDelayMilliseconds = Math.floor(stats.jbMilliseconds / stats.jitterBufferEmittedCount);
     } else {
-      cov_1zuoahvrop().b[208][1]++;
+      cov_1zuoahvrop().b[209][1]++;
     }
-    cov_1zuoahvrop().s[699]++;
+    cov_1zuoahvrop().s[702]++;
     return new RTPStreamStats(stats.timestamp, stats.packetsLost, stats.packetsCount, streamType, stats.audioLevel, stats.jitterMilliseconds, stats.rttMilliseconds, jitterBufferDelayMilliseconds, stats.echoReturnLoss, stats.echoReturnLossEnhancement, stats.concealmentEvents);
   };
-  cov_1zuoahvrop().s[700]++;
+  cov_1zuoahvrop().s[703]++;
   var SoftphoneLogger = function SoftphoneLogger(logger) {
     cov_1zuoahvrop().f[120]++;
-    cov_1zuoahvrop().s[701]++;
+    cov_1zuoahvrop().s[704]++;
     this._originalLogger = logger;
-    var self = (cov_1zuoahvrop().s[702]++, this);
-    cov_1zuoahvrop().s[703]++;
+    var self = (cov_1zuoahvrop().s[705]++, this);
+    cov_1zuoahvrop().s[706]++;
     this._tee = function (level, method) {
       cov_1zuoahvrop().f[121]++;
-      cov_1zuoahvrop().s[704]++;
+      cov_1zuoahvrop().s[707]++;
       return function () {
         cov_1zuoahvrop().f[122]++;
         // call the original logger object to output to browser
         //Connect logger follows %s format to print objects to console.
-        var args = (cov_1zuoahvrop().s[705]++, Array.prototype.slice.call(arguments[0]));
-        var format = (cov_1zuoahvrop().s[706]++, "");
-        cov_1zuoahvrop().s[707]++;
+        var args = (cov_1zuoahvrop().s[708]++, Array.prototype.slice.call(arguments[0]));
+        var format = (cov_1zuoahvrop().s[709]++, "");
+        cov_1zuoahvrop().s[710]++;
         args.forEach(function () {
           cov_1zuoahvrop().f[123]++;
-          cov_1zuoahvrop().s[708]++;
+          cov_1zuoahvrop().s[711]++;
           format = format + " %s";
         });
-        cov_1zuoahvrop().s[709]++;
+        cov_1zuoahvrop().s[712]++;
         return method.apply(self._originalLogger, [connect.LogComponent.SOFTPHONE, format].concat(args));
       };
     };
   };
-  cov_1zuoahvrop().s[710]++;
+  cov_1zuoahvrop().s[713]++;
   SoftphoneLogger.prototype.debug = function () {
     cov_1zuoahvrop().f[124]++;
-    cov_1zuoahvrop().s[711]++;
+    cov_1zuoahvrop().s[714]++;
     return this._tee(1, this._originalLogger.debug)(arguments);
   };
-  cov_1zuoahvrop().s[712]++;
+  cov_1zuoahvrop().s[715]++;
   SoftphoneLogger.prototype.info = function () {
     cov_1zuoahvrop().f[125]++;
-    cov_1zuoahvrop().s[713]++;
+    cov_1zuoahvrop().s[716]++;
     return this._tee(2, this._originalLogger.info)(arguments);
   };
-  cov_1zuoahvrop().s[714]++;
+  cov_1zuoahvrop().s[717]++;
   SoftphoneLogger.prototype.log = function () {
     cov_1zuoahvrop().f[126]++;
-    cov_1zuoahvrop().s[715]++;
+    cov_1zuoahvrop().s[718]++;
     return this._tee(3, this._originalLogger.log)(arguments);
   };
-  cov_1zuoahvrop().s[716]++;
+  cov_1zuoahvrop().s[719]++;
   SoftphoneLogger.prototype.warn = function () {
     cov_1zuoahvrop().f[127]++;
-    cov_1zuoahvrop().s[717]++;
+    cov_1zuoahvrop().s[720]++;
     return this._tee(4, this._originalLogger.warn)(arguments);
   };
-  cov_1zuoahvrop().s[718]++;
+  cov_1zuoahvrop().s[721]++;
   SoftphoneLogger.prototype.error = function () {
     cov_1zuoahvrop().f[128]++;
-    cov_1zuoahvrop().s[719]++;
+    cov_1zuoahvrop().s[722]++;
     return this._tee(5, this._originalLogger.error)(arguments);
   };
-  cov_1zuoahvrop().s[720]++;
+  cov_1zuoahvrop().s[723]++;
   connect.SoftphoneManager = _SoftphoneManager;
 })();
 

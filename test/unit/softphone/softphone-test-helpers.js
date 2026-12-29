@@ -103,6 +103,7 @@ const makeAgentConnection = (connectionId, overrides = {}) => ({
 const makeContact = (contactId, opts = {}) => {
   const contact = new connect.Contact(contactId);
   jest.spyOn(contact, 'isSoftphoneCall').mockReturnValue(opts.isSoftphoneCall ?? true);
+  jest.spyOn(contact, 'isCampaignPreview').mockReturnValue(opts.isCampaignPreview ?? false);
   jest.spyOn(contact, 'isInbound').mockReturnValue(opts.isInbound ?? true);
   if (!opts.realContactSubtype) {
     jest.spyOn(contact, 'getContactSubtype').mockReturnValue(opts.contactSubtype ?? 'VoIP');
